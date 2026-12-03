@@ -25,8 +25,9 @@ python3 scripts/coverage.py --replay "$snapshot"
 python3 scripts/compare_archives.py "$snapshot"
 python3 scripts/modeling_table.py "$snapshot"
 python3 scripts/baseline.py "$snapshot"
+python3 scripts/ridge.py "$snapshot"
 ```
 
-These commands run offline from a clean checkout using pinned SFC inputs. The modeling-table command writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The last command scores the [carry-forward baseline](docs/learning/02-forecast-evaluation.md) and prints the results recorded in docs/. Learned models, the optimizer and the assistant are planned milestones.
+These commands run offline from a clean checkout using pinned SFC inputs. The modeling-table command writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The last two commands score the [carry-forward baseline](docs/learning/02-forecast-evaluation.md) and [ridge regression](docs/learning/03-ridge-regression.md) and print the results recorded in docs/. Ridge does not yet beat carry-forward on the primary target. Gradient boosting, the optimizer and the assistant are planned milestones.
 
 The intended development machine is an Apple Silicon Mac with 64 GB of memory. The bootstrap uses the Python standard library. The numerical pipeline should remain runnable without a model-provider account.

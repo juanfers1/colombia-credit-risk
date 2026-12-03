@@ -98,8 +98,12 @@ def scored_pairs(table, decision_month, lag):
     return pairs
 
 
-def score(dated_pairs):
-    """Aggregate pairs grouped by decision date into the baseline metrics."""
+def score(dated_pairs, attribution=True):
+    """Aggregate pairs grouped by decision date into the baseline metrics.
+
+    The numerator/denominator split describes the change in the ratio, which is
+    minus the error only for carry-forward. Pass attribution=False for other models.
+    """
     dated_pairs = {d: p for d, p in dated_pairs.items() if p}
     pooled = [p for pairs in dated_pairs.values() for p in pairs]
     if not pooled:
@@ -126,7 +130,7 @@ def score(dated_pairs):
         return round(value, DIGITS)
 
     errors = [p["error_pp"] for p in pooled]
-    return {
+    result = {
         "decision_dates": len(dated_pairs),
         "pairs": len(pooled),
         "rmse_equal_pp": r(math.sqrt(mean([e * e for e in errors]))),
@@ -143,6 +147,10 @@ def score(dated_pairs):
         "mean_numerator_change_pp": r(mean(parts["mean_numerator"])),
         "mean_denominator_change_pp": r(mean(parts["mean_denominator"])),
     }
+    if not attribution:
+        result = {k: v for k, v in result.items() if "numerator" not in k
+                  and "denominator" not in k and "interaction" not in k}
+    return result
 
 
 def evaluate(rows):
