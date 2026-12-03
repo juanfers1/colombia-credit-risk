@@ -45,8 +45,8 @@
     }
   },
   "table": {
-    "file": "modeling-table-lag3-c0b15166a262.csv",
-    "sha256": "c0b15166a26226be1282b488632b199134506c4b3347f0ed37a9991294d5f34e",
+    "file": "modeling-table-lag3-542103f08b87.csv",
+    "sha256": "542103f08b8782cb784931a601989ffbf69d783cbde34b1435b3315907854676",
     "columns": [
       "bank_code",
       "bank_name",

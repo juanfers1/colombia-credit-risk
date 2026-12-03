@@ -6,8 +6,8 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from scripts.coverage import BUCKETS, CURRENT, GROSS, load_snapshot
-from scripts.modeling_table import CLIENTS, build, to_csv, usable_for_training
+from scripts.coverage import BUCKETS, CURRENT, GROSS, WHERE, load_snapshot
+from scripts.modeling_table import CLIENTS, _text, build, to_csv, usable_for_training
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +74,17 @@ class ModelingTableTests(unittest.TestCase):
         self.assertEqual(record["ratio_3m_plus"], Decimal("0.125"))
         self.assertEqual(record["clients_over_30_days"], Decimal("2"))
         self.assertEqual(summary["full_panel"]["bucket_gaps_over_1_cop"], 1)
+
+    def test_tiny_negative_gap_prints_as_unsigned_zero(self):
+        record = build([row(0, gross="10000000000000", current="9999999999990",
+                            buckets=("6", "3", "1", "0.02"))])[0][0]
+        self.assertEqual(record["bucket_gap_cop"], Decimal("-0.02"))
+        self.assertEqual(_text(record["bucket_gap_bp"]), "0.000000")
+        self.assertFalse(record["bucket_gap_over_1_cop"])
+
+    def test_month_range_matches_the_frozen_extraction_query(self):
+        audit = json.loads((ROOT / "docs/coverage-2026-12-03.json").read_text())
+        self.assertEqual(WHERE, audit["snapshot"]["where"])
 
     def test_unusable_bucket_keeps_the_primary_numerator(self):
         record = build([row(0, buckets=("6", "x", "1", "0"))])[0][0]

@@ -74,7 +74,7 @@ The [manifest](coverage-2026-12-03.json) records the retrieval query, timestamp 
 python3 scripts/modeling_table.py data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz
 ```
 
-This writes `data/processed/modeling-table-lag3-c0b15166a262.csv` (ignored by Git, 2.5 MB) and prints the [manifest](modeling-table-2026-12-03.json). The CSV's SHA-256 is `c0b15166a26226be1282b488632b199134506c4b3347f0ed37a9991294d5f34e`, and a test regenerates it from the committed snapshot. Pass `--lag-months 2` or `--lag-months 4` for the sensitivity tables. Amounts are exact decimal pesos as published. Ratios are rounded to 12 decimal places.
+This writes `data/processed/modeling-table-lag3-542103f08b87.csv` (ignored by Git, 2.5 MB) and prints the [manifest](modeling-table-2026-12-03.json). The CSV's SHA-256 is `542103f08b8782cb784931a601989ffbf69d783cbde34b1435b3315907854676`, and a test regenerates it from the committed snapshot. Pass `--lag-months 2` or `--lag-months 4` for the sensitivity tables. Amounts are exact decimal pesos as published. Ratios are rounded to 12 decimal places. Bucket gaps in basis points are rounded to six decimal places. A gap that rounds to zero is written as `0.000000` even when the exact peso gap is slightly negative; `bucket_gap_cop` keeps the exact signed value.
 
 ### What the source documents and what it does not
 

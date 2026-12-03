@@ -19,16 +19,16 @@ from decimal import Decimal
 from pathlib import Path
 
 if __package__:
-    from .coverage import BUCKETS, CURRENT, GROSS, SEGMENTS, amount, load_snapshot
+    from .coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, LAST_MONTH, SEGMENTS,
+                           amount, load_snapshot)
 else:
-    from coverage import BUCKETS, CURRENT, GROSS, SEGMENTS, amount, load_snapshot
+    from coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, LAST_MONTH, SEGMENTS,
+                          amount, load_snapshot)
 
 CLIENTS = "_16_n_mero_de_clientes_mora"
 THREE_MONTHS_PLUS = BUCKETS[1:]  # 3–6, 6–12 and over 12 months
 HORIZON = 3
 DEFAULT_LAG = 3
-FIRST_MONTH = 2015 * 12          # January 2015
-LAST_MONTH = 2026 * 12 + 8       # September 2026
 RATIO = Decimal("1e-12")
 BASIS_POINTS = Decimal("1e-6")
 
@@ -75,7 +75,9 @@ def _measure(row):
         result["buckets"] = sum(buckets)
         result["plus3"] = sum(buckets[1:])
         result["gap"] = result["residual"] - result["buckets"]
-        result["gap_bp"] = (result["gap"] / gross * 10000).quantize(BASIS_POINTS)
+        gap_bp = (result["gap"] / gross * 10000).quantize(BASIS_POINTS)
+        # A tiny negative gap rounds to -0.000000; print it as 0.000000.
+        result["gap_bp"] = gap_bp.copy_abs() if gap_bp.is_zero() else gap_bp
         result["gap_flag"] = abs(result["gap"]) > 1
     return result
 

@@ -14,8 +14,19 @@ from urllib.request import urlopen
 
 ENDPOINT = "https://www.datos.gov.co/resource/rvii-eis8.json"
 SEGMENTS = {"19": "corporativo", "20": "empresarial", "21": "pymes"}
+# Reporting window as month indices (year * 12 + month - 1), inclusive. The
+# extraction query, the complete-panel test and the modeling table all use it.
+FIRST_MONTH = 2015 * 12      # January 2015
+LAST_MONTH = 2026 * 12 + 8   # September 2026
+
+
+def _month_start(index):
+    year, month = divmod(index, 12)
+    return f"{year}-{month + 1:02}-01T00:00:00"
+
+
 WHERE = (
-    "fecha_corte >= '2015-01-01T00:00:00' and fecha_corte < '2026-10-01T00:00:00' "
+    f"fecha_corte >= '{_month_start(FIRST_MONTH)}' and fecha_corte < '{_month_start(LAST_MONTH + 1)}' "
     "and tipo_entidad=1 and unicap in(19,20,21)"
 )
 GROSS = "_1_saldo_de_la_cartera_a"
@@ -90,7 +101,7 @@ def summarize(rows):
         if gap:
             differences.append((abs(gap) / gross * 10000, bank, segment, period.isoformat(), gap))
 
-    expected_months = set(range(2015 * 12, 2026 * 12 + 9))
+    expected_months = set(range(FIRST_MONTH, LAST_MONTH + 1))
     segments = {}
     complete_codes = []
     for code, name in SEGMENTS.items():
