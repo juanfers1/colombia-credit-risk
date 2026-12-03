@@ -206,6 +206,9 @@ def choose_and_fit(moments_by_month, train_months, horizon):
     if len(fitting) < MIN_FIT_MONTHS:
         return math.inf, None, None
     fit_m, val_m = total(moments_by_month, fitting), total(moments_by_month, validation)
+    # Validation scores the unclipped linear prediction through the moment sums, which
+    # is exact and fast. Test predictions are clipped to [0, 100]; clipping can only
+    # reduce an error, so the two losses agree unless a prediction leaves that range.
     a = standardizer(fit_m)
     scores = {p: loss(val_m, a, fit(fit_m, a, p)) for p in PENALTIES}
     best = min(PENALTIES, key=lambda p: (scores[p], -p))     # ties go to the larger penalty
@@ -265,6 +268,8 @@ def paired(ridge_by_date, carry_by_date):
         def mse(pairs):
             return sum(p["weight_gross_cop"] / total_w * p["error_pp"] ** 2 for p in pairs)
         diffs.append(mse(ridge) - mse(carry_by_date[d]))
+    if not diffs:
+        return None                                  # same convention as baseline.score
     diffs.sort()
     n = len(diffs)
     median = diffs[n // 2] if n % 2 else (diffs[n // 2 - 1] + diffs[n // 2]) / 2
@@ -289,7 +294,7 @@ def evaluate(rows):
                     results.append({**common, "model": "ridge", **score(pick(ridge), attribution=False)})
                     results.append({**common, "model": "carry_forward",
                                     **score(pick(carry), attribution=False)})
-                    comparisons.append({**common, **paired(pick(ridge), pick(carry))})
+                    comparisons.append({**common, **(paired(pick(ridge), pick(carry)) or {"dates": 0})})
                 counts = defaultdict(int)
                 for p in penalties:
                     counts["carry_forward" if math.isinf(p) else repr(p)] += 1

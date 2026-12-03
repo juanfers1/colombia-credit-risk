@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts.coverage import load_snapshot
 from scripts.modeling_table import build, month_index
 from scripts.ridge import (MIN_FIT_MONTHS, VALIDATION_MONTHS, Moments, choose_and_fit, evaluate,
-                           features, fit, loss, predict, solve, standardizer, total)
+                           features, fit, loss, paired, predict, solve, standardizer, total)
 from tests.test_modeling_table import row
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +88,11 @@ class SelectionTests(unittest.TestCase):
         months.update({m: moments([([1.0], 1.0, 1.0), ([-1.0], -1.0, 1.0)]) for m in range(24, 30)})
         penalty, beta, _ = choose_and_fit(months, range(30), 6)
         self.assertIsNotNone(beta)                   # 13 fitting months
+
+
+class PairedTests(unittest.TestCase):
+    def test_no_scored_dates_returns_none(self):
+        self.assertIsNone(paired({0: [], 1: []}, {0: [], 1: []}))
 
 
 class FrozenRidgeTests(unittest.TestCase):

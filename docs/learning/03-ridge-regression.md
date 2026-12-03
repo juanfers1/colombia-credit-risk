@@ -58,6 +58,8 @@ At each decision date the training pairs are those whose labels are public (less
 3. Each $\lambda$ in $\{10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}, 1, 10, 100, \infty\}$ is fitted and scored on validation. $\lambda = \infty$ is carry-forward, so ridge can decline to correct it. Ties go to the larger penalty.
 4. The chosen $\lambda$ is refitted on all training months, with standardization recomputed on them.
 
+Validation scores the unclipped prediction $\beta^\top\tilde z$, because the moment sums give its loss exactly without a pass over the pairs. Test predictions are clipped to $[0, 100]$. The true ratio lies in that range, so clipping moves a prediction toward it and can only shrink the error. The two losses differ only when a prediction leaves the range. At lag 3 on the full panel, clipping changed 1 of 7,085 primary-target predictions and 4 of 7,103 nowcast predictions. A nonlinear model that often predicts outside it should validate on clipped predictions instead.
+
 If fewer than 12 fitting months remain, the date uses carry-forward. For the primary target at lag 3 this happens on the first 14 dates, December 2017 to January 2019.
 
 ## 5. Check the solution by hand
