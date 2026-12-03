@@ -15,3 +15,44 @@ The modeling panel uses tipo_entidad = 1 (banks), renglon = 5, and unicap 19 (co
 Across the segments: 9,655 unique keys and 29 bank codes. Eighteen codes have all months for all three segments. There are 9,404 observations with the same bank and segment at month t+3; 8,426 also have all twelve preceding months t−12 through t−1. These are historical coverage counts, before feature availability and economic-definition checks.
 
 For later work: [SFC monthly releases](https://www.superfinanciera.gov.co/publicaciones/60950/) and [Banco de la República stability reports](https://www.banrep.gov.co/es/estabilidad-financiera/informes-especiales). Record each document's publication date when using it in a backtest. Public product balances identify arrears on outstanding portfolios. Margins and risk limits must be supplied separately as research assumptions.
+
+## December 2026 measurement audit
+
+The extraction includes every reporting line within the date, bank-type and segment filters. All 9,655 input rows had line 5. The audit selects line 5 (the segment's own reporting line) and counts other lines separately to avoid adding future subtotals. Zero reported rows failed balance validation. A future reported row with an unusable balance is counted separately and excluded from valid calendar pairs.
+
+For the four aging buckets use columns 5, 8, 12 and 14 (1–3, 3–6, 6–12 and over 12 months). Let B be their sum and A be gross minus current. A three-month-and-older bucket measure uses columns 8, 12 and 14 over gross. A strict day-count boundary requires the reporting instructions. Column 16 explicitly counts clients with more than 30 days in arrears. A borrower rate also needs a matching denominator of distinct clients. Combining client counts across banks or products can count the same person more than once. [SFC dictionary](https://www.datos.gov.co/api/views/rvii-eis8)
+
+| Check on source decimal values | Rows |
+| --- | ---: |
+| A equals B exactly | 8,541 |
+| Difference greater than zero and at most COP 1 | 1,013 |
+| Absolute difference above COP 1 | 101 |
+| Unusable or absent buckets | 0 |
+
+Bank 7 has 251 nonzero differences and 55 above COP 1. Using binary floats and the test `abs((G-C)-sum(buckets)) > 1` reproduces the review's 122 flags. The decimal calculation gives 101. The largest absolute gap relative to gross is 3.99803 basis points (one basis point is 0.01 percentage points), corporativo, bank 7, March 2015. A exceeds B by COP 5,470,114,269.48. The source does not identify a cause. Retain both constructions and flag exceptions. The COP 1 threshold describes numerical size and carries no regulatory significance.
+
+## Check against dated SFC releases
+
+Use the archived July and August 2023 workbooks under [Saldos de cartera por producto](https://www.superfinanciera.gov.co/publicaciones/61036/). On the Total Sistema tab, column E is the aggregate for institution type 01. E302, E312 and E322 give Indicador por Mora for corporativo, empresarial and pymes. On Bancos, use columns whose institution prefix is 01 for comparisons by bank. The combined column on that tab also covers other institution types. Gross and current amounts are reported in pesos.
+
+| Month | Segment | Published (%) | Snapshot sum(A) / sum(G) (%) | Snapshot minus published (bp) |
+| --- | --- | ---: | ---: | ---: |
+| Jul 2023 | Corporativo | 2.324597 | 2.336118 | +1.1522 |
+| Jul 2023 | Empresarial | 4.759361 | 4.789792 | +3.0431 |
+| Jul 2023 | Pymes | 8.612338 | 8.588416 | −2.3922 |
+| Aug 2023 | Corporativo | 1.830492 | 1.841130 | +1.0638 |
+| Aug 2023 | Empresarial | 4.945517 | 4.988762 | +4.3245 |
+| Aug 2023 | Pymes | 8.588492 | 8.564456 | −2.4036 |
+
+Across these six checks only Banco de Occidente (23) differs by more than COP 1 in an individual gross or current balance between the two publications. Treat the 2026 snapshot as a later vintage. The two-date comparison establishes a difference between publications. Its administrative cause remains unknown.
+
+From the repository root:
+
+```sh
+python3 scripts/coverage.py --save data/raw
+snapshot=data/raw/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json
+python3 scripts/coverage.py --replay "$snapshot"
+python3 scripts/compare_archives.py "$snapshot"
+```
+
+The [reference manifest and audit](coverage-2026-12-03.json) records the query, timestamp and digest of the canonical JSON. A revised source yields a new filename. Use the path returned by the extraction to inspect a newer snapshot. Downloading in deterministic order and comparing the portal's modification timestamp at both ends reduces paging risk. Exact offline reproduction uses the saved bytes. The archive comparison verifies the two workbook hashes before using their cell layout.

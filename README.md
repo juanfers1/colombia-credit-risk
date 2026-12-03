@@ -23,6 +23,6 @@ python3 -m unittest discover -s tests -v
 python3 scripts/coverage.py
 ```
 
-The tests run offline. The second command queries the public SFC endpoint, prints a JSON summary for January 2015 through September 2026 and requires internet access. The historical comparison and exact selection rules are in [docs/data.md](docs/data.md). The model, optimizer and assistant are planned milestones.
+To freeze and replay the data or compare the published Excel figures, follow the [snapshot commands](docs/data.md#check-against-dated-sfc-releases). The tests run offline. The second command queries the public SFC endpoint, prints a JSON summary for January 2015 through September 2026 and requires internet access. The historical comparison and exact selection rules are in [docs/data.md](docs/data.md). The model, optimizer and assistant are planned milestones.
 
 The intended development machine is an Apple Silicon Mac with 64 GB of memory. The bootstrap uses the Python standard library. The numerical pipeline should remain runnable without a model-provider account.

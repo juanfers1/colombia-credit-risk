@@ -30,6 +30,25 @@ The weights are nonnegative and sum to one. Hence $R$ lies between the smallest 
 
 **Compute it.** Group A has COP 80 billion outstanding and COP 1.6 billion overdue. Group B has COP 20 billion outstanding and COP 1.6 billion overdue. The rates are 2% and 8%. The totals give COP 3.2 billion overdue out of COP 100 billion, or **3.2%**. The arithmetic mean of 5% answers a different sampling question in which each group receives equal weight. These synthetic balances reveal neither how many borrowers are overdue nor how much will ultimately be recovered.
 
+### Exercise — can a ratio improve while every overdue peso stays on the books?
+
+For Bancolombia's public SME row on 2025-12-31, gross exposure was COP 11,021,823,465,525.80 and the balance outside current was COP 711,549,166,205.90. Suppose new current lending raises gross exposure by 10% with the overdue balance fixed. Predict the sign of the change before doing the arithmetic.
+
+**Solution.** The new share is $A/(1.1G)=r/1.1$. It falls from 6.4558% to 5.8689%, a fall of 0.5869 percentage points, or 9.09% relative to its starting value. Each overdue peso can remain overdue throughout. Removing a fully overdue balance $W$ through a write-off also lowers the ratio when $0<W\le A<G$: cross-multiplying gives $(A-W)G<A(G-W)$ exactly when $G>A$. A pair of month-end stocks alone cannot tell us how much came from repayments, write-offs, reclassifications, or new lending.
+
+**Diagnostic.** For two strictly positive balances at both dates, taking logs of $r=A/G$ and subtracting gives $\Delta\log r=\Delta\log A-\Delta\log G$. This arithmetic attribution describes what grew faster. It cannot identify the borrower-level cause. At zero arrears the logs are undefined. Report the two balance levels and the percentage-point change directly in those cases.
+
+**A real split.** Bancolombia, pymes, January to February 2025, using the [audited snapshot](../data.md). All balances below are in COP billions.
+
+| Month-end | Gross | Outside current | Share |
+| --- | ---: | ---: | ---: |
+| January 31 | 10,653.448 | 873.533 | 8.19953% |
+| February 28 | 10,936.132 | 883.551 | 8.07919% |
+
+Overdue exposure rose by about COP 10.018 billion while its share fell by 0.12034 percentage points. Using unrounded inputs, 100 times the log growth in the numerator is 1.14032 and in the denominator is 2.61886. The difference, −1.47854, is 100 times the log change in the ratio. The stock data establish the sign reversal. Explaining which loans caused it requires additional data.
+
+**Cohort check.** $A_t/G_{t-12}$ scales all arrears today by the size of the book one year ago. New loans originated during the year can enter its numerator, while older loans may have been repaid or written off. A true vintage statistic needs a fixed origination cohort and its own overdue balance at a specified age. State whether the denominator is original disbursements or surviving exposure. Those choices answer different questions.
+
 ## 2. Specify the forecasting problem
 
 For reporting month $t$, let $d$ be the decision date and $\mathcal F_d$ the information available by that date, including only releases already published. Write the three-calendar-month target as $Y_{i,t}=r_{i,t+3}$. Carry-forward uses the most recently published ratio for $i$ as its prediction. If the June figures are available on July 20, an analyst on July 20 can use them to predict the September month-end ratio. The training labels used on July 20 must themselves have been released by July 20. A table keyed only by month-end cannot establish this property.
@@ -43,6 +62,8 @@ $$
 
 For a prediction known at $d$, the cross term vanishes because the conditional mean of $Y-\mu$ is zero. The first term is independent of $a$, so $a=\mu$ minimizes this conditional loss. The target is bounded, so its second moment exists. This proves what squared error rewards. Whether an estimated model improves on carry-forward is an empirical question requiring held-out dates. A lower squared error also need not improve a policy decision whose cost depends on which constraint binds.
 
+**Two forecasting scores.** For errors $e_i$ at a common evaluation date, $\sum_i e_i^2/n$ gives each bank–segment the same importance. The exposure-weighted score $\sum_i w_i e_i^2$ uses gross balance weights measured at the forecast origin. It measures forecast error across exposed pesos. Even this differs from the squared error of the portfolio forecast, $(\sum_i w_i e_i)^2$, where opposite errors can cancel. For two equally weighted errors of +1 and −1 percentage points, the weighted mean squared error is 1 squared percentage point and the portfolio error is zero. Compare forecasts of the ratio with forecasts of the two balances separately, and record errors in each component.
+
 ## 3. Make one decision by hand
 
 Suppose a hypothetical bank assigns a fixed COP 100 billion stock across two groups. Let $x$ be the fraction assigned to B. The fraction in A is $1-x$. For this example only, carry the observed 2% and 8% forward as the scenario rates at the horizon and assume those rates stay fixed as the portfolio mix changes. Let the assumed three-month margins after funding be 1% in A and 2% in B, before credit losses and other costs. Use one horizon for both margins. A risk limit $L$ caps the scenario share of outstanding balance in arrears.
@@ -52,6 +73,8 @@ The margin objective is $m(x)=0.01(1-x)+0.02x$. The projected arrears share is $
 **Derive the solution.** Maximize $m(x)$ subject to $0\le x\le1$ and $q(x)\le L$. The margin increases with $x$, so the largest feasible $x$ is optimal. If $L<0.02$, even all-A breaches the cap. For $0.02\le L\le0.08$, the optimal share is $(L-0.02)/0.06$. For $L>0.08$, all-B is feasible and optimal.
 
 At a 5% cap, $x=1/2$ and modeled margin is COP 1.5 billion. At a 4% cap, $x=1/3$ and modeled margin is COP 1.333… billion. Tightening by **one percentage point** costs about **COP 166.7 million over three months** under these assumptions. Inside that interval the slope of optimal margin share with respect to the risk cap is $0.01/0.06=1/6$. At the boundary where all-B becomes feasible, an additional relaxation has zero marginal value. This is the economic interpretation of a shadow price in this example. Applying observed segment rates to a different mix is a simulation assumption; a backtest alone does not establish the causal effect of changing lending policy.
+
+**Decision diagnostic.** With margin coefficients fixed before credit losses, updated risk rates change the portfolio only through the risk constraints (including a previously slack constraint becoming binding). Record which cap binds. Alongside the realized-rate backtest, hold each segment denominator at its origin level and recompute the scenario share with the same allocation weights. Flag cases that pass with observed growth and breach with frozen denominators. This is a sensitivity calculation. A causal estimate of how new originations would affect future arrears requires a model of cohort aging, runoff and selection.
 
 ## Check your understanding
 

@@ -1,0 +1,48 @@
+{
+  "reported_line_5_keys": 9655,
+  "other_reporting_lines": 0,
+  "excluded_invalid_balances": 0,
+  "unusable_bucket_rows": 0,
+  "bucket_exact_matches": 8541,
+  "bucket_mismatches": 1114,
+  "mismatches_at_most_one_peso": 1013,
+  "bank_7_mismatches": 251,
+  "worst_gap": {
+    "absolute_bp_of_gross": "3.998027953159233115600053226",
+    "bank": "7",
+    "segment": "19",
+    "date": "2015-03-31",
+    "signed_COP": "5470114269.48"
+  },
+  "segments": {
+    "corporativo": {
+      "bank_months": 3052,
+      "bank_codes": 26,
+      "complete_codes": 18
+    },
+    "empresarial": {
+      "bank_months": 3189,
+      "bank_codes": 26,
+      "complete_codes": 19
+    },
+    "pymes": {
+      "bank_months": 3414,
+      "bank_codes": 29,
+      "complete_codes": 20
+    }
+  },
+  "unique_keys": 9655,
+  "bank_codes": 29,
+  "complete_codes_all_segments": 18,
+  "three_month_pairs": 9404,
+  "pairs_with_twelve_prior_months": 8426,
+  "snapshot": {
+    "sha256": "a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c",
+    "file": "a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json",
+    "rows": 9655,
+    "endpoint": "https://www.datos.gov.co/resource/rvii-eis8.json",
+    "where": "fecha_corte >= '2015-01-01T00:00:00' and fecha_corte < '2026-10-01T00:00:00' and tipo_entidad=1 and unicap in(19,20,21)",
+    "order": "fecha_corte,codigo_entidad,unicap,renglon,:id",
+    "retrieved_at": "2026-12-03T20:49:50.141846+00:00"
+  }
+}
