@@ -1,0 +1,81 @@
+{
+  "publication_lag_months": 3,
+  "horizon_months": 3,
+  "other_reporting_lines": 0,
+  "full_panel": {
+    "rows": 9655,
+    "bank_codes": 29,
+    "valid_rows": 9655,
+    "target_status": {
+      "beyond_snapshot": 222,
+      "not_reported": 29,
+      "observed": 9404
+    },
+    "labelled_pairs": 9404,
+    "rows_after_reporting_gap": 6,
+    "bucket_gaps_over_1_cop": 101
+  },
+  "balanced_panel": {
+    "rows": 7614,
+    "bank_codes": 18,
+    "valid_rows": 7614,
+    "target_status": {
+      "beyond_snapshot": 162,
+      "observed": 7452
+    },
+    "labelled_pairs": 7452,
+    "rows_after_reporting_gap": 0,
+    "bucket_gaps_over_1_cop": 101
+  },
+  "labelled_pairs_usable_at_origin": {
+    "lag_2_months": {
+      "2019-12-31": 3609,
+      "2022-12-31": 6013,
+      "2025-12-31": 8597
+    },
+    "lag_3_months": {
+      "2019-12-31": 3540,
+      "2022-12-31": 5943,
+      "2025-12-31": 8524
+    },
+    "lag_4_months": {
+      "2019-12-31": 3471,
+      "2022-12-31": 5874,
+      "2025-12-31": 8451
+    }
+  },
+  "table": {
+    "file": "modeling-table-lag3-c0b15166a262.csv",
+    "sha256": "c0b15166a26226be1282b488632b199134506c4b3347f0ed37a9991294d5f34e",
+    "columns": [
+      "bank_code",
+      "bank_name",
+      "segment_code",
+      "segment",
+      "month_end",
+      "months_since_previous_report",
+      "balanced_panel",
+      "gross_cop",
+      "current_cop",
+      "clients_over_30_days",
+      "valid_balance",
+      "residual_overdue_cop",
+      "bucket_overdue_cop",
+      "overdue_3m_plus_cop",
+      "bucket_gap_cop",
+      "bucket_gap_bp",
+      "bucket_gap_over_1_cop",
+      "ratio_residual",
+      "ratio_buckets",
+      "ratio_3m_plus",
+      "available_on",
+      "target_month_end",
+      "target_status",
+      "target_ratio_residual",
+      "target_ratio_3m_plus",
+      "target_bucket_gap_over_1_cop",
+      "target_available_on"
+    ],
+    "snapshot_sha256": "a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c"
+  }
+}

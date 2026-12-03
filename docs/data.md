@@ -65,3 +65,61 @@ python3 scripts/compare_archives.py "$snapshot"
 ```
 
 The [manifest](coverage-2026-12-03.json) records the retrieval query, timestamp and SHA-256 of the uncompressed JSON bytes. The reader verifies that digest after decompression. The archive comparison checks each workbook against its pinned SHA-256. To compare with a future SFC vintage, run `python3 scripts/coverage.py --save data/raw` and pass the returned JSON path to the comparison command. Live extraction and separate caches remain available.
+
+## Dated modeling table
+
+`scripts/modeling_table.py` turns the frozen snapshot into one sorted row per reported bank, segment and month-end. Each row keeps the source balances, both overdue numerators, validity flags and the three-calendar-month label, with the dates on which the row and its label are assumed to have become public. From the repository root:
+
+```sh
+python3 scripts/modeling_table.py data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz
+```
+
+This writes `data/processed/modeling-table-lag3-c0b15166a262.csv` (ignored by Git, 2.5 MB) and prints the [manifest](modeling-table-2026-12-03.json). The CSV's SHA-256 is `c0b15166a26226be1282b488632b199134506c4b3347f0ed37a9991294d5f34e`, and a test regenerates it from the committed snapshot. Pass `--lag-months 2` or `--lag-months 4` for the sensitivity tables. Amounts are exact decimal pesos as published. Ratios are rounded to 12 decimal places.
+
+### What the source documents and what it does not
+
+The units are the SFC's own labels: unicap 19, 20 and 21 read "CARTERA COMERCIAL CORPORATIVO", "EMPRESARIAL" and "PYMES", and line 5 repeats the segment name. The data come from Formato 453, *Distribución de saldo por productos*. Its instructions, as amended by [Circular Externa 031 de 2020](https://normograma.com/keralty/compilacion/docs/circular_superfinanciera_0031_2020.htm), make it monthly and due within five calendar days after the transmission deadline of the CUIF financial statements. [Circular Externa 002 de 2026](https://normograma.com/keralty/compilacion/docs/circular_superfinanciera_0002_2026.htm) repeals the format from 1 July 2028, when the MURIC loan reporting module replaces it. The series may therefore end or change definition then.
+
+**Open limitation.** I could not locate the body of the instructions that assigns debtors to the three units or defines the day boundaries of the buckets. The commercial reference model in Annex 3 of the [Circular Básica Contable y Financiera](https://www.superfinanciera.gov.co/publicaciones/15466/) classifies commercial debtors by asset size. Nothing found here establishes that Formato 453's units follow that classification, or any sales-size rule, so the table uses the source labels only. Bucket columns are labelled in months. Column 16 is labelled "Número de clientes Mora > 30 días", which suggests that the first bucket starts after 30 days. That is an inference from labels, not a documented day count.
+
+### Targets
+
+- **Primary target:** `ratio_residual` = (G − C)/G. In both 2023 archives, the bank-level sums of G and C reproduce the published *Indicador por Mora* to within 1.03 × 10⁻⁹ basis points, so this is the published definition.
+- **Sensitivity measure:** `ratio_3m_plus` = (columns 8 + 12 + 14)/G, the share in buckets of three months and older.
+- **Bucket exceptions:** 101 rows have |(G − C) − buckets| > COP 1, all in the balanced panel. They stay in the table with `bucket_gap_over_1_cop` set. The primary target does not use the buckets, so these rows train normally. For the sensitivity measure, report results with and without rows whose origin or label is flagged (`target_bucket_gap_over_1_cop` marks the label).
+- **Excluded observations:** a row with G ≤ 0, a current balance outside [0, G] or an unreadable amount stays in the table with `valid_balance` = 0 and blank ratios. It can be neither a feature row nor a label. There are none in the current snapshot. The tests cover the case.
+
+### Release dates and the availability assumption
+
+No SFC page lists release dates for this series. The evidence is indirect:
+
+| Evidence | Month-end | Date | Days after month-end |
+| --- | --- | --- | ---: |
+| Last-modified time inside the archived July 2023 workbook | 2023-07-31 | 2023-10-09 | 70 |
+| Last-modified time inside the archived August 2023 workbook | 2023-08-31 | 2023-11-09 | 70 |
+| datos.gov.co `rowsUpdatedAt`, newest month in the dataset | 2026-09-30 | 2026-11-17 | 48 |
+
+A workbook cannot have been published in its final form before its last modification. The two archives were therefore public no earlier than 70 days after month-end. The open-data portal shows that September 2026 was loaded within 48 days, but it keeps no history of earlier loads.
+
+The table assumes that month-end *t* is public on the last day of month *t* + 3: 92 days for July. `available_on` dates the row and `target_available_on` dates its label. `usable_for_training(row, as_of)` accepts a labelled pair only if its label is public by `as_of`. A two-month lag would date July 2023 at 61 days, earlier than the archive evidence allows. It is the optimistic sensitivity case.
+
+Labelled pairs usable for training at three forecast origins:
+
+| Assumed lag | 2019-12-31 | 2022-12-31 | 2025-12-31 |
+| --- | ---: | ---: | ---: |
+| 2 months | 3,609 | 6,013 | 8,597 |
+| 3 months (default) | 3,540 | 5,943 | 8,524 |
+| 4 months | 3,471 | 5,874 | 8,451 |
+
+**Horizon consequence.** With a three-month lag, the newest report at a decision date *d* is for month *d* − 3. Its three-calendar-month target is the month-end *d* itself. The current target therefore nowcasts the month that is ending. A forecast three months beyond the decision date needs a six-report-month target. The [measurement lesson](learning/01-balances-to-decisions.md) works through this. The forecast milestone must choose between the two horizons.
+
+**Vintage.** All values come from the December 2026 vintage. Release dates are respected, but the values an analyst saw at the time may differ, as bank 23's revision of 2023 figures shows. Backtests on this table are pseudo-real-time and must not be described as real-time validation.
+
+### Coverage of the full and balanced panels
+
+| Panel | Rows | Bank codes | Labelled pairs | Label not reported | Label beyond snapshot | Rows after a reporting gap | Bucket gaps > COP 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 9,655 | 29 | 9,404 | 29 | 222 | 6 | 101 |
+| Balanced (18 codes) | 7,614 | 18 | 7,452 | 0 | 162 | 0 | 101 |
+
+"Beyond snapshot" covers July to September 2026, whose labels fall after the September 2026 cut-off. "Not reported" labels come from series that stop or pause: for example, Multibank (61) ends in January 2020, and J.P. Morgan's corporativo series (64) has gaps of 9 and 7 months. `months_since_previous_report` exposes each gap, and missing months never receive rows. Restricting to the balanced panel removes every reporting gap. It also drops 1,952 labelled pairs (21% of them) from 11 bank codes. Together these banks held about 1.3% of the panel's gross balance in December 2025. The balanced panel therefore barely changes an exposure-weighted score, but it changes an equal-pair score and excludes the small and newer banks a model would otherwise learn from.
