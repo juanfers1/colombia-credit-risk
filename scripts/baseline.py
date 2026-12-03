@@ -45,8 +45,14 @@ def split(table, decision_month, lag):
     """
     decision = month_end(decision_month)
     newest = decision_month - lag
+    # The table's release dates were computed with some lag. If the caller passes a
+    # different one, the prediction rows would be dated wrongly, so refuse.
+    if table and table[0]["available_on"] != month_end(month_index(table[0]["month_end"]) + lag):
+        raise ValueError(f"Table was built with a different publication lag than {lag} months")
     train = [r for r in table if usable_for_training(r, decision)]
     test = [r for r in table if r["valid_balance"] and month_index(r["month_end"]) == newest]
+    if any(r["available_on"] != decision for r in test):
+        raise ValueError("Prediction rows are not dated at the decision date; check the table's lag")
     return train, test
 
 

@@ -32,6 +32,12 @@ class SplitTests(unittest.TestCase):
         self.assertEqual({r["month_end"] for r in test}, {date(2017, 4, 30)})
         self.assertTrue(all(r["available_on"] <= decision_day < r["target_available_on"] for r in test))
 
+    def test_a_lag_different_from_the_table_is_refused(self):
+        table, _ = build(series(range(40)), 3, 6)
+        for wrong in (2, 4):
+            with self.assertRaisesRegex(ValueError, "different publication lag"):
+                split(table, 2015 * 12 + 30, wrong)
+
     def test_one_month_later_the_next_label_enters(self):
         table, _ = build(series(range(40)), 3, 6)
         train, _ = split(table, 2015 * 12 + 31, 3)    # August 2017
