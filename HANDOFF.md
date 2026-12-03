@@ -4,7 +4,7 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Done — dated modeling table
 
@@ -14,20 +14,28 @@ The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfo
 - **Availability:** month *t* is assumed public at the end of month *t* + 3. The evidence is 70 days in both archived workbooks and 48 days on the open-data portal. Sensitivity tables cover lags of 2 and 4 months.
 - **Open limitation:** the Formato 453 instructions that assign debtors to corporativo, empresarial and pymes, and the day boundaries of the buckets, were not found. The table uses the source labels only.
 
-## Next — fix the horizon and build the carry-forward baseline
+## Done — horizon decision and carry-forward baseline
 
-**Start here.** Under the three-month lag, the newest report at decision date *d* is month *d* − 3, so the current three-report-month target is the month-end *d* itself: a nowcast. Decide whether the project forecasts that nowcast, three months beyond *d* (a six-report-month target), or both, and record the reason in the lesson. Then implement carry-forward on the dated table.
+The project scores two targets and treats the first as primary. `forecast_3m` is the ratio three months after the decision date, a label distance of L + 3 report months; the optimizer's risk cap applies at that date. `nowcast` is the ratio at the decision date, L report months away. [Lesson 2](docs/learning/02-forecast-evaluation.md) records the decision, explains the evaluation design, proves the numerator/denominator (Shapley) split and checks one Bancolombia error by hand.
+
+`python3 scripts/baseline.py data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz` scores carry-forward on 103 decision dates (2017-12-31 to 2026-06-30) for both targets, lags 2, 3 and 4, the full and balanced panels and each segment. The output is recorded in [docs/baseline-carry-forward-2026-12-03.json](docs/baseline-carry-forward-2026-12-03.json), and a test regenerates it. `split` trains only on labels public by the decision date, and a test fails if a later label enters. Thirty-two offline tests pass.
+
+Primary target, lag 3, full panel: exposure RMSE 1.33 points, portfolio RMSE 0.44 points, 43.4% of pairs underpredicted, exposure-weighted shortfall 0.39 points. Most of the squared error comes from changes in overdue pesos, while balance growth explains the small average fall in the ratio.
+
+## Next — ridge regression against carry-forward
+
+**Start here.** Fit a regularized linear model on the same splits and score it on exactly the pairs carry-forward is scored on, for both targets. Predict the change in the ratio from the newest public report, so a zero prediction reproduces carry-forward.
 
 **Done when**
 
-- The horizon decision and the resulting target month are stated for a worked decision date, in report months and calendar days.
-- Expanding calendar splits use only rows with `available_on` ≤ origin as features and `usable_for_training` labels. A test fails if a label released after the origin enters training.
-- Carry-forward is scored on the same evaluation dates with equal-pair and origin-exposure-weighted squared error, underprediction and the numerator/denominator split, for the full and balanced panels. Results for lags 2, 3 and 4 are reported.
-- The lesson explains the evaluation design and gives one hand-checkable carry-forward error from the table.
+- Features use only rows with `available_on` ≤ decision date: for example the newest ratio, its changes over 1, 3 and 6 report months, gross-balance growth and segment indicators. A test shows that a feature from an unpublished month raises an error.
+- The model is refit at each decision date on `usable_for_training` pairs, with the penalty chosen by an inner calendar split that is also restricted to public labels. Record the implementation: the standard library solving the normal equations, or an explicitly added dependency.
+- The results report the same metrics as the baseline JSON, plus the paired difference from carry-forward per decision date and the share of dates on which ridge wins, for the full and balanced panels and lags 2, 3 and 4.
+- A lesson derives the ridge solution and explains why the penalty shrinks toward carry-forward, with a hand-solvable example and a check with its solution.
 
 ## Following milestones
 
-1. **Forecast.** After the carry-forward baseline, add regularized regression and gradient boosting. Use expanding calendar splits with a three-month label-maturity gap and publication lags. Report equal-pair and origin-exposure-weighted error, underprediction, and numerator/denominator attribution on the same dates. Compare direct ratio forecasts with separate balance forecasts.
+1. **Forecast.** After ridge regression, add gradient boosting. Use expanding calendar splits with a three-month label-maturity gap and publication lags. Report equal-pair and origin-exposure-weighted error, underprediction, and numerator/denominator attribution on the same dates. Compare direct ratio forecasts with separate balance forecasts.
 2. **Optimize.** Fix a synthetic starting mix, margins, scenario coefficients and concentration bounds. Compare forecast-driven and carry-forward allocations using realized arrears, breach frequency and modeled margin. Document infeasibility and the binding limits. Flag changes in compliance under a frozen-denominator sensitivity and explain its limits as a counterfactual.
 3. **Explain in Spanish.** Translate a committee question into a validated scenario, call the solver, and ground the explanation in its results and dated public reports. Test numbers, parameter changes and citations against fixtures.
 4. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.

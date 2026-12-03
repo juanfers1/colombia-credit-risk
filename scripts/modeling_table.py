@@ -82,8 +82,11 @@ def _measure(row):
     return result
 
 
-def build(rows, lag=DEFAULT_LAG):
-    """Return the sorted table rows and a summary. Rows outside line 5 are counted and skipped."""
+def build(rows, lag=DEFAULT_LAG, horizon=HORIZON):
+    """Return the sorted table rows and a summary. Rows outside line 5 are counted and skipped.
+
+    `horizon` is the label distance in report months: the target of month t is month t + horizon.
+    """
     observations = {}
     other_lines = 0
     for row in rows:
@@ -114,13 +117,13 @@ def build(rows, lag=DEFAULT_LAG):
     for key in sorted(observations, key=lambda k: (int(k[0]), k[1], k[2])):
         bank, segment, month = key
         row, m = observations[key]
-        target_key = (bank, segment, month + HORIZON)
+        target_key = (bank, segment, month + horizon)
         if target_key in observations:
             target = observations[target_key][1]
             status = "observed" if target["valid"] else "invalid_balance"
         else:
             target = None
-            status = "beyond_snapshot" if month + HORIZON > LAST_MONTH else "not_reported"
+            status = "beyond_snapshot" if month + horizon > LAST_MONTH else "not_reported"
         observed = status == "observed"
         gap = previous.get((bank, segment))
         previous[bank, segment] = month
@@ -146,14 +149,14 @@ def build(rows, lag=DEFAULT_LAG):
             "ratio_buckets": _ratio(m["buckets"], m["gross"]) if m["valid"] else None,
             "ratio_3m_plus": _ratio(m["plus3"], m["gross"]) if m["valid"] else None,
             "available_on": available_on(month, lag),
-            "target_month_end": month_end(month + HORIZON),
+            "target_month_end": month_end(month + horizon),
             "target_status": status,
             "target_ratio_residual": _ratio(target["residual"], target["gross"]) if observed else None,
             "target_ratio_3m_plus": _ratio(target["plus3"], target["gross"]) if observed else None,
             "target_bucket_gap_over_1_cop": target["gap_flag"] if observed else None,
-            "target_available_on": available_on(month + HORIZON, lag),
+            "target_available_on": available_on(month + horizon, lag),
         })
-    return table, summarize(table, other_lines, lag)
+    return table, summarize(table, other_lines, lag, horizon)
 
 
 def usable_for_training(record, as_of):
@@ -162,7 +165,7 @@ def usable_for_training(record, as_of):
             and record["target_available_on"] <= as_of)
 
 
-def summarize(table, other_lines, lag):
+def summarize(table, other_lines, lag, horizon=HORIZON):
     def panel(records):
         return {
             "rows": len(records),
@@ -186,7 +189,7 @@ def summarize(table, other_lines, lag):
         sensitivity[f"lag_{months}_months"] = counts
     return {
         "publication_lag_months": lag,
-        "horizon_months": HORIZON,
+        "horizon_months": horizon,
         "other_reporting_lines": other_lines,
         "full_panel": panel(table),
         "balanced_panel": panel([r for r in table if r["balanced_panel"]]),
@@ -218,13 +221,16 @@ def main():
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--lag-months", type=int, default=DEFAULT_LAG,
                         help="Assumed months after a month-end until its data are public")
+    parser.add_argument("--horizon-months", type=int, default=HORIZON,
+                        help="Label distance in report months (3 or 6 in this project)")
     parser.add_argument("--out", type=Path, default=Path("data/processed"))
     args = parser.parse_args()
-    table, summary = build(load_snapshot(args.snapshot), args.lag_months)
+    table, summary = build(load_snapshot(args.snapshot), args.lag_months, args.horizon_months)
     data = to_csv(table)
     digest = hashlib.sha256(data).hexdigest()
     args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"modeling-table-lag{args.lag_months}-{digest[:12]}.csv"
+    name = f"lag{args.lag_months}" if args.horizon_months == HORIZON else f"lag{args.lag_months}-h{args.horizon_months}"
+    path = args.out / f"modeling-table-{name}-{digest[:12]}.csv"
     path.write_bytes(data)
     summary["table"] = {"file": path.name, "sha256": digest, "columns": list(COLUMNS),
                         "snapshot_sha256": Path(args.snapshot.name.removesuffix(".gz")).stem}

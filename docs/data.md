@@ -111,7 +111,7 @@ Labelled pairs usable for training at three forecast origins:
 | 3 months (default) | 3,540 | 5,943 | 8,524 |
 | 4 months | 3,471 | 5,874 | 8,451 |
 
-**Horizon consequence.** With a three-month lag, the newest report at a decision date *d* is for month *d* − 3. Its three-calendar-month target is the month-end *d* itself. The current target therefore nowcasts the month that is ending. A forecast three months beyond the decision date needs a six-report-month target. The [measurement lesson](learning/01-balances-to-decisions.md) works through this. The forecast milestone must choose between the two horizons.
+**Horizon consequence.** With a three-month lag, the newest report at a decision date *d* is for month *d* − 3. Its three-calendar-month target is the month-end *d* itself. The current target therefore nowcasts the month that is ending. A forecast three months beyond the decision date needs a six-report-month target. The [measurement lesson](learning/01-balances-to-decisions.md) works through this. The project scores both and treats the forecast three months after the decision date as primary, because the optimizer's risk cap applies at the end of the allocation quarter. [Lesson 2](learning/02-forecast-evaluation.md) records the decision and scores carry-forward on both targets.
 
 **Vintage.** All values come from the December 2026 vintage. Release dates are respected, but the values an analyst saw at the time may differ, as bank 23's revision of 2023 figures shows. Backtests on this table are pseudo-real-time and must not be described as real-time validation.
 

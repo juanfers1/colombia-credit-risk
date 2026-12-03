@@ -24,8 +24,9 @@ snapshot=data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115a
 python3 scripts/coverage.py --replay "$snapshot"
 python3 scripts/compare_archives.py "$snapshot"
 python3 scripts/modeling_table.py "$snapshot"
+python3 scripts/baseline.py "$snapshot"
 ```
 
-These commands run offline from a clean checkout using pinned SFC inputs. The last one writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The model, optimizer and assistant are planned milestones.
+These commands run offline from a clean checkout using pinned SFC inputs. The modeling-table command writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The last command scores the [carry-forward baseline](docs/learning/02-forecast-evaluation.md) and prints the results recorded in docs/. Learned models, the optimizer and the assistant are planned milestones.
 
 The intended development machine is an Apple Silicon Mac with 64 GB of memory. The bootstrap uses the Python standard library. The numerical pipeline should remain runnable without a model-provider account.
