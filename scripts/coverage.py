@@ -1,6 +1,7 @@
 """Reproduce SFC commercial lending coverage using exact calendar-month joins."""
 
 import argparse
+import gzip
 import hashlib
 import json
 from decimal import Decimal, InvalidOperation
@@ -144,8 +145,14 @@ def save_snapshot(rows, directory):
 
 
 def load_snapshot(path):
-    data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != path.stem:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rb") as stream:
+            data = stream.read()
+        filename = path.with_suffix("")
+    else:
+        data = path.read_bytes()
+        filename = path
+    if hashlib.sha256(data).hexdigest() != filename.stem:
         raise ValueError("Snapshot checksum differs from its content-addressed filename")
     return json.loads(data, parse_float=str)
 

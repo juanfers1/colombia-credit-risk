@@ -44,15 +44,24 @@ Use the archived July and August 2023 workbooks under [Saldos de cartera por pro
 | Aug 2023 | Empresarial | 4.945517 | 4.988762 | +4.3245 |
 | Aug 2023 | Pymes | 8.588492 | 8.564456 | −2.4036 |
 
-Across these six checks only Banco de Occidente (23) differs by more than COP 1 in an individual gross or current balance between the two publications. Treat the 2026 snapshot as a later vintage. The two-date comparison establishes a difference between publications. Its administrative cause remains unknown.
+### Isolating the difference between releases
 
-From the repository root:
+Within each archive, sum gross and current balances over individual bank columns with prefix 01 on the Bancos sheet. Blank balances contribute zero. The benchmark is the separately published *Indicador por Mora* cell on Total Sistema, column E. For these six cases, the largest absolute difference between $(\sum G-\sum C)/\sum G$ in the workbook and the published cell is $1.03\times10^{-9}$ basis points.
+
+To isolate Banco de Occidente, start with the archived bank-level totals. Replace only bank 23's gross and current balances with their later values and recompute the ratio. This updates the numerator and denominator together. The six changes reproduce the signed differences in the preceding table to four decimals. The largest residual between this substituted ratio and the snapshot ratio is below $4.4\times10^{-13}$ basis points.
+
+**Worked check.** In August 2023, the empresarial bank balances in the workbook yield 4.9455169013541%, and the published cell gives 4.9455169013520%. Substituting bank 23 moves the ratio up by 4.3244604843 basis points to 4.9887615062%. This accounts for the observed gap using a single bank's changed balances. The evidence identifies which inputs changed. It does not document the administrative reason or establish the target definition for every reporting date.
+
+**Why the attribution works.** Let $P$ denote the published share, $W$ the reconstructed workbook share, $H$ the workbook share after substituting bank 23, and $S$ the later snapshot share. Adding and subtracting $W$ and $H$ gives $S-P=(W-P)+(H-W)+(S-H)$. The first term checks the formula within one publication. The second measures the effect of substituting the bank. The last captures remaining differences between vintages. Multiplying each term by 10,000 expresses the identity in basis points. The comparison command reports all three.
+
+### Replay from a clean checkout
+
+The canonical 2026 JSON snapshot is committed as gzip alongside the two original SFC workbooks. Both commands run offline from the repository root with standard Python:
 
 ```sh
-python3 scripts/coverage.py --save data/raw
-snapshot=data/raw/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json
+snapshot=data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz
 python3 scripts/coverage.py --replay "$snapshot"
 python3 scripts/compare_archives.py "$snapshot"
 ```
 
-The [reference manifest and audit](coverage-2026-12-03.json) records the query, timestamp and digest of the canonical JSON. A revised source yields a new filename. Use the path returned by the extraction to inspect a newer snapshot. Downloading in deterministic order and comparing the portal's modification timestamp at both ends reduces paging risk. Exact offline reproduction uses the saved bytes. The archive comparison verifies the two workbook hashes before using their cell layout.
+The [manifest](coverage-2026-12-03.json) records the retrieval query, timestamp and SHA-256 of the uncompressed JSON bytes. The reader verifies that digest after decompression. The archive comparison checks each workbook against its pinned SHA-256. To compare with a future SFC vintage, run `python3 scripts/coverage.py --save data/raw` and pass the returned JSON path to the comparison command. Live extraction and separate caches remain available.

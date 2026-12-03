@@ -4,11 +4,11 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target and a two-segment allocation. Read it before reconciling the published figures.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target and a two-segment allocation. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Next — build the dated modeling table
 
-The [audit and two-date external reconciliation](docs/data.md) and [worked numerator/denominator split](docs/learning/01-balances-to-decisions.md) are complete. Exact decimal arithmetic and the source vintage matter. The audit includes the raw snapshot locally, with a versioned manifest for other checkouts. Nine offline tests, snapshot replay, and both archived workbooks were checked. The differences from the published 2023 releases are quantified. Their administrative cause is unknown.
+The [audit and two-date external reconciliation](docs/data.md) and [worked numerator/denominator split](docs/learning/01-balances-to-decisions.md) are complete. Exact decimal arithmetic and the source vintage matter. A clean checkout includes the compressed snapshot and both original workbooks. The README commands replay the full manifest and the six comparisons offline. Twelve tests pass. The workbook bank sums reproduce all six published rates. Substituting bank 23 alone accounts for the later gaps to numerical precision. The reporting reason for the changed inputs is undocumented.
 
 **Start here.** Use the saved snapshot or the reproduction commands in docs/data.md. Build a sorted bank–segment–month table with G, C, both overdue numerators, borrower count, the three-month-and-older balance, the reconciliation gap in pesos and basis points, and validity flags. Keep source fields and cases with unusable measurements traceable.
 

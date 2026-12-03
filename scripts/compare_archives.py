@@ -10,7 +10,10 @@ from urllib.request import urlopen
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from coverage import CURRENT, GROSS, SEGMENTS, load_snapshot
+if __package__:
+    from .coverage import CURRENT, GROSS, SEGMENTS, load_snapshot
+else:
+    from coverage import CURRENT, GROSS, SEGMENTS, load_snapshot
 
 # These two workbooks share the same documented worksheet layout.
 ARCHIVES = {
@@ -48,13 +51,31 @@ def compare(rows, archive, month):
         current = sum(Decimal(r[CURRENT]) for r in selected.values())
         observed = (gross - current) / gross
         published = Decimal(system[f"E{first + 8}"])
+        workbook_gross = Decimal(0)
+        workbook_current = Decimal(0)
+        delta_gross_23 = Decimal(0)
+        delta_current_23 = Decimal(0)
         changed = []
         for bank, col in columns.items():
             row = selected.get(bank, {})
-            if any(abs(Decimal(banks.get(f"{col}{n}", "0")) - Decimal(row.get(field, "0"))) > 1
-                   for n, field in [(first, CURRENT), (first + 5, GROSS)]):
+            old_gross = Decimal(banks.get(f"{col}{first + 5}", "0"))
+            old_current = Decimal(banks.get(f"{col}{first}", "0"))
+            workbook_gross += old_gross
+            workbook_current += old_current
+            delta_gross = Decimal(row.get(GROSS, "0")) - old_gross
+            delta_current = Decimal(row.get(CURRENT, "0")) - old_current
+            if bank == "23":
+                delta_gross_23, delta_current_23 = delta_gross, delta_current
+            if abs(delta_gross) > 1 or abs(delta_current) > 1:
                 changed.append(bank)
+        archive_ratio = 1 - workbook_current / workbook_gross
+        substituted = 1 - (workbook_current + delta_current_23) / (workbook_gross + delta_gross_23)
         yield {"month": month, "segment": SEGMENTS[segment], "published_pct": str(100 * published),
+               "workbook_gross_cop": str(workbook_gross), "workbook_current_cop": str(workbook_current),
+               "workbook_pct": str(100 * archive_ratio),
+               "workbook_minus_published_bp": str(10000 * (archive_ratio - published)),
+               "bank_23_substitution_bp": str(10000 * (substituted - archive_ratio)),
+               "remaining_vintage_gap_bp": str(10000 * (observed - substituted)),
                "snapshot_pct": str(100 * observed), "gap_bp": str(10000 * (observed - published)),
                "bank_codes_with_balance_difference_over_one_peso": changed}
 
@@ -62,7 +83,7 @@ def compare(rows, archive, month):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
-    parser.add_argument("--cache", type=Path, default=Path("data/raw/workbooks"))
+    parser.add_argument("--cache", type=Path, default=Path(__file__).resolve().parents[1] / "data/reference/workbooks")
     args = parser.parse_args()
     rows = load_snapshot(args.snapshot)
     args.cache.mkdir(parents=True, exist_ok=True)
