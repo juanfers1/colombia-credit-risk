@@ -264,10 +264,11 @@ def choose_and_fit(moments_by_month, train_months, horizon):
     return best, fit(all_m, a, best), a
 
 
-def evaluate_config(rows, target, lag, panel, use_system=False):
+def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None):
     """Ridge and carry-forward pairs by decision date for one configuration.
 
     With use_system, the two system-wide changes are added to the features.
+    `decisions` restricts the dates (default: every decision month); each date is fit independently.
     """
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
@@ -280,7 +281,7 @@ def evaluate_config(rows, target, lag, panel, use_system=False):
         moments_by_month[month] = m
     ridge_by_date, carry_by_date, penalties, fallbacks, short_history = {}, {}, [], 0, 0
     last = None
-    for d in decision_months():
+    for d in decision_months() if decisions is None else decisions:
         train, _ = split(table, d, lag)
         train_months = {month_index(r["month_end"]) for r in train}
         penalty, beta, a = choose_and_fit(moments_by_month, train_months, horizon)

@@ -112,10 +112,12 @@ def forecasts(rows, target, lag, panel, decisions=None):
     horizon = lag + ridge.TARGETS[target]
     table, _ = ridge.build(rows, lag, horizon)
     index, labels, moments = prepare(table, panel)
-    direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel)
+    if decisions is None:
+        decisions = ridge.decision_months()
+    direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel, decisions=decisions)
     dated = {k: {} for k in (*VARIANTS[1:], "selected")}
     choices = []
-    for d in decisions or ridge.decision_months():
+    for d in decisions:
         training, _ = ridge.split(table, d, lag)
         months = {ridge.month_index(r["month_end"]) for r in training}
         choice, models, diag = fit_decision(labels, moments, months, horizon)

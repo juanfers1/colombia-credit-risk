@@ -50,7 +50,7 @@ Matching the 6,953 archived bank–segment–month cells to the snapshot:
 | 99th percentile of absolute ratio revision | 103 bp |
 | Monthly exposure-weighted mean absolute revision, median / maximum | 0.52 / 10.66 bp |
 
-Revisions are rare but large. Over 95% of cells are unchanged, but the 268 cells revised by more than 1 bp moved by a median of 39 bp. Four banks account for 257 of the 292 changed cells: Banco Pichincha (146), Bancolombia (51), Banco de Occidente (36) and Davivienda (24). The five snapshot-only cells are Bancien's three segments in January 2021, Banco Pichincha corporativo in March 2022 and bank 66's pymes in May 2022. `revisions` in `scripts/realtime.py` regenerates the table, and a test checks it against the [recorded results](../realtime-2026-12-04.json).
+Revisions are rare but large. Over 95% of cells are unchanged, but the 268 cells revised by more than 1 bp moved by a median of 39 bp. Four banks account for 257 of the 292 changed cells: Banco Pichincha (146), Bancolombia (51), Banco de Occidente (36) and Davivienda (24). The five snapshot-only cells are bank 51's three segments in January 2021 (Ban100 S.A. in the snapshot; the archived workbooks call it Procredit, then Credifinanciera, then Bancien), Banco Pichincha corporativo in March 2022 and bank 66's pymes in May 2022. `revisions` in `scripts/realtime.py` regenerates the table, and a test checks it against the [recorded results](../realtime-2026-12-04.json).
 
 ## 4. Design of the comparison
 
@@ -119,7 +119,7 @@ These are not comparable with the 103-date figures in lessons 2–5, since the d
 **Solutions.**
 
 1. The workbook existed from the stamp onward, but nothing records when it was posted. $\delta=0$ assumes posting on the stamp date, the earliest possible, so every feasibility verdict at $\delta=0$ is the most permissive one consistent with the evidence. A larger true delay removes dates, as the $\delta=31$ rows show.
-2. The set of scored banks and their weights. A bank present in one vintage only (Bancien in January 2021, for example) would contribute to one score and not the other. The difference would then mix forecast quality with composition. Matching keys and fixing the weights removes that term.
+2. The set of scored banks and their weights. A bank present in one vintage only (bank 51, Ban100 S.A., in January 2021, for example) would contribute to one score and not the other. The difference would then mix forecast quality with composition. Matching keys and fixing the weights removes that term.
 3. The archived origin ratio would be $6.75550+0.12832=6.88382\%$. The error would be $6.88382-6.00250=0.88132$ pp and its square 0.77672 pp², only 0.21 pp² above the revised-input loss of 0.56700. Since loss is squared, the gross-balance part of the revision causes most of the 0.94 pp² gap.
 
 Run `python3 scripts/archives.py replay` to re-extract the panel from the verified workbooks, and `python3 scripts/realtime.py "$snapshot"` (about six minutes on 18 cores) to regenerate the [recorded results](../realtime-2026-12-04.json).

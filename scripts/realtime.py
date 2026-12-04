@@ -72,8 +72,8 @@ def feasible(decision, lag, released, delay):
 
 def candidate_dates(lag, months_after, released):
     """Decision dates whose origin and target month both have an archived workbook."""
-    last = max(released)
-    return [d for d in range(FIRST_DECISION, last + 1) if d - lag in released and d + months_after <= last]
+    return [d for d in range(FIRST_DECISION, max(released) + 1)
+            if d - lag in released and d + months_after in released]
 
 
 # ---------------------------------------------------------------- forecasts

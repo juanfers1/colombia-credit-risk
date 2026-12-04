@@ -107,6 +107,19 @@ class AvailabilityTests(unittest.TestCase):
         dates = candidate_dates(3, 3, released)
         self.assertEqual((month_end(dates[0]), month_end(dates[-1])), (date(2017, 12, 31), date(2023, 5, 31)))
 
+    def test_a_missing_target_workbook_removes_the_date(self):
+        released = generated(load_panel()["releases"])
+        target = 2020 * 12 + 5                        # June 2020, the target of the 31 March 2020 decision
+        gap = {m: g for m, g in released.items() if m != target}
+        self.assertIn(target - 3, candidate_dates(3, 3, released))
+        self.assertNotIn(target - 3, candidate_dates(3, 3, gap))
+
+    def test_an_empty_decision_list_scores_no_dates(self):
+        direct, carry, dated, choices = components.forecasts(as_rows(load_panel()["records"]),
+                                                             "forecast_3m", 3, "full", [])
+        self.assertEqual((direct, carry, choices), ({}, {}, []))
+        self.assertTrue(all(by_date == {} for by_date in dated.values()))
+
 
 class FrozenRealtimeTests(unittest.TestCase):
     def setUp(self):
