@@ -43,15 +43,20 @@ Primary target, lag 3, full panel: exposure RMSE 1.33 points, portfolio RMSE 0.4
 
 The [paired system-feature experiment](docs/boosting-system-ablation.json) independently refits both boosting variants on the 103 primary dates. With the two system changes, exposure RMSE falls from 1.3495 to 1.3465 points, improving on every date in the six-month reversal window. Carry-forward remains at 1.3286. The README includes the command. The default suite also checks the primary feature sets share the same training rows and reproduces both variants on two reversal dates.
 
-## Next — separate forecasts of overdue and gross balances
+## Done — separate forecasts of overdue and gross balances
 
-**Start here.** Two learned models with different shapes lose to carry-forward at the primary horizon, and both lose in late 2021. Lesson 2 found that most of the squared error comes from changes in overdue pesos. Forecast the numerator and the denominator separately, combine them into a ratio, and test whether that beats a direct forecast of the ratio on the same pairs.
+[Lesson 5](docs/learning/05-component-forecasts.md) derives the component identity, explains why conditional means need not recombine to the mean ratio, and checks the calculation on Bancolombia pymes. Run `python3 scripts/components.py data/reference/*.gz > /tmp/components.json` and compare the output with [the frozen report](docs/components-2026-12-03.json). All 12 configurations include all segments pooled and individually. The report records every dated variant choice, the fitted penalties, the validation interval and losses when sufficient history exists.
 
-**Done when**
+At each decision the selector chooses among carry-forward, overdue only, gross only and both using inner validation loss on the clipped ratio. The fixed gross-only variant achieved lower exposure RMSE than carry-forward at every primary lag on this vintage, but it was identified retrospectively. The dated selector loses to carry-forward on the full panel at all three lags. At lag 3 the selector chose both components at all six reversal dates. Gross only raises the full-period exposure shortfall to 0.407 pp from 0.387 for carry-forward. Keep carry-forward as the primary comparator for the risk-cap decision.
 
-- Two component targets are defined per bank–segment, both relative to the origin, with realized component labels admitted to training only after their release: the numerator change scaled by origin exposure, $(A_{t+h} - A_t)/G_t$ in percentage points, which handles $A_t = 0$, and the denominator growth $\log(G_{t+h}/G_t)$. With $a$ in percentage points, the ratio forecast in percentage points is $(100 A_t/G_t + \hat a)e^{-\hat g}$, clipped to $[0, 100]$. Zero for both components reproduces carry-forward, and a test proves it.
-- Each component is forecast with ridge on the same features, weights and inner split; boosting is optional if its runtime stays documented. Results report the same metrics and paired comparisons with carry-forward, direct ridge and boosting for both targets, lags 2–4 and both panels. They state which component's error dominates, using the numerator/denominator split of lesson 2, and whether the 2021–2022 losses shrink.
-- A lesson explains why the ratio of two forecasts differs from the forecast of a ratio, with a hand-solvable example of the combination and a check with its solution.
+## Next — backtest on the public historical releases
+
+Start with the two pinned July and August 2023 SFC workbooks and the reconciliation in [the data notes](docs/data.md#isolating-the-difference-between-releases). Extend to the available monthly archives. This addresses whether revisions and the assumed release lag affected the model comparison.
+
+- Inventory the available workbooks with their URLs, month, publication-date evidence or bounds, retrieval date and SHA-256. Record gaps, ambiguous dates and layout changes. Provide an offline replay from the pinned files used.
+- Reconstruct as-published bank–segment balances, preserve their vintage and check the overlapping 2023 cells against the existing archive reconciliation. Define the forecast truth vintage separately from the features available at issue time.
+- On matched dates and pairs, compare carry-forward, direct ridge, boosting and the component rules under archived availability versus the revised snapshot. Report coverage, exposure RMSE and shortfall. Document periods with insufficient archive history, and use sensitivity bounds where exact release dates are unknown.
+- Add a worked lesson tracing one decision from the releases it could access through its outcome, and tests that a later release or revision cannot enter an earlier decision.
 
 ## Real-data principle
 
@@ -70,14 +75,13 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Following milestones
 
-1. **Real vintages.** Download the archived monthly workbooks, verify each against a pinned hash, and record per-month release-date bounds and as-published balances. Rerun carry-forward and the learned models on the values available at each decision date, and report the difference from the December 2026 vintage. This replaces the single assumed lag and turns the pseudo-real-time backtest into a real-time one where the archives allow.
-2. **Calibrate from public data.** Build dated inputs for the optimizer: lending rates by commercial credit type and company size, funding cost per bank from the CUIF, expected loss from provisions and write-offs, and the starting mix from the SFC panel. Document the mapping from company size (grande, mediana, pequeña, micro) to the corporativo, empresarial and pymes segments as an analytical decision with a sensitivity check, since the SFC does not publish it. Set risk limits from the historical distribution of arrears ratios. Add a real-number version of the lesson 1 allocation example.
-3. **Optimize.** Use the calibrated inputs, not synthetic margins. Compare forecast-driven and carry-forward allocations using realized arrears, breach frequency and modeled margin. Document infeasibility and the binding limits. Flag changes in compliance under a frozen-denominator sensitivity and explain its limits as a counterfactual.
-4. **Explain in Spanish.** Translate a committee question into a validated scenario, call the solver, and ground the explanation in its results and dated public reports. Test numbers, parameter changes and citations against fixtures.
-5. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
+1. **Calibrate from public data.** Build dated inputs for the optimizer: lending rates by commercial credit type and company size, funding cost per bank from the CUIF, expected loss from provisions and write-offs, and the starting mix from the SFC panel. Document the mapping from company size (grande, mediana, pequeña, micro) to the corporativo, empresarial and pymes segments as an analytical decision with a sensitivity check, since the SFC does not publish it. Set risk limits from the historical distribution of arrears ratios. Add a real-number version of the lesson 1 allocation example.
+2. **Optimize.** Use the calibrated inputs, not synthetic margins. Compare forecast-driven and carry-forward allocations using realized arrears, breach frequency and modeled margin. Document infeasibility and the binding limits. Flag changes in compliance under a frozen-denominator sensitivity and explain its limits as a counterfactual.
+3. **Explain in Spanish.** Translate a committee question into a validated scenario, call the solver, and ground the explanation in its results and dated public reports. Test numbers, parameter changes and citations against fixtures.
+4. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 57 tests in about 30 seconds and skips the full boosting regeneration unless `FULL_REGENERATION=1` is set. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 64 tests in about 40 seconds and skips the full boosting regeneration unless `FULL_REGENERATION=1` is set. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 The real-vintages milestone downloads about 27 MB of archived SFC workbooks. The calibration milestone queries three more datos.gov.co datasets and needs network access.

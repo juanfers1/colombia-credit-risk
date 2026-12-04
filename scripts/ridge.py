@@ -234,26 +234,31 @@ def training_pairs(table, horizon, panel, system=None):
     return index, dict(by_month)
 
 
-def choose_and_fit(moments_by_month, train_months, horizon):
-    """Pick the penalty on the last VALIDATION_MONTHS training origins, then refit on all of them.
+def validation_split(months, horizon):
+    """Use the last twelve eligible origins for validation and purge unmatured fit labels."""
+    validation = months[-VALIDATION_MONTHS:]
+    fitting = [m for m in months if validation and m <= validation[0] - horizon]
+    if len(validation) < VALIDATION_MONTHS or len(fitting) < MIN_FIT_MONTHS:
+        return [], []
+    return fitting, validation
 
-    Fitting origins for validation end `horizon` months before the first validation
-    origin, so no fitting label falls inside the validation period.
-    """
-    train_months = sorted(m for m in train_months if m in moments_by_month)
-    if len(train_months) < MIN_FIT_MONTHS + VALIDATION_MONTHS:
-        return math.inf, None, None
-    validation = train_months[-VALIDATION_MONTHS:]
-    fitting = [m for m in train_months if m <= validation[0] - horizon]
-    if len(fitting) < MIN_FIT_MONTHS:
-        return math.inf, None, None
+
+def tune_penalty(moments_by_month, fitting, validation):
+    """Return the winning penalty and its fitting-only model for held-out prediction."""
     fit_m, val_m = total(moments_by_month, fitting), total(moments_by_month, validation)
-    # Validation scores the unclipped linear prediction through the moment sums, which
-    # is exact and fast. Test predictions are clipped to [0, 100]; clipping can only
-    # reduce an error, so the two losses agree unless a prediction leaves that range.
     a = standardizer(fit_m)
-    scores = {p: loss(val_m, a, fit(fit_m, a, p)) for p in PENALTIES}
-    best = min(PENALTIES, key=lambda p: (scores[p], -p))     # ties go to the larger penalty
+    models = {p: fit(fit_m, a, p) for p in PENALTIES}
+    best = min(PENALTIES, key=lambda p: (loss(val_m, a, models[p]), -p))
+    return best, models[best], a
+
+
+def choose_and_fit(moments_by_month, train_months, horizon):
+    """Tune on dated validation origins, then refit on all eligible origins."""
+    train_months = sorted(m for m in train_months if m in moments_by_month)
+    fitting, validation = validation_split(train_months, horizon)
+    if not fitting:
+        return math.inf, None, None
+    best, _, _ = tune_penalty(moments_by_month, fitting, validation)
     all_m = total(moments_by_month, train_months)
     a = standardizer(all_m)
     return best, fit(all_m, a, best), a
