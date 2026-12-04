@@ -113,7 +113,7 @@ Labelled pairs usable for training at three forecast origins:
 
 **Horizon consequence.** With a three-month lag, the newest report at a decision date *d* is for month *d* − 3. Its three-calendar-month target is the month-end *d* itself. The current target therefore nowcasts the month that is ending. A forecast three months beyond the decision date needs a six-report-month target. The [measurement lesson](learning/01-balances-to-decisions.md) works through this. The project scores both and treats the forecast three months after the decision date as primary, because the optimizer's risk cap applies at the end of the allocation quarter. [Lesson 2](learning/02-forecast-evaluation.md) records the decision and scores carry-forward on both targets.
 
-**Vintage.** All values come from the December 2026 vintage. Release dates are respected, but the values an analyst saw at the time may differ, as bank 23's revision of 2023 figures shows. Backtests on this table are pseudo-real-time and must not be described as real-time validation.
+**Vintage.** All values come from the December 2026 vintage. Release dates are respected, but the values an analyst saw at the time may differ, as bank 23's revision of 2023 figures shows. Backtests on this table are pseudo-real-time and must not be described as real-time validation. The [archived releases](#archived-monthly-releases) below give the first-published values for 2015–2023.
 
 ### Coverage of the full and balanced panels
 
@@ -123,3 +123,15 @@ Labelled pairs usable for training at three forecast origins:
 | Balanced (18 codes) | 7,614 | 18 | 7,452 | 0 | 162 | 0 | 101 |
 
 "Beyond snapshot" covers July to September 2026, whose labels fall after the September 2026 cut-off. "Not reported" labels come from series that stop or pause: for example, Multibank (61) ends in January 2020, and J.P. Morgan's corporativo series (64) has gaps of 9 and 7 months. `months_since_previous_report` exposes each gap, and missing months never receive rows. Restricting to the balanced panel removes every reporting gap. It also drops 1,952 labelled pairs (21% of them) from 11 bank codes. Together these banks held about 1.3% of the panel's gross balance in December 2025. The balanced panel therefore barely changes an exposure-weighted score, but it changes an equal-pair score and excludes the small and newer banks a model would otherwise learn from.
+
+## Archived monthly releases
+
+The [archive page](https://www.superfinanciera.gov.co/publicaciones/61036/), read on 2026-12-04 at 03:29 UTC, links one workbook per month. The [manifest](archive-manifest-2026-12-04.json) pins the 104 months from January 2015 to August 2023 with URL, filename, format, size, SHA-256, retrieval time, generation stamp and any identical Wayback Machine capture. It also records the 31 older links not used and the Wayback queries. No workbook after August 2023 is listed.
+
+- **Extraction.** `scripts/archives.py` reads `.xlsx` with `zipfile` and the 35 legacy `.xls` files with the standard-library BIFF8 reader in `scripts/xls.py`. It keeps the corporativo, empresarial and pymes rows of the COMERCIAL block for every bank column with prefix 01 and rejects a workbook whose balance date differs from its listed month. The result, 6,953 bank–segment–month records, is committed as [archive-panel-2026-12-04.json.gz](../data/reference/archive-panel-2026-12-04.json.gz) and verified against the manifest digest on load.
+- **Checks.** Rebuilding *Indicador por Mora* from the bank columns matches the Total Sistema cell within $10^{-6}$ bp in 99 workbooks and within 0.96 bp in the other five. The July and August 2023 bank sums equal the [earlier reconciliation](#isolating-the-difference-between-releases) within COP 0.01.
+- **Release evidence.** Cell B5 of the Bancos sheet records when each workbook was generated, a lower bound on its publication. The 2015–2016 workbooks were all regenerated on 2017-02-22. From 2017 the median delay after month-end is 55 days (range 35–206), and nine months exceed the three-month lag. The 58 Wayback captures are byte-identical to the downloads, but most date from October 2022 and do not date first posting.
+- **Revisions.** 292 of 6,953 cells differ from the December 2026 snapshot by more than COP 1, concentrated in Banco Pichincha, Bancolombia, Banco de Occidente and Davivienda. Five snapshot cells have no archived counterpart.
+- **Replay.** `python3 scripts/archives.py replay` downloads the workbooks once (33.8 MB) into the ignored `data/raw/sfc-archive/`, verifies each SHA-256, re-extracts them and compares the panel digest with the manifest. On 2026-12-04 it reproduced `d600e3c7…` in five seconds from the cache. `python3 scripts/archives.py inventory` lists the page's current links.
+
+[Lesson 6](learning/06-archived-releases.md) explains the vintages, the reader, the feasibility rule and the backtest on these releases.

@@ -107,19 +107,19 @@ def scored_forecast(p, prediction, gross, future):
             "numerator_change_pp": n, "denominator_change_pp": g}
 
 
-def run_config(args):
-    rows, target, lag, panel = args
+def forecasts(rows, target, lag, panel, decisions=None):
+    """Direct ridge, carry-forward and every component rule, as pairs by decision date."""
     horizon = lag + ridge.TARGETS[target]
     table, _ = ridge.build(rows, lag, horizon)
     index, labels, moments = prepare(table, panel)
     direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel)
     dated = {k: {} for k in (*VARIANTS[1:], "selected")}
-    decisions = []
-    for d in ridge.decision_months():
+    choices = []
+    for d in decisions or ridge.decision_months():
         training, _ = ridge.split(table, d, lag)
         months = {ridge.month_index(r["month_end"]) for r in training}
         choice, models, diag = fit_decision(labels, moments, months, horizon)
-        decisions.append({"date": ridge.month_end(d).isoformat(), "choice": choice, **diag})
+        choices.append({"date": ridge.month_end(d).isoformat(), "choice": choice, **diag})
         for by_date in dated.values():
             by_date[d] = []
         for p in carry[d]:
@@ -131,7 +131,12 @@ def run_config(args):
             for name in dated:
                 pred, gross = forecast(choice if name == "selected" else name, p["prediction_pp"], a, g)
                 dated[name][d].append(scored_forecast(p, pred, gross, future))
+    return direct, carry, dated, choices
 
+
+def run_config(args):
+    rows, target, lag, panel = args
+    direct, carry, dated, decisions = forecasts(rows, target, lag, panel)
     results = []
     for segment in ("all", *ridge.SEGMENTS.values()):
         def pick(by_date):
