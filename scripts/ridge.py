@@ -27,6 +27,8 @@ else:
 FEATURES = ("ratio_pp", "change_1m_pp", "change_3m_pp", "change_6m_pp", "ratio_3m_plus_pp",
             "gross_growth_3m", "gross_growth_12m", "log_gross", "empresarial", "pymes")
 HISTORY = (0, 1, 3, 6, 12)                  # report months each feature row looks back
+SYSTEM_FEATURES = ("system_change_1m_pp", "system_change_3m_pp")
+SYSTEM_HISTORY = (1, 3)
 PENALTIES = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, math.inf)   # inf = carry-forward
 VALIDATION_MONTHS = 12
 MIN_FIT_MONTHS = 12
@@ -34,11 +36,43 @@ SEGMENT_CODES = {name: code for code, name in SEGMENTS.items()}
 DIGITS = 6
 
 
-def features(index, bank, segment_code, month, as_of):
+def system_changes(table):
+    """Exposure-weighted change in the arrears ratio across all banks and segments, by report month.
+
+    For month t and k in SYSTEM_HISTORY the value is sum_i G_it (r_it - r_i,t-k) / sum_i G_it
+    in percentage points, over every bank-segment with valid reports in both months,
+    whatever the panel. Matching the rows keeps entries and exits out of the change.
+    Returns {month: (values, available_on)}, the release date being month t's.
+    """
+    by_month = defaultdict(dict)
+    released = {}
+    for r in table:
+        if r["valid_balance"]:
+            month = month_index(r["month_end"])
+            by_month[month][(r["bank_code"], r["segment_code"])] = (
+                100 * float(r["ratio_residual"]), float(r["gross_cop"]))
+            released[month] = max(released.get(month, r["available_on"]), r["available_on"])
+    out = {}
+    for month, now in by_month.items():
+        values = []
+        for back in SYSTEM_HISTORY:
+            before = by_month.get(month - back, {})
+            common = [key for key in now if key in before]
+            weight = sum(now[key][1] for key in common)
+            if not weight:
+                break
+            values.append(sum(now[key][1] * (now[key][0] - before[key][0]) for key in common) / weight)
+        else:
+            out[month] = (values, released[month])
+    return out
+
+
+def features(index, bank, segment_code, month, as_of, system=None):
     """Feature vector for one bank-segment at one report month, using only rows public by `as_of`.
 
     Raises ValueError if any row it needs was not yet public. Returns None if the
     history is incomplete, in which case the caller falls back to carry-forward.
+    With `system` from system_changes, the two system-wide changes are appended.
     """
     rows = {}
     for back in HISTORY:
@@ -58,10 +92,18 @@ def features(index, bank, segment_code, month, as_of):
         return float(rows[back]["gross_cop"])
 
     segment = SEGMENTS[segment_code]
-    return [ratio(0), ratio(0) - ratio(1), ratio(0) - ratio(3), ratio(0) - ratio(6),
-            100 * float(rows[0]["ratio_3m_plus"]),
-            math.log(gross(0) / gross(3)), math.log(gross(0) / gross(12)), math.log(gross(0)),
-            float(segment == "empresarial"), float(segment == "pymes")]
+    x = [ratio(0), ratio(0) - ratio(1), ratio(0) - ratio(3), ratio(0) - ratio(6),
+         100 * float(rows[0]["ratio_3m_plus"]),
+         math.log(gross(0) / gross(3)), math.log(gross(0) / gross(12)), math.log(gross(0)),
+         float(segment == "empresarial"), float(segment == "pymes")]
+    if system is None:
+        return x
+    entry = system.get(month)
+    if entry is None:
+        return None
+    if entry[1] > as_of:
+        raise ValueError(f"System change for {month_end(month)} is not public on {as_of}")
+    return x + entry[0]
 
 
 def solve(matrix, vector):
@@ -174,7 +216,7 @@ def predict(beta, a, x):
     return sum(beta[i] * sum(a[i][k] * z[k] for k in range(len(z))) for i in range(len(beta)))
 
 
-def training_pairs(table, horizon, panel):
+def training_pairs(table, horizon, panel, system=None):
     """Labelled pairs with complete features, grouped by origin month. Features are dated at the origin."""
     index = {(r["bank_code"], r["segment_code"], month_index(r["month_end"])): r for r in table}
     by_month = defaultdict(list)
@@ -184,7 +226,7 @@ def training_pairs(table, horizon, panel):
         if panel == "balanced" and not r["balanced_panel"]:
             continue
         month = month_index(r["month_end"])
-        x = features(index, r["bank_code"], r["segment_code"], month, r["available_on"])
+        x = features(index, r["bank_code"], r["segment_code"], month, r["available_on"], system)
         if x is None:
             continue
         y = 100 * (float(r["target_ratio_residual"]) - float(r["ratio_residual"]))
@@ -217,13 +259,18 @@ def choose_and_fit(moments_by_month, train_months, horizon):
     return best, fit(all_m, a, best), a
 
 
-def evaluate_config(rows, target, lag, panel):
+def evaluate_config(rows, target, lag, panel, use_system=False):
+    """Ridge and carry-forward pairs by decision date for one configuration.
+
+    With use_system, the two system-wide changes are added to the features.
+    """
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
-    index, pairs_by_month = training_pairs(table, horizon, panel)
+    system = system_changes(table) if use_system else None
+    index, pairs_by_month = training_pairs(table, horizon, panel, system)
     moments_by_month = {}
     for month, pairs in pairs_by_month.items():
-        m = Moments(len(FEATURES) + 1)
+        m = Moments(len(FEATURES) + 1 + (len(SYSTEM_FEATURES) if use_system else 0))
         m.add_month(pairs)
         moments_by_month[month] = m
     ridge_by_date, carry_by_date, penalties, fallbacks, short_history = {}, {}, [], 0, 0
@@ -241,7 +288,7 @@ def evaluate_config(rows, target, lag, panel):
         ridge = []
         for p in carry:
             x = features(index, p["bank_code"], SEGMENT_CODES[p["segment"]],
-                         month_index(p["origin_month_end"]), as_of)
+                         month_index(p["origin_month_end"]), as_of, system)
             change = 0.0
             if x is None:
                 fallbacks += 1

@@ -26,8 +26,10 @@ python3 scripts/compare_archives.py "$snapshot"
 python3 scripts/modeling_table.py "$snapshot"
 python3 scripts/baseline.py "$snapshot"
 python3 scripts/ridge.py "$snapshot"
+python3 scripts/boosting.py "$snapshot"   # several minutes; uses every core
+python3 scripts/boosting.py "$snapshot" --primary-ablation --workers 10
 ```
 
-These commands run offline from a clean checkout using pinned SFC inputs. The modeling-table command writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The last two commands score the [carry-forward baseline](docs/learning/02-forecast-evaluation.md) and [ridge regression](docs/learning/03-ridge-regression.md) and print the results recorded in docs/. Ridge does not yet beat carry-forward on the primary target. Gradient boosting, the optimizer and the assistant are planned milestones.
+These commands run offline from a clean checkout using pinned SFC inputs. The modeling-table command writes the [dated modeling table](docs/data.md#dated-modeling-table) to the ignored data/processed/ folder. To fetch a later vintage, see [the data audit](docs/data.md#replay-from-a-clean-checkout). The forecast commands score the [carry-forward baseline](docs/learning/02-forecast-evaluation.md), [ridge regression](docs/learning/03-ridge-regression.md) and [gradient boosting](docs/learning/04-gradient-boosting.md) and print the results recorded in docs/. Neither learned model beats carry-forward on the primary target. Separate forecasts of the overdue and gross balances, the optimizer and the assistant are planned milestones.
 
 The intended development machine is an Apple Silicon Mac with 64 GB of memory. The bootstrap uses the Python standard library. The numerical pipeline should remain runnable without a model-provider account.
