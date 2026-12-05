@@ -1,0 +1,65 @@
+{
+ "file": "data/reference/calibration-17e9e8d16307.json.gz",
+ "sha256_uncompressed": "17e9e8d163072123aff4b97c1d387d7c2397a81e08f4f187b214b8437332fba5",
+ "command": "python3 scripts/calibration_fetch.py",
+ "note": "Responses were fetched on 2026-12-05 (UTC) and cached by query; retrieved_utc is when the snapshot was assembled.",
+ "sources": {
+  "cdt_rates": {
+   "dataset": "axk9-g2nh",
+   "url": "https://www.datos.gov.co/d/axk9-g2nh",
+   "rows": 5040,
+   "rows_updated_at": "2026-12-04T14:13:27+00:00",
+   "retrieved_utc": "2026-12-05T20:32:29+00:00",
+   "query_example": "select codigoentidad, date_trunc_ym(fechacorte) as month, subcuenta, sum(monto) as amount, sum(tasa * monto) as rate_x_amount, count(*) as days where tipoentidad=1 and uca=1 and subcuenta in (900,910) and fechacorte >= '2026-01-01T00:00:00' and fechacorte < '2027-01-01T00:00:00' group by codigoentidad, month, subcuenta order by codigoentidad, month, subcuenta limit 50000"
+  },
+  "cuif": {
+   "dataset": "mxk5-ce6w",
+   "url": "https://www.datos.gov.co/d/mxk5-ce6w",
+   "rows": 40609,
+   "rows_updated_at": "2026-11-17T22:36:48+00:00",
+   "retrieved_utc": "2026-12-05T20:32:29+00:00",
+   "query_example": "select fecha_corte, codigo_entidad, nombre_entidad, cuenta, valor where tipo_entidad=1 and moneda=0 and cuenta in ('141000','149500','141005','149505','148710','812010','510200','510300','510400','210000','240000') and fecha_corte >= '2016-01-01' order by fecha_corte, codigo_entidad, cuenta, valor limit 50000 offset 0"
+  },
+  "lending_rates": {
+   "dataset": "w9zh-vetq",
+   "url": "https://www.datos.gov.co/d/w9zh-vetq",
+   "rows": 24754,
+   "rows_updated_at": "2026-12-04T23:23:06+00:00",
+   "retrieved_utc": "2026-12-05T20:32:13+00:00",
+   "query_example": "select fecha_corte, codigo_entidad, tipo_de_cr_dito, tama_o_de_empresa, sum(montos_desembolsados) as amount, sum(tasa_efectiva_promedio * montos_desembolsados) as rate_x_amount, sum(numero_de_creditos) as loans, count(*) as rows where tipo_entidad=1 and fecha_corte >= '2026-08-01T00:00:00' and fecha_corte < '2026-09-01T00:00:00' and tipo_de_cr_dito in ('Comercial ordinario','Comercial preferencial o corporativo') group by fecha_corte, codigo_entidad, tipo_de_cr_dito, tama_o_de_empresa order by fecha_corte, codigo_entidad, tipo_de_cr_dito, tama_o_de_empresa limit 50000"
+  }
+ },
+ "lending_rate_months": [
+  "2022-07",
+  "2026-08"
+ ],
+ "cuif_accounts": {
+  "141000": "commercial_gross",
+  "149500": "commercial_allowance",
+  "141005": "commercial_gross_a",
+  "149505": "commercial_allowance_a",
+  "148710": "commercial_countercyclical",
+  "812010": "commercial_written_off",
+  "510200": "interest_deposits_ytd",
+  "510300": "interest_bank_credit_ytd",
+  "510400": "interest_money_market_ytd",
+  "210000": "liabilities_amortized_cost",
+  "240000": "liabilities_bank_credit"
+ },
+ "cuif_duplicates": "2,771 (month, bank, account) keys appear more than once with identical values; they collapse. A conflicting duplicate raises.",
+ "regulation": {
+  "title": "Circular Basica Contable y Financiera, Capitulo XXXI, Anexo 1: modelos de referencia comercial y consumo",
+  "index_page": "https://www.superfinanciera.gov.co/publicaciones/10114386/normativa/normativa-general/circular-basica-contable-y-financiera-circular-externa--de--/anexos-capitulo-xxxi-10114386/",
+  "download": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1068017",
+  "filename": "cap31-anexo-1-rc.docx",
+  "sha256": "7da27530703ebb3a97b1383b8be4f46d5538289aacb95d2f178ce59b570271aa",
+  "retrieved_utc": "2026-12-04T22:30Z",
+  "index_page_modified": "2025-07-02",
+  "used": [
+   "size classes by assets: large > 15,000 SMMLV, medium 5,000-15,000, small < 5,000",
+   "PI is the probability of migrating to default within 12 months",
+   "PDI 55% for unsecured commercial loans, 80% after 210 days and 100% after 420 days in default",
+   "expected losses must be constituted as provisions/impairment"
+  ]
+ }
+}

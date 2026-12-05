@@ -135,3 +135,21 @@ The [archive page](https://www.superfinanciera.gov.co/publicaciones/61036/), rea
 - **Replay.** `python3 scripts/archives.py replay` downloads the workbooks once (33.8 MB) into the ignored `data/raw/sfc-archive/`, verifies each SHA-256, re-extracts them and compares the panel digest with the manifest. On 2026-12-04 it reproduced `d600e3c7…` in five seconds from the cache. `python3 scripts/archives.py inventory` lists the page's current links.
 
 [Lesson 6](learning/06-archived-releases.md) explains the vintages, the reader, the feasibility rule and the backtest on these releases.
+
+## Calibration inputs
+
+The [calibration manifest](calibration-manifest-2026-12-05.json) pins one snapshot, [calibration-17e9e8d16307.json.gz](../data/reference/calibration-17e9e8d16307.json.gz) (1.2 MB), fetched on 2026-12-05 with `python3 scripts/calibration_fetch.py`. Each source is a server-side SoQL aggregate whose query is recorded:
+
+| Source | Dataset | Content kept | Span | Rows |
+| --- | --- | --- | --- | ---: |
+| Lending rates (historical) | [`w9zh-vetq`](https://www.datos.gov.co/d/w9zh-vetq) | Weekly disbursed amount and amount × rate by bank, credit type (*ordinario*, *preferencial o corporativo*) and company size | Jul 2022 – Aug 2026 | 24,754 |
+| CUIF | [`mxk5-ce6w`](https://www.datos.gov.co/d/mxk5-ce6w) | Eleven accounts by bank, all currencies: commercial gross and category A balances, their allowances, written-off commercial loans, interest expense and interest-bearing liabilities | Jan 2016 – Sep 2026 | 40,609 |
+| CDT rates | [`axk9-g2nh`](https://www.datos.gov.co/d/axk9-g2nh) | Monthly issued amount and amount × rate by bank, branches (900) and treasury (910) | Jan 2018 – Dec 2026 | 5,040 |
+
+- **Publication.** The latest-weeks lending dataset (`qzsc-9esp`) showed the week ending 2026-11-27 on 2026-12-04, and CDT rates for 2026-12-02 were present on 2026-12-04; both are assumed public one month after month-end. The CUIF's September 2026 month was loaded on 2026-11-17 (48 days), and it gets the three-month lag used for Formato 453.
+- **Quality.** 2,771 CUIF (month, bank, account) keys appear more than once, all with identical values; they collapse, and a conflicting duplicate would raise. Year-to-date income and expense accounts are differenced into monthly flows, with January its own flow.
+- **Units.** Rates are effective annual percentages. CUIF values are pesos. The CDT amount unit is not documented on the portal and only weights the rate.
+- **Regulation.** The reference model used to interpret allowances as 12-month expected losses is Annex 1 of Chapter XXXI of the Circular Básica Contable y Financiera, pinned by SHA-256 in the manifest.
+- **Portal behaviour.** Large aggregates take 5–45 seconds each, and parallel requests were reset. The fetch caches every answer under the ignored `data/raw/calibration-cache/` and retries with backoff, so an interrupted run resumes.
+
+[Lesson 7](learning/07-calibration.md) derives the margin, the size-to-segment mapping and the caps from these inputs.
