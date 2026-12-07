@@ -152,7 +152,9 @@ The [calibration manifest](calibration-manifest-2026-12-05.json) pins one snapsh
 - **Regulation.** The reference model used to interpret allowances as 12-month expected losses is Annex 1 of Chapter XXXI of the Circular Básica Contable y Financiera, pinned by SHA-256 in the manifest.
 - **Portal behaviour.** Large aggregates take 5–45 seconds each, and parallel requests were reset. The fetch caches every answer under the ignored `data/raw/calibration-cache/` and retries with backoff, so an interrupted run resumes.
 
-[Lesson 7](learning/07-calibration.md) derives the margin, the size-to-segment mapping and the caps from these inputs.
+- **Product scope.** The primary report, [calibration-matched-2026-12-07.json](calibration-matched-2026-12-07.json), subtracts overdrafts and business credit cards from the lending-rate cells. It uses the product rows pinned in the [Formato 88 bridge snapshot](#formato-88-bridge-inputs), which come from the same `w9zh-vetq` release, and records their volume shares: 37.9% and 4.2% of *ordinario* firm volume. The all-products report, [calibration-2026-12-05.json](calibration-2026-12-05.json), regenerates byte for byte with `--products all_products`.
+
+[Lesson 7](learning/07-calibration.md) derives the margin, the size-to-segment mapping, the product scope and the caps from these inputs.
 
 ## Formato 88 bridge inputs
 

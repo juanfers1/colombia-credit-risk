@@ -1,6 +1,7 @@
 """Do forecast-driven allocations earn more or breach the arrears cap less than carry-forward?
 
-At each calibrated decision (docs/calibration-2026-12-05.json) the allocation of
+At each calibrated decision (docs/calibration-matched-2026-12-07.json; the
+all-products report docs/calibration-2026-12-05.json is a sensitivity) the allocation of
 lesson 7 is solved with segment arrears forecast by each model, using the same
 margins and caps. The plan uses only what was public at the decision: every bank-
 segment pair reporting at d - 3 is forecast, whether or not it reports later.
@@ -33,7 +34,8 @@ else:
     from ridge import SEGMENT_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
-CALIBRATION = ROOT / "docs/calibration-2026-12-05.json"
+CALIBRATION = ROOT / "docs/calibration-matched-2026-12-07.json"      # primary: without overdrafts and cards
+ALL_PRODUCTS = ROOT / "docs/calibration-2026-12-05.json"             # lessons 7-9 as first published
 TARGET, LAG, AHEAD = "forecast_3m", 3, 3           # arrears at d + 3, three-month release lag
 HORIZON = LAG + TARGETS[TARGET]                     # origin d - 3 to target d + 3
 PLAN = "by_size/average_cuif/performing"           # primary calibrated margins
@@ -115,13 +117,14 @@ def buffers(errors, d):
     return out
 
 
-def bank_margins(banks, snapshot, d, bank, config=PLAN):
-    """Lesson 7's margins for one bank: its own lending rates, funding cost and expected loss."""
+def bank_margins(banks, snapshot, d, bank, config=PLAN, minus=()):
+    """Lesson 7's margins for one bank: its own lending rates, funding cost and expected loss.
+    `minus` holds disbursements the product scope leaves out (any bank; filtered here)."""
     mapping, funding, loss = config.split("/")
     if funding != "average_cuif" or loss != "performing":
         raise ValueError("Per-bank margins use average funding and the performing loss")
     rows = [r for r in snapshot["lending_rates"]["rows"] if str(r["codigo_entidad"]) == bank]
-    rates = cal.lending_rates(rows, mapping)
+    rates = cal.lending_rates(rows, mapping, [r for r in minus if str(r["codigo_entidad"]) == bank])
     t = d - cal.LAGS["cuif"]
     f = cal.funding_rate(banks, t, bank=bank)
     el = cal.expected_loss_rate(banks, t, bank=bank)
@@ -132,17 +135,18 @@ def bank_margins(banks, snapshot, d, bank, config=PLAN):
     return {s: cal.quarterly(lending[s]) - cal.quarterly(f) - el / 4 for s in cal.SEGMENTS}
 
 
-def plan_inputs(rows, calibration, dates, snapshot=None, bank=BANK):
+def plan_inputs(rows, calibration, dates, snapshot=None, bank=BANK, excluded=None):
     """Everything each plan uses, by decision and scope: segment forecasts for every model (buffered
     rules included), margins, caps and buffers. Depends only on rows published by each decision."""
     decisions = {cal.index(x["decision"]): x for x in calibration["decisions"]}
     predicted, origins = forecasts(rows, TARGET, LAG, dates, unscored=True)
     book = balances(rows)
     scopes = {"system": None}
-    banks = None
+    banks, minus = None, ()
     if snapshot is not None:
         scopes["bank_" + bank] = bank
         banks = cal.cuif_series(cal.cuif_values(snapshot["cuif"]["rows"], cal.ACCOUNTS))
+        minus = cal.excluded_rows(snapshot, excluded, calibration.get("product_scope", "all_products"))
     errors = {scope: carry_errors(rows, book, code) for scope, code in scopes.items()}
     out = {}
     for d in dates:
@@ -151,7 +155,7 @@ def plan_inputs(rows, calibration, dates, snapshot=None, bank=BANK):
         system_margins = {s: Decimal(str(v)) for s, v in x["plans"][PLAN]["margin_pp"].items()}
         out[d] = {}
         for scope, code in scopes.items():
-            margins = system_margins if code is None else bank_margins(banks, snapshot, d, code)
+            margins = system_margins if code is None else bank_margins(banks, snapshot, d, code, minus=minus)
             if margins is None:
                 continue
             by_segment = segment_forecasts({m: predicted[m][d] for m in MODELS}, origins[d], code)
@@ -192,11 +196,13 @@ def newey_west(diffs, lag=NEWEY_WEST_LAG):
     return mean, math.sqrt(max(var, 0) / n)
 
 
-def evaluate(rows, calibration, snapshot=None, bank=BANK):
+def evaluate(rows, calibration, snapshot=None, bank=BANK, excluded=None):
+    """`excluded` is the bridge snapshot's outside_f88_products part, needed for per-bank margins
+    when the calibration report leaves products out."""
     book = balances(rows)
     last = max(m for m, _, _ in book)
     dates = sorted(cal.index(x["decision"]) for x in calibration["decisions"])
-    inputs, origins = plan_inputs(rows, calibration, dates, snapshot, bank)
+    inputs, origins = plan_inputs(rows, calibration, dates, snapshot, bank, excluded)
     results, banks, pending, buffer_log = [], [], [], []
     for d in dates:
         scored = d + AHEAD <= last
@@ -217,7 +223,8 @@ def evaluate(rows, calibration, snapshot=None, bank=BANK):
                     else:
                         (results if scope == "system" else banks).append(row)
     scored_dates = sorted({r["decision"] for r in results})
-    return {"target": TARGET, "lag_months": LAG, "plan": PLAN, "newey_west_lag": NEWEY_WEST_LAG,
+    scoped = {"product_scope": calibration["product_scope"]} if "product_scope" in calibration else {}
+    return {**scoped, "target": TARGET, "lag_months": LAG, "plan": PLAN, "newey_west_lag": NEWEY_WEST_LAG,
             "bank": bank, "buffer_quantiles": list(BUFFER_QUANTILES), "recent_decisions": RECENT_DECISIONS,
             "decisions_planned": len(dates), "decisions": len(scored_dates),
             "first_decision": scored_dates[0], "last_decision": scored_dates[-1],
@@ -275,9 +282,16 @@ def main():
     parser.add_argument("snapshot", type=Path, help="pinned Formato 453 snapshot")
     parser.add_argument("--calibration-snapshot", type=Path,
                         default=ROOT / "data/reference/calibration-17e9e8d16307.json.gz")
+    parser.add_argument("--calibration", type=Path, default=CALIBRATION,
+                        help=f"calibration report (default the primary; {ALL_PRODUCTS.relative_to(ROOT)} for all products)")
+    parser.add_argument("--bridge-snapshot", type=Path, default=cal.BRIDGE_SNAPSHOT,
+                        help="pinned bridge snapshot holding the excluded products")
     args = parser.parse_args()
-    report = evaluate(load_snapshot(args.snapshot), json.loads(CALIBRATION.read_text()),
-                      cal.load(args.calibration_snapshot))
+    calibration = json.loads(args.calibration.read_text())
+    excluded = None
+    if "product_scope" in calibration:
+        excluded = cal.load_bridge(args.bridge_snapshot)["outside_f88_products"]
+    report = evaluate(load_snapshot(args.snapshot), calibration, cal.load(args.calibration_snapshot), excluded=excluded)
     print(json.dumps(report, indent=1))
 
 

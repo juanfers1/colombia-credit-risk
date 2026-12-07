@@ -1,6 +1,6 @@
 # Did boosting learn when to be cautious? A buffered carry-forward benchmark
 
-Lesson 8 found that boosting breached the arrears cap on 20 of 45 decisions, against 24 for carry-forward, for 0.0023 pp less margin per quarter. Every model underpredicted while arrears rose, and boosting less than carry-forward. That leaves two explanations. Boosting may have learned when arrears were about to rise. Or any forecast that sits a little higher would have done as well. This lesson tests the second explanation with a benchmark anyone could have run: carry-forward plus a buffer taken from its own past errors. It first fixes how plans are dated, so that every plan can be computed at its decision. The results are in [docs/allocations-2026-12-07.json](../allocations-2026-12-07.json).
+Lesson 8 found that boosting breached the arrears cap on 25 of 45 decisions, against 29 for carry-forward, for 0.0026 pp less margin per quarter. Every model underpredicted while arrears rose, and boosting less than carry-forward. That leaves two explanations. Boosting may have learned when arrears were about to rise. Or any forecast that sits a little higher would have done as well. This lesson tests the second explanation with a benchmark anyone could have run: carry-forward plus a buffer taken from its own past errors. It first fixes how plans are dated, so that every plan can be computed at its decision. The results are in [docs/allocations-matched-2026-12-07.json](../allocations-matched-2026-12-07.json), with lesson 7's primary margins, which leave out overdrafts and business cards. The lesson was first published with all products; that run is [docs/allocations-2026-12-07.json](../allocations-2026-12-07.json), and section 5 compares the two.
 
 Prerequisites: the allocation and its scores (lessons 7 and 8), quantiles (lesson 7, section 4) and release dating (lessons 2 and 6).
 
@@ -13,7 +13,7 @@ In lesson 8, a model forecast bank–segment pair $i$ only if $i$ reported at bo
 
 **The test.** Delete every Formato 453 record after month $d-3$, recompute the plan inputs at $d$, and compare them with those computed from the full snapshot. The inputs are the forecasts of every model, the buffers of section 3, the margins and the caps. If anything published later leaked in, they would differ. They are identical for 30 September 2026 (`DecisionDateTests`), whose 74 origin pairs have no outcome yet, and for 31 October 2023.
 
-**What changed.** Forecasts moved on 16 of the 45 scored dates, by at most 0.00045 pp, because 1–2 small pairs had no report at $d+3$. Across the 1,350 scored comparisons (45 dates, 5 models, 3 caps, system and Bancolombia), no breach changed. Lesson 8's tables are unchanged. The plans for July–September 2026 are now recorded under `pending_plans`. They will be scored when October–December 2026 is published.
+**What changed.** Forecasts moved on 16 of the 45 scored dates, by at most 0.00045 pp, because 1–2 small pairs had no report at $d+3$. Across the 1,350 scored comparisons (45 dates, 5 models, 3 caps, system and Bancolombia), no breach changed. This check was run with the all-products margins, and lesson 8's tables did not change. The plans for July–September 2026 are now recorded under `pending_plans`. They will be scored when October–December 2026 is published.
 
 ## 2. A uniform buffer is a tighter cap
 
@@ -47,21 +47,21 @@ aggregated as in lesson 8: origin-weighted forecasts and realized ratios over th
 
 ## 4. A worked decision: 31 October 2023 again
 
-The cap is $c=4.911214\%$. Carry-forward forecast 2.336118, 4.789792 and 8.588416% for corporativo, empresarial and pymes. The margins are $m_{19}=2.589851$ and $m_{20}=3.094261$ pp. The buffers at this date were $b=0.020005$ (median) and $0.512123$ (75th percentile) pp.
+The cap is $c=4.911214\%$. Carry-forward forecast 2.336118, 4.789792 and 8.588416% for corporativo, empresarial and pymes. The margins are $m_{19}=1.843938$, $m_{20}=2.057290$ and $m_{21}=2.070746$ pp. The buffers at this date were $b=0.020005$ (median) and $0.512123$ (75th percentile) pp. Buffers come from forecast errors alone, so they do not depend on the margins.
 
-**Median buffer.** Empresarial becomes $4.789792+0.020005=4.809797\%$, still under the cap. The plan is all empresarial, as with carry-forward. It breaches by 0.328956 pp, as in lesson 8.
+**Median buffer.** By section 2, solve carry-forward against the cap $4.911214-0.020005=4.891209\%$. Empresarial, at 4.789792%, is still under it, so as in lesson 8 the plan fills the remaining room toward pymes: $x_{21}=(4.891209-4.789792)/(8.588416-4.789792)=0.026698$. It earns 2.057649 pp. The realized ratio is $0.973302(5.240170)+0.026698(9.347046)=5.349816\%$, a breach of 0.438602 pp, a little less than carry-forward's 0.460231.
 
-**75th-percentile buffer.** By section 2, solve carry-forward against the cap $4.911214-0.512123=4.399091\%$. Empresarial is above it and corporativo below, and empresarial earns more, so the plan lies on the corporativo–empresarial line:
+**75th-percentile buffer.** Solve carry-forward against the cap $4.911214-0.512123=4.399091\%$. Empresarial is above it and corporativo below. From corporativo, empresarial buys $0.213352/2.453674=0.0870$ pp of margin per point and pymes $0.226808/6.252298=0.0363$, so the plan lies on the corporativo–empresarial line:
 
 $$
 x_{20}=\frac{4.399091-2.336118}{4.789792-2.336118}=\frac{2.062973}{2.453674}=0.840769,\qquad x_{19}=0.159231 .
 $$
 
-The margin is $0.159231(2.589851)+0.840769(3.094261)=3.013943$ pp. The realized ratio is $0.159231(1.663123)+0.840769(5.240170)=4.670593\%$, under the cap. Boosting, which mixed 0.890234 empresarial, earned 3.038894 pp. The buffer avoided the same breach with 0.024951 pp less margin.
+The margin is $1.843938+0.840769(0.213352)=2.023318$ pp. The realized ratio is $0.159231(1.663123)+0.840769(5.240170)=4.670593\%$, under the cap. Boosting, which mixed 0.890234 empresarial, earned 2.033871 pp. The buffer avoided the same breach with 0.010553 pp less margin. With all products the shares were the same and the margins 3.013943 and 3.038894 pp. Both plans sit on the corporativo–empresarial line, where the forecasts alone set the shares.
 
 **Check.** What is the smallest buffer that would have avoided the breach on this date?
 
-**Solution.** Lesson 8's check showed that the plan stays under the cap when $x_{20}\le 0.908037$, using the realized ratios 1.663123 and 5.240170. With buffer $b$, and as long as the buffered empresarial forecast exceeds the cap, $x_{20}=(c-b-2.336118)/2.453674$. Setting $(2.575096-b)/2.453674\le 0.908037$ gives $b\ge 2.575096-2.228027=0.347069$ pp. Empresarial then forecasts $5.136861>c$, so the assumption holds. The median buffer (0.020) was too small and the 75th percentile (0.512) large enough. No rule fixed in advance knew that 0.347 was the right amount on this date.
+**Solution.** While $b\le c-4.789792=0.121422$, empresarial fits under the tightened cap and the plan holds empresarial and pymes, whose realized ratios both exceed $c$: a breach. For larger $b$ the plan is on the corporativo–empresarial line, as for the 75th-percentile buffer. Lesson 8's check showed that this line stays under the cap when $x_{20}\le 0.908037$, using the realized ratios 1.663123 and 5.240170. With buffer $b$, $x_{20}=(c-b-2.336118)/2.453674$. Setting $(2.575096-b)/2.453674\le 0.908037$ gives $b\ge 2.575096-2.228027=0.347069$ pp, which is above 0.121422, so the case holds. The median buffer (0.020) was too small and the 75th percentile (0.512) large enough. No rule fixed in advance knew that 0.347 was the right amount on this date. The answer is the same as with all-products margins, since the binding line is the same.
 
 ## 5. Results over 45 decisions
 
@@ -69,51 +69,53 @@ System-wide segments, primary margins, cap at the 75th percentile:
 
 | Policy | Breaches | Mean breach (pp) | Mean margin (pp/quarter) | Frozen breaches | Infeasible |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Carry-forward | 24 | 0.1935 | 2.3631 | 27 | 0 |
-| Boosting | 20 | 0.1854 | 2.3608 | 25 | 0 |
-| Buffer, expanding median | 21 | 0.1696 | 2.3603 | 23 | 0 |
-| Buffer, expanding 75th | 6 | 0.0217 | 2.3331 | 5 | 0 |
-| Buffer, expanding 90th | 0 | 0 | 2.3034 | 0 | 0 |
-| Buffer, recent median | 16 | 0.1667 | 2.3558 | 20 | 0 |
-| Buffer, recent 75th | 5 | 0.0472 | 2.3346 | 4 | 0 |
-| Buffer, recent 90th | 2 | 0.0180 | 2.3118 | 2 | 0 |
-| Perfect foresight | 0 | 0 | 2.3510 | 17 | 0 |
+| Carry-forward | 29 | 0.2947 | 1.6523 | 35 | 0 |
+| Boosting | 25 | 0.2860 | 1.6496 | 31 | 0 |
+| Buffer, expanding median | 25 | 0.2756 | 1.6494 | 29 | 0 |
+| Buffer, expanding 75th | 11 | 0.0723 | 1.6231 | 9 | 0 |
+| Buffer, expanding 90th | 2 | 0.0069 | 1.5942 | 0 | 0 |
+| Buffer, recent median | 23 | 0.3878 | 1.6471 | 27 | 0 |
+| Buffer, recent 75th | 12 | 0.1946 | 1.6276 | 11 | 0 |
+| Buffer, recent 90th | 8 | 0.1097 | 1.6083 | 8 | 0 |
+| Perfect foresight | 0 | 0 | 1.6442 | 20 | 0 |
 
-The expanding median buffer breached in 6 months of 2023, 12 of 2024, 2 of 2025 and 1 of 2026. Boosting breached in 5, 12, 2 and 1, almost the same months.
+The expanding median buffer breached in 2 months of 2022, 11 of 2023, 10 of 2024, 1 of 2025 and 1 of 2026. Boosting breached in 2, 10, 10, 2 and 1, almost the same months.
 
-**The comparison set in advance: boosting against the rule closest to it in margin.** At every cap that rule is the expanding median buffer:
+**The comparison set in advance: boosting against the rule closest to it in margin.** For the system that rule is the expanding median buffer at the 75th and 90th percentiles, and the recent median at the 50th. The expanding median is shown at every cap:
 
-| Cap | Boosting: breaches, margin | Median buffer: breaches, margin | Paired breach difference | Paired margin difference (pp) |
+| Cap | Boosting: breaches, margin | Expanding median: breaches, margin | Paired breach difference | Paired margin difference (pp) |
 | --- | --- | --- | ---: | ---: |
-| 50th percentile | 21, 2.3201 | 22, 2.3212 | +0.022 ± 0.021 | +0.0011 ± 0.0017 |
-| 75th percentile | 20, 2.3608 | 21, 2.3603 | +0.022 ± 0.021 | −0.0005 ± 0.0017 |
-| 90th percentile | 18, 2.3859 | 18, 2.3838 | 0.000 ± 0.000 | −0.0020 ± 0.0008 |
+| 50th percentile | 29, 1.6095 | 29, 1.6102 | +0.000 ± 0.031 | +0.0007 ± 0.0009 |
+| 75th percentile | 25, 1.6496 | 25, 1.6494 | +0.000 ± 0.031 | −0.0003 ± 0.0009 |
+| 90th percentile | 26, 1.6802 | 26, 1.6791 | +0.000 ± 0.031 | −0.0011 ± 0.0006 |
 
-The differences are buffer minus boosting, with Newey–West standard errors at lag 5 (lesson 8, section 6). The two policies differ by at most one breach and a few thousandths of a point of margin. At the 90th percentile they breach on exactly the same dates.
+The differences are buffer minus boosting, with Newey–West standard errors at lag 5 (lesson 8, section 6). The expanding median breaches exactly as often as boosting at every cap, though not always on the same dates, for a few ten-thousandths of a point of margin. At the 50th percentile the recent median, 0.0004 pp from boosting in margin, breached 25 times against 29: a difference of −0.089 ± 0.095.
 
-**Bancolombia** (its own margins, forecasts and errors, system caps, 75th percentile): boosting breached 17 times with a margin of 2.9374 pp. The expanding median buffer breached 17 times with 2.9339 pp. The paired breach difference is 0.000 ± 0.031 and the margin difference −0.0035 ± 0.0037 pp.
+**Bancolombia** (its own margins, forecasts and errors, system caps). At the 75th percentile, boosting breached 22 times with a margin of 2.1132 pp. The expanding median buffer breached 23 times with 2.1141 pp: a paired breach difference of +0.022 ± 0.047 and a margin difference of +0.0009 ± 0.0022 pp. At the 50th and 90th percentiles the expanding median breached 23 and 25 times against boosting's 22 and 23. The rule closest in margin is the expanding median at the 50th percentile and the recent median at the 75th and 90th. The recent median breached 26 times at both, a difference of +0.089 ± 0.073 and +0.067 ± 0.079.
 
 **The trade-off.** Ordered by margin at the 75th percentile, each policy gives breaches against margin:
 
-- gross only 28 at 2.3658;
-- carry-forward 24 at 2.3631;
-- ridge 22 at 2.3615;
-- boosting 20 at 2.3608;
-- median buffer 21 at 2.3603;
-- selected 23 at 2.3595;
-- recent median 16 at 2.3558;
-- recent 75th 5 at 2.3346;
-- expanding 75th 6 at 2.3331;
-- recent 90th 2 at 2.3118;
-- expanding 90th 0 at 2.3034.
+- gross only 35 at 1.6555;
+- carry-forward 29 at 1.6523;
+- selected 28 at 1.6505;
+- ridge 26 at 1.6503;
+- boosting 25 at 1.6496;
+- expanding median 25 at 1.6494;
+- recent median 23 at 1.6471;
+- recent 75th 12 at 1.6276;
+- expanding 75th 11 at 1.6231;
+- recent 90th 8 at 1.6083;
+- expanding 90th 2 at 1.5942.
 
-The larger buffers buy far fewer breaches at a real cost: the expanding 75th gives up 0.030 ± 0.007 pp against carry-forward and cuts the breach rate by 0.40 ± 0.12. Perfect foresight, at 0 breaches and 2.3510, shows how much of that cost comes from not knowing which dates need caution. A buffer is cautious on every date. The ideal is cautious only when it matters.
+The larger buffers buy far fewer breaches at a real cost: the expanding 75th gives up 0.029 ± 0.003 pp against carry-forward and cuts the breach rate by 0.40 ± 0.10. Perfect foresight, at 0 breaches and 1.6442, shows how much of that cost comes from not knowing which dates need caution. A buffer is cautious on every date. The ideal is cautious only when it matters.
+
+**What the product scope changed.** With all products, the same table read: carry-forward 24 breaches at 2.3631, boosting 20 at 2.3608, the expanding median 21 at 2.3603, the expanding 75th 6 at 2.3331, the expanding 90th 0 at 2.3034, and perfect foresight 0 at 2.3510. The expanding median then differed from boosting by at most one breach at every cap, and it was the rule closest in margin everywhere. Under the primary margins every level falls by about 0.71 pp and breaches rise, because the plans hold more pymes and the cap binds more often (lesson 8, section 5). The comparison between boosting and the expanding median does not change.
 
 ## 6. What this shows and what it cannot
 
-- **Boosting's advantage is matched by a constant correction.** Over these 45 decisions, a rule anyone could have computed from carry-forward's own published errors matches boosting's breaches and margin to within one breach at every cap. It does so for the system and for Bancolombia. There is no evidence that boosting learned *when* to be cautious beyond being slightly higher on average.
-- **It does not show that boosting learned nothing.** With 45 overlapping decisions in a single arrears cycle, the standard errors are around 0.02 on breach rates. They cannot separate a constant shift from a small amount of timing. The planned backward extension (Formato 88, in the handoff) would add decisions from a different cycle.
-- **The recent window is the risky choice.** Its median was negative at first, below carry-forward, because arrears had fallen in 2020–2022. It became cautious only after 2024 errors were published. It did better here (16 breaches), but the rule would have hurt if the cycle had turned the other way.
+- **Boosting's advantage is matched by a constant correction.** Over these 45 decisions, a rule anyone could have computed from carry-forward's own published errors matches boosting's breaches and margin. For the system it breaches exactly as often at every cap; for Bancolombia it breaches one or two times more. This holds under both product scopes. There is no evidence that boosting learned *when* to be cautious beyond being slightly higher on average.
+- **It does not show that boosting learned nothing.** With 45 overlapping decisions in a single arrears cycle, the standard errors are 0.03–0.05 on breach rates. They cannot separate a constant shift from a small amount of timing. Earlier decisions from a different cycle would help, but lesson 10 showed that Formato 88 cannot supply them for three segments.
+- **The recent window is the risky choice.** Its median was negative at first, below carry-forward, because arrears had fallen in 2020–2022. It became cautious only after 2024 errors were published. For the system it did slightly better than the expanding median at the 75th percentile (23 breaches against 25). For Bancolombia it did worse (26 against 23), and the rule would have hurt if the cycle had turned the other way.
 - **Choices fixed in advance, and their limits.** The three quantiles and both windows were fixed before the run, and all six results are reported. The rule itself was written after lesson 8 showed a downward bias in 2022–2026. The buffer only uses errors public at each decision, so that knowledge cannot enter a plan. It may still have shaped the question.
 
 **Limits.**
@@ -122,4 +124,4 @@ The larger buffers buy far fewer breaches at a real cost: the expanding 75th giv
 - Errors are pooled across segments, so the buffer does not distinguish a risky segment from a safe one. A per-segment buffer would no longer be a cap change and could reorder the segments.
 - The quantile rule ignores the overlap of past errors, which share months like the scored decisions. It is a rule, not an estimated probability of breach.
 
-Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes).
+Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-matched-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes). Add `--calibration docs/calibration-2026-12-05.json` for the all-products report.
