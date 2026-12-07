@@ -30,7 +30,7 @@ The fields, their allowed values and defaults were fixed in [the handoff](../../
 | `product_scope` | Which products price lending ([lesson 7](07-calibration.md)) | `matched`, `all_products` | `matched` |
 | `mapping`, `funding`, `loss` | Calibration choices of lesson 7 | the recorded alternatives | primary |
 
-`scenario.validate` raises a `Refusal(code, message)` for anything outside these sets:
+`scenario.normalize` first checks the record itself. A field the schema does not name, such as `model` or `cap_value`, is refused with `campo_no_reconocido`; it is not dropped. A value of the wrong type, such as `"models": 42` or a cap written as the string `"4,8"`, is refused with `campo_mal_formado`. A field that is omitted, or set to `null`, takes its default. Then `scenario.validate` raises a `Refusal(code, message)` for any value outside the sets above:
 
 | Code | When |
 | --- | --- |
@@ -39,10 +39,24 @@ The fields, their allowed values and defaults were fixed in [the handoff](../../
 | `banco_no_calculado` | A bank other than Bancolombia |
 | `configuracion_no_disponible_por_banco` | Bancolombia with a non-primary mapping, funding or loss (lesson 8 computed only the primary one) |
 | `limite_fuera_de_rango` | A cap value outside the recorded range |
-| `modelo_no_disponible` | A model with no recorded forecast |
+| `modelo_no_disponible` | A model with no recorded forecast, for example ARIMA, or a buffer quantile lesson 9 did not compute |
+| `opcion_no_disponible` | A mapping, funding or loss basis that lesson 7 did not compute |
+| `limite_ambiguo` | Both a cap quantile and a cap value (in a scenario JSON) |
+| `campo_no_reconocido`, `campo_mal_formado` | A field the schema does not have, or a value of the wrong type |
 | `fuera_de_alcance` | Not a question about the simulated allocations, for example investment advice |
 
-A question with no date gets the clarification `falta_fecha`. **A refusal takes precedence over a clarification.** "What did the model suggest for Davivienda?" is refused even though it also lacks a date, because no date would make it answerable.
+**Omitted against stated.** A field the question does not mention takes its default, or the previous scenario's value in a follow-up. A choice the question *states* is used exactly as stated, or the assistant asks about it, or it refuses. A stated choice never becomes a default. The interpreter asks for clarification when the question:
+
+| Code | When |
+| --- | --- |
+| `falta_fecha` | Gives no date, or only a year («¿Y en el año 2024?»), even in a follow-up |
+| `fecha_no_es_cierre` | Gives a date that is not a month-end, such as 15/05/2024 |
+| `varias_fechas` | Names more than one date |
+| `limite_ambiguo` | Gives two caps, or a percentage that is not clearly the cap («¿más del 50 % a pymes?») |
+
+**A refusal takes precedence over a clarification.** "What did the model suggest for Davivienda?" is refused even though it also lacks a date, because no date would make it answerable. The interpreter therefore validates everything except the date before asking for one.
+
+A cap value keeps its sign, so «un límite de mora de -4,8 %» is refused as out of range instead of read as 4.8%. A buffer is parsed together with its own percentile before the cap is read. In «usa el colchón del percentil 90 con un límite de mora de 4,8 %», the 90 belongs to the buffer and the 4,8 % is the cap.
 
 Why refuse instead of extrapolating? Outside the recorded range the solver has no calibrated inputs: no lending rate, no forecast and no realized arrears. Any answer would be a number this project never computed, which [the real-data principle](../../HANDOFF.md#real-data-principle) forbids. A refusal with a reason tells the reader what *is* available. For example: «Las decisiones calibradas son los cierres de mes del 31 de octubre de 2022 al 30 de septiembre de 2026.»
 
@@ -118,7 +132,16 @@ A follow-up question (q02, q03, q08, q22) is interpreted with the expected scena
 
 The held-out set's first and only scoring gave 10/10. After it, the explainer's wording was shortened without changing the interpreter or any number. For example, the shadow price is now defined once per answer. The faithfulness and attribution scores above are from the final wording.
 
-**What these scores measure.** Exact match on 10 held-out questions is a small sample. With 10/10 the one-sided 95% lower bound on the accuracy is $0.05^{1/10}\approx 0.74$ (the Clopper–Pearson bound for zero failures). A bigger limit is that one author wrote both the fixtures and the rules. The held-out score measures coverage of that author's phrasing, not of a real committee's. A committee member could easily write "¿y en el último trimestre de 2023?", which the rules do not handle. The fixtures are the benchmark a model-based interpreter would be scored on, with the same checks.
+**What these scores measure.** Exact match on 10 held-out questions is a small sample. With 10/10 the one-sided 95% lower bound on the accuracy is $0.05^{1/10}\approx 0.74$ (the Clopper–Pearson bound for zero failures). A bigger limit is that one author wrote both the fixtures and the rules. The held-out score measures coverage of that author's phrasing, not of a real committee's. A committee member could easily write "¿y en el último trimestre de 2023?". The rules do not read quarters; they now ask which month-end of 2023 is meant. The fixtures are the benchmark a model-based interpreter would be scored on, with the same checks.
+
+**What the review found.** The pull-request review asked new questions, and four kinds of error appeared that the 10/10 held-out score had not shown:
+
+1. A buffer's percentile was read as the cap, and the buffer fell back to the median. «Usa el colchón del percentil 90 con un límite de mora de 4,8 %» ran the median buffer at the 90th-percentile cap, 5.477359%, and held 17.57% pymes. The requested scenario, the 90th-percentile buffer at 4.8%, holds no pymes.
+2. The minus sign of a cap was dropped.
+3. An ISO date, or a year alone, in a follow-up kept the previous decision.
+4. An unknown model (ARIMA) ran the default models. The JSON entry point dropped misspelled fields and crashed on `"models": 42`.
+
+In each case the solver answered correctly the scenario it received. The interpreter had changed the question before it reached the solver, and the faithfulness check cannot see that: the numbers really did come from the solver. The fix is the "omitted against stated" rule above, with a regression test per case in `tests/test_assistant.py` (`ReviewRegressionTests`). The 30 fixtures' evaluation file is byte-identical after the fix. A score on fixtures written by the rules' author measures only what that author thought to ask.
 
 ## 7. The worked question: October 2023
 
@@ -199,7 +222,7 @@ regenerates the evaluation: every fixture is interpreted, run, explained, render
 python3 -m unittest tests.test_assistant -v
 ```
 
-runs the twelve tests. Among other things they check the worked question and its check, that the faithfulness and attribution checks reject constructed faulty answers, that the runner reproduces every recorded plan, and that the evaluation file regenerates byte for byte.
+runs the seventeen tests. Among other things they check the worked question and its check, the review's regression cases, that the faithfulness and attribution checks reject constructed faulty answers, that the runner reproduces every recorded plan, and that the evaluation file regenerates byte for byte.
 
 To ask a question from Python:
 

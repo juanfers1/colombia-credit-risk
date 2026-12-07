@@ -262,8 +262,8 @@ The task and expectations as fixed before the run:
 [Lesson 11](docs/learning/11-spanish-assistant.md) answers a committee question in Spanish. A rule-based interpreter maps the question to a validated scenario, the solver reruns it from the recorded inputs, and Spanish templates explain the output with dated citations. No language model is used. The results are in [docs/assistant-eval-2026-12-07.json](docs/assistant-eval-2026-12-07.json).
 
 - **Code.**
-  - `scripts/scenario.py`: the schema, `normalize`, `validate` (coded `Refusal`s, plus `modelo_no_disponible`) and `run`. `run` reads the recorded margins, caps, forecasts and realized arrears of both product scopes and re-solves with `calibration.solve`. For `why_changed` it runs both scopes and records whether forecasts and cap are the same.
-  - `scripts/interpret.py`: accent-insensitive rules for dates (dd/mm/yyyy, month and year, a year alone), caps (percentile or value), models, bank, product scope, mapping, funding, loss and intent. Follow-ups inherit the previous scenario.
+  - `scripts/scenario.py`: the schema, `check_fields` (unknown or mistyped fields are refused, never dropped), `normalize`, `validate` (coded `Refusal`s) and `run`. `run` reads the recorded margins, caps, forecasts and realized arrears of both product scopes and re-solves with `calibration.solve`. For `why_changed` it runs both scopes and records whether forecasts and cap are the same.
+  - `scripts/interpret.py`: accent-insensitive rules for dates (ISO, dd/mm/yyyy, day–month–year, month and year), caps (percentile or signed value), models and buffers with their own percentile, bank, product scope, mapping, funding, loss and intent. Follow-ups inherit every field they do not mention. A stated choice the rules cannot read exactly is refused or asked about, never replaced by a default.
   - `scripts/explain.py`: Spanish templates and structured citations; `render` appends the sources.
   - `scripts/assistant_eval.py`: the faithfulness check (`unsupported_numbers`), the attribution check (`citation_problems`), comparison with the recorded plans, and the scored evaluation.
   - `scripts/sources_fetch.py` pins the five datasets' public metadata in [docs/sources-2026-12-07.json](docs/sources-2026-12-07.json), retrieved 2026-12-07 about 19:55 UTC; see [docs/data.md](docs/data.md#assistant-source-registry).
@@ -275,9 +275,21 @@ The task and expectations as fixed before the run:
   - `scenario.run` reproduces all 3,168 forecast-driven plans of each allocation report (worst share difference 6.3e-7, the same breaches). The plans the fixtures ask for match their recorded records: 8 development and 7 held-out, 0 mismatches.
   - The checks reject constructed faulty answers: a wrong or misrounded number, a wrong percentile, an unknown source, an invented passage, a passage quoted from the wrong field, no citation and a foreign publisher.
 - **After the held-out scoring**, the explainer's wording was shortened without changing the interpreter or any number. For example, the shadow price is now defined once per answer. The evaluation file was regenerated, and every score above is unchanged.
+- **Review of PR #12 (2026-12-07).** The review asked new questions and found that the interpreter could silently change a stated choice before it reached the solver:
+  - a buffer's percentile was read as the cap (median buffer at the 5.477359% cap, 17.57% pymes, instead of the 90th-percentile buffer at 4.8%, 0% pymes);
+  - a cap's minus sign was dropped;
+  - an ISO date or a year alone in a follow-up kept the previous decision;
+  - ARIMA ran the default models, and the JSON entry point dropped misspelled fields and crashed on `"models": 42`.
+
+  The fix follows one rule: an omitted field takes its default, and a stated choice is used exactly, asked about or refused. The changes:
+  - New refusal codes: `opcion_no_disponible`, `limite_ambiguo` (JSON with both caps), `campo_no_reconocido` and `campo_mal_formado`.
+  - New clarification codes: `fecha_no_es_cierre`, `varias_fechas` and `limite_ambiguo`. `falta_fecha` now also covers a year without a month.
+  - The interpreter now validates everything except the date before asking for it, so a refusal keeps precedence.
+
+  Five regression tests (`ReviewRegressionTests`) assert the normalized scenario or the coded answer for every case, including an omitted field against an unrecognized one. The fixture evaluation file regenerates byte-identical, and every score above is unchanged. [Lesson 11](docs/learning/11-spanish-assistant.md#6-evaluation-design-and-results) describes what the review found.
 - **The answer to «¿Por qué cambió la asignación?»** at 31 October 2023 (75th-percentile system cap) is produced by the pipeline and tested. Margins went from 2,590 / 3,094 / 2,962 pp to 1,844 / 2,057 / 2,071 pp. Pymes overtook empresarial by 0,013 pp, with the same forecasts and cap. Carry-forward moved from 100 % empresarial to 96,8 % empresarial and 3,2 % pymes, its margin from 3,094 to 2,058 pp, and its excess over the cap from 0,329 to 0,460 pp. Boosting did not change. This matches the verified answer of the recalibration milestone.
 - **Known limits.**
-  - One author wrote both the fixtures and the rules, so the held-out score measures coverage of that author's phrasing.
+  - One author wrote both the fixtures and the rules, so the held-out score measures coverage of that author's phrasing. The review confirmed it: 10/10 on held-out questions, yet four kinds of error on new ones.
   - The number check matches values, not labels: «89 % pymes» passes because 89 is boosting's empresarial share. Lesson 11's check works through it; a model-based phraser would need claim-level checks.
   - Refusal and clarification messages quote recorded ranges but are not checked.
   - Attribution establishes provenance, not that the passage supports the claim.
@@ -289,10 +301,11 @@ The task and expectations as fixed before the run:
   - the evaluation design, with a Clopper–Pearson bound on the held-out score;
   - the worked question and its two follow-ups, solved by hand;
   - a check with its solution.
-- **Checks.** Twelve new tests in `tests/test_assistant.py` cover:
+- **Checks.** Seventeen new tests in `tests/test_assistant.py` cover:
   - both checks, on accepted and rejected answers;
   - the pinned sources;
   - date forms, cap follow-ups and refusal precedence;
+  - the review's cases: buffer percentile against the cap, signed and doubled caps, follow-up dates, unrecognized models and options, and unknown or malformed JSON fields;
   - reproduction of every recorded plan;
   - the October 2023 why-changed phrases;
   - lesson 11's worked question and check;
@@ -367,6 +380,6 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 138 tests in about 80–150 seconds (133 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 143 tests in about 80–150 seconds (138 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

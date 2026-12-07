@@ -80,6 +80,86 @@ class InterpretTests(unittest.TestCase):
         self.assertIn("30 de junio de 2026", self.ask("¿Qué pasó en julio de 2026?")["message"])
 
 
+class ReviewRegressionTests(unittest.TestCase):
+    """Questions from the PR #12 review: a stated choice is used exactly, asked about, or refused; only an
+    omitted field takes its default."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs = sc.Inputs()
+        cls.september = it.interpret("¿Qué asignación sugería boosting en septiembre de 2026?", cls.inputs)["scenario"]
+
+    def ask(self, question, context=None):
+        return it.interpret(question, self.inputs, context)
+
+    def assertAnswer(self, answer, status, reason=None, **fields):
+        self.assertEqual((answer["status"], answer["reason"]), (status, reason), answer["message"])
+        for k, v in fields.items():
+            self.assertEqual(answer["scenario"][k], v, k)
+
+    def test_a_buffer_percentile_is_not_the_cap(self):
+        a = self.ask("Al cierre de octubre de 2023, usa el colchón del percentil 90 con un límite de mora de 4,8 %.")
+        self.assertAnswer(a, "ok", decision="2023-10-31", models=["buffer_expanding_q0.9"], cap_quantile=None,
+                          cap_value_pct=4.8)
+        plan = sc.run(a["scenario"], self.inputs)["versions"]["matched"]["plans"][0]
+        self.assertEqual(plan["shares_pct"]["21"], 0.0)                     # the reviewer's requested plan
+        self.assertAnswer(self.ask("¿Qué sugería el colchón reciente del p75 en octubre de 2023?"), "ok",
+                          models=["buffer_recent_q0.75"], cap_quantile="0.75")
+        self.assertAnswer(self.ask("¿Qué sugería el colchón en octubre de 2023?"), "ok",
+                          models=["buffer_expanding_q0.5"])                  # lesson 9's benchmark
+        self.assertAnswer(self.ask("¿Qué sugería el colchón del percentil 60 en octubre de 2023?"), "refuse",
+                          "modelo_no_disponible")
+
+    def test_a_cap_keeps_its_sign_and_is_never_doubled(self):
+        a = self.ask("Al cierre de octubre de 2023, ¿qué asignación había con un límite de mora de -4,8 %?")
+        self.assertAnswer(a, "refuse", "limite_fuera_de_rango", cap_value_pct=-4.8)
+        self.assertAnswer(self.ask("En octubre de 2023, con un límite de 5 % y el percentil 90, ¿qué había?"),
+                          "clarify", "limite_ambiguo")
+        self.assertAnswer(self.ask("¿Asignaba más del 50 % a pymes en octubre de 2023?"), "clarify", "limite_ambiguo")
+        self.assertAnswer(self.ask("Si el límite fuera 12 %, ¿qué asignación habría?"), "refuse",
+                          "limite_fuera_de_rango")                           # refusal before the missing date
+
+    def test_a_follow_up_date_replaces_the_previous_one_or_is_asked_for(self):
+        self.assertAnswer(self.ask("¿Y al cierre de 2024-05-31?", self.september), "ok", decision="2024-05-31",
+                          models=["boosting"])
+        self.assertAnswer(self.ask("¿Y en el año 2024?", self.september), "clarify", "falta_fecha")
+        self.assertAnswer(self.ask("¿Y el 15/05/2024?", self.september), "clarify", "fecha_no_es_cierre")
+        self.assertAnswer(self.ask("¿Y en 2019?", self.september), "refuse", "fecha_fuera_de_rango")
+        self.assertAnswer(self.ask("Compara octubre de 2023 con mayo de 2024"), "clarify", "varias_fechas")
+        self.assertAnswer(self.ask("¿Y en mayo de 2024?", self.september), "ok", decision="2024-05-31")
+
+    def test_an_unrecognised_choice_is_refused_but_an_omitted_one_takes_the_default(self):
+        self.assertAnswer(self.ask("Al cierre de octubre de 2023, usa el modelo ARIMA para la asignación"), "refuse",
+                          "modelo_no_disponible")
+        self.assertAnswer(self.ask("Al cierre de octubre de 2023, usa el modelo Theta"), "refuse",
+                          "modelo_no_disponible")
+        self.assertAnswer(self.ask("Al cierre de octubre de 2023, ¿qué sugería cada modelo?"), "ok",
+                          models=list(sc.MODELS))
+        self.assertAnswer(self.ask("Con el mapeo por sector, ¿qué había en octubre de 2023?"), "refuse",
+                          "opcion_no_disponible")
+        self.assertAnswer(self.ask("Con fondeo a la tasa IBR, ¿qué había en octubre de 2023?"), "refuse",
+                          "opcion_no_disponible")
+        self.assertAnswer(self.ask("¿Qué había en octubre de 2023?"), "ok", mapping="by_size", funding="average_cuif")
+
+    def test_the_json_entry_refuses_unknown_and_malformed_fields(self):
+        def code(scenario):
+            with self.assertRaises(sc.Refusal) as caught:
+                sc.run(scenario, self.inputs)
+            return caught.exception.code
+        self.assertEqual(code({"decision": "2023-10-31", "model": "ridge", "cap_value": 3.0}), "campo_no_reconocido")
+        for bad in ({"models": 42}, {"models": "ridge"}, {"cap_value_pct": "4,8"}, {"cap_value_pct": True},
+                    {"cap_value_pct": float("nan")}, {"cap_quantile": 0.9}, {"decision": 20231031}):
+            self.assertEqual(code({"decision": "2023-10-31", **bad}), "campo_mal_formado", bad)
+        self.assertEqual(code(["2023-10-31"]), "campo_mal_formado")
+        self.assertEqual(code({"decision": "2023-10-31", "cap_value_pct": -4.8}), "limite_fuera_de_rango")
+        self.assertEqual(code({"decision": "2023-10-31", "mapping": "by_sector"}), "opcion_no_disponible")
+        self.assertEqual(code({"decision": "2023-10-31", "models": ["arima"]}), "modelo_no_disponible")
+        self.assertEqual(code({"decision": "2023-10-31", "models": []}), "modelo_no_disponible")
+        omitted = sc.run({"decision": "2023-10-31"}, self.inputs)["scenario"]
+        self.assertEqual(sc.run(omitted, self.inputs)["scenario"], omitted)   # null fields count as omitted
+        self.assertEqual({k: omitted[k] for k in sc.DEFAULTS}, sc.DEFAULTS)
+
+
 class RecordedTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

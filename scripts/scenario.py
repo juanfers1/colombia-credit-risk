@@ -11,6 +11,7 @@ may use. No language model is involved. See docs/learning/11-spanish-assistant.m
 """
 
 import json
+import math
 from decimal import Decimal
 from pathlib import Path
 
@@ -59,9 +60,35 @@ def spanish_date(iso):
     return f"{day} de {MONTHS[month - 1]} de {year}"
 
 
+def check_fields(partial):
+    """Refuse a scenario with a field the schema does not have, or a value of the wrong type.
+
+    An omitted field (or one set to null) takes its default. A field the schema does not name is refused,
+    never dropped, so a misspelled choice cannot silently become the default."""
+    if not isinstance(partial, dict):
+        raise Refusal("campo_mal_formado", "El escenario debe ser un objeto JSON con los campos del esquema.")
+    unknown = sorted(k for k in partial if k not in FIELDS)
+    if unknown:
+        raise Refusal("campo_no_reconocido", f"Campos no reconocidos: {', '.join(map(str, unknown))}. Los campos "
+                      f"del escenario son: {', '.join(FIELDS)}.")
+    for k, v in partial.items():
+        if v is None:
+            continue
+        if k == "cap_value_pct":
+            ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        elif k == "models":
+            ok = isinstance(v, list) and all(isinstance(m, str) for m in v)
+        else:
+            ok = isinstance(v, str)
+        if not ok:
+            raise Refusal("campo_mal_formado", f"El campo {k} tiene un valor de tipo no válido: {v!r}.")
+
+
 def normalize(partial):
     """The full scenario: missing fields take DEFAULTS. A cap value replaces the default quantile, and a
-    quantile replaces a cap value, so a follow-up can switch between them."""
+    quantile replaces a cap value, so a follow-up can switch between them. Raises Refusal for a field the
+    schema does not have or a value of the wrong type (`check_fields`)."""
+    check_fields(partial)
     out = {k: v for k, v in DEFAULTS.items()}
     out.update({k: v for k, v in partial.items() if v is not None})
     if partial.get("cap_value_pct") is not None:
@@ -107,14 +134,15 @@ class Inputs:
         return al.bank_margins(banks, snapshot, cal.index(decision), al.BANK, minus=minus[product_scope])
 
 
-def validate(scenario, inputs):
-    """Raise Refusal unless the pipeline has computed everything the scenario needs."""
+def validate(scenario, inputs, dated=True):
+    """Raise Refusal unless the pipeline has computed everything the scenario needs. With dated=False the
+    decision is not checked yet, so a question missing its date can still be refused for another reason."""
     s = scenario
     first, last = inputs.decisions[0], inputs.decisions[-1]
-    if s["decision"] not in inputs.decisions:
+    if dated and s["decision"] not in inputs.decisions:
         raise Refusal("fecha_fuera_de_rango", f"Las decisiones calibradas son los cierres de mes del "
                       f"{spanish_date(first)} al {spanish_date(last)}.")
-    if s["intent"] == "outcome" and s["decision"] > inputs.last_outcome:
+    if dated and s["intent"] == "outcome" and s["decision"] > inputs.last_outcome:
         raise Refusal("resultado_no_publicado", "La mora tres meses después de esa decisión aún no está publicada; "
                       f"el último resultado disponible corresponde a la decisión del {spanish_date(inputs.last_outcome)}.")
     if s["scope"] not in SCOPES:
@@ -124,13 +152,14 @@ def validate(scenario, inputs):
     for field, allowed in (("product_scope", tuple(cal.PRODUCT_SCOPES)), ("mapping", MAPPINGS),
                            ("funding", FUNDING), ("loss", LOSSES)):
         if s[field] not in allowed:
-            raise Refusal("fuera_de_alcance", f"Opción no disponible para {field}: {s[field]}.")
+            raise Refusal("opcion_no_disponible", f"Opción no disponible para {field}: {s[field]}. Las calculadas "
+                          f"son: {', '.join(allowed)}.")
     if s["scope"] != "system" and (s["mapping"], s["funding"], s["loss"]) != (
             DEFAULTS["mapping"], DEFAULTS["funding"], DEFAULTS["loss"]):
         raise Refusal("configuracion_no_disponible_por_banco", "Para Bancolombia solo se calcularon márgenes con "
                       "el mapeo por tamaño, el costo promedio de fondeo y la pérdida esperada de la cartera vigente.")
     if (s["cap_quantile"] is None) == (s["cap_value_pct"] is None):
-        raise Refusal("fuera_de_alcance", "El límite se fija con un percentil o con un valor, no con ambos.")
+        raise Refusal("limite_ambiguo", "El límite se fija con un percentil o con un valor, no con ambos.")
     if s["cap_quantile"] is not None and s["cap_quantile"] not in QUANTILES:
         raise Refusal("limite_fuera_de_rango", "Los límites calculados son los percentiles 50, 75 y 90.")
     lo, hi = inputs.cap_range
