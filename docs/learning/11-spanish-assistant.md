@@ -56,7 +56,7 @@ The fields, their allowed values and defaults were fixed in [the handoff](../../
 
 **A refusal takes precedence over a clarification.** "What did the model suggest for Davivienda?" is refused even though it also lacks a date, because no date would make it answerable. The interpreter therefore validates everything except the date before asking for one.
 
-A cap value keeps its sign, so «un límite de mora de -4,8 %» is refused as out of range instead of read as 4.8%. A buffer is parsed together with its own percentile before the cap is read. In «usa el colchón del percentil 90 con un límite de mora de 4,8 %», the 90 belongs to the buffer and the 4,8 % is the cap.
+A cap value keeps its sign however it is written: «-4,8 %», «− 4,8 %», «menos 4,8 %» or «4,8 % negativo» is refused as out of range instead of read as 4.8%. A comparison such as «menos de 4,8 %» or «por debajo de 4,8 %» does not state a cap, so it is asked about. A buffer is parsed together with its own percentile before the cap is read. In «usa el colchón del percentil 90 con un límite de mora de 4,8 %», the 90 belongs to the buffer and the 4,8 % is the cap. Every model label the assistant itself prints, such as «el colchón del cuantil p90», reads back as the same model with the cap the question asks for. A test checks that round trip for every label.
 
 Why refuse instead of extrapolating? Outside the recorded range the solver has no calibrated inputs: no lending rate, no forecast and no realized arrears. Any answer would be a number this project never computed, which [the real-data principle](../../HANDOFF.md#real-data-principle) forbids. A refusal with a reason tells the reader what *is* available. For example: «Las decisiones calibradas son los cierres de mes del 31 de octubre de 2022 al 30 de septiembre de 2026.»
 
@@ -141,7 +141,9 @@ The held-out set's first and only scoring gave 10/10. After it, the explainer's 
 3. An ISO date, or a year alone, in a follow-up kept the previous decision.
 4. An unknown model (ARIMA) ran the default models. The JSON entry point dropped misspelled fields and crashed on `"models": 42`.
 
-In each case the solver answered correctly the scenario it received. The interpreter had changed the question before it reached the solver, and the faithfulness check cannot see that: the numbers really did come from the solver. The fix is the "omitted against stated" rule above, with a regression test per case in `tests/test_assistant.py` (`ReviewRegressionTests`). The 30 fixtures' evaluation file is byte-identical after the fix. A score on fixtures written by the rules' author measures only what that author thought to ask.
+In each case the solver answered correctly the scenario it received. The interpreter had changed the question before it reached the solver, and the faithfulness check cannot see that: the numbers really did come from the solver. The fix is the "omitted against stated" rule above, with a regression test per case in `tests/test_assistant.py` (`ReviewRegressionTests`).
+
+A second review found two gaps in that fix. The assistant's own label «el colchón del cuantil p90» still fell through to the median buffer at the 90th-percentile cap. «Menos 4,8 %» was read as +4.8%, and «− 4,8 %», with a space, crashed. Both lessons generalize. An interface should read back everything it prints, so the tests now round-trip every displayed label. A rule that handles one spelling of a sign handles only that spelling, so dashes are normalized and a set of spellings is tested. The 30 fixtures' evaluation file is byte-identical after both fixes. A score on fixtures written by the rules' author measures only what that author thought to ask.
 
 ## 7. The worked question: October 2023
 
@@ -222,7 +224,7 @@ regenerates the evaluation: every fixture is interpreted, run, explained, render
 python3 -m unittest tests.test_assistant -v
 ```
 
-runs the seventeen tests. Among other things they check the worked question and its check, the review's regression cases, that the faithfulness and attribution checks reject constructed faulty answers, that the runner reproduces every recorded plan, and that the evaluation file regenerates byte for byte.
+runs the nineteen tests. Among other things they check the worked question and its check, the review's regression cases, that the faithfulness and attribution checks reject constructed faulty answers, that the runner reproduces every recorded plan, and that the evaluation file regenerates byte for byte.
 
 To ask a question from Python:
 

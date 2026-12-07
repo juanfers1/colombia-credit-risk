@@ -286,7 +286,12 @@ The task and expectations as fixed before the run:
   - New clarification codes: `fecha_no_es_cierre`, `varias_fechas` and `limite_ambiguo`. `falta_fecha` now also covers a year without a month.
   - The interpreter now validates everything except the date before asking for it, so a refusal keeps precedence.
 
-  Five regression tests (`ReviewRegressionTests`) assert the normalized scenario or the coded answer for every case, including an omitted field against an unrecognized one. The fixture evaluation file regenerates byte-identical, and every score above is unchanged. [Lesson 11](docs/learning/11-spanish-assistant.md#6-evaluation-design-and-results) describes what the review found.
+  A second review (same day) found two gaps. The assistant's own label «el colchón del cuantil p90» still became the median buffer at the 90th-percentile cap (17.57% pymes instead of 0%). «Menos 4,8 %» was accepted as +4.8%, and «− 4,8 %» raised a `ValueError`. Fixes:
+  - The buffer pattern reads «cuantil p90», «percentil 90» and «p90».
+  - Every dash and minus sign is normalized; «menos» and «negativo» negate a cap value.
+  - A comparison («menos de», «por debajo de», «más de») is asked about.
+
+  Seven regression tests (`ReviewRegressionTests`) assert the normalized scenario or the coded answer for every case. They include an omitted field against an unrecognized one, a round trip of every displayed model label (as printed and capitalized, at the default cap, a fixed cap and a percentile), and eight negative-cap spellings checked directly in `find_cap`. The fixture evaluation file regenerates byte-identical, and every score above is unchanged. [Lesson 11](docs/learning/11-spanish-assistant.md#6-evaluation-design-and-results) describes what the review found.
 - **The answer to «¿Por qué cambió la asignación?»** at 31 October 2023 (75th-percentile system cap) is produced by the pipeline and tested. Margins went from 2,590 / 3,094 / 2,962 pp to 1,844 / 2,057 / 2,071 pp. Pymes overtook empresarial by 0,013 pp, with the same forecasts and cap. Carry-forward moved from 100 % empresarial to 96,8 % empresarial and 3,2 % pymes, its margin from 3,094 to 2,058 pp, and its excess over the cap from 0,329 to 0,460 pp. Boosting did not change. This matches the verified answer of the recalibration milestone.
 - **Known limits.**
   - One author wrote both the fixtures and the rules, so the held-out score measures coverage of that author's phrasing. The review confirmed it: 10/10 on held-out questions, yet four kinds of error on new ones.
@@ -301,11 +306,11 @@ The task and expectations as fixed before the run:
   - the evaluation design, with a Clopper–Pearson bound on the held-out score;
   - the worked question and its two follow-ups, solved by hand;
   - a check with its solution.
-- **Checks.** Seventeen new tests in `tests/test_assistant.py` cover:
+- **Checks.** Nineteen new tests in `tests/test_assistant.py` cover:
   - both checks, on accepted and rejected answers;
   - the pinned sources;
   - date forms, cap follow-ups and refusal precedence;
-  - the review's cases: buffer percentile against the cap, signed and doubled caps, follow-up dates, unrecognized models and options, and unknown or malformed JSON fields;
+  - the review's cases: buffer percentile against the cap, the round trip of every displayed label, negative-cap spellings, doubled caps, follow-up dates, unrecognized models and options, and unknown or malformed JSON fields;
   - reproduction of every recorded plan;
   - the October 2023 why-changed phrases;
   - lesson 11's worked question and check;
@@ -380,6 +385,6 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 143 tests in about 80–150 seconds (138 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 145 tests in about 80–150 seconds (140 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

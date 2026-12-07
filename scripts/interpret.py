@@ -34,8 +34,15 @@ OTHER_BANKS = ("davivienda", "bbva", "banco de bogota", "occidente", "banco popu
                "av villas", "caja social", "banco agrario", "gnb", "sudameris", "pichincha", "falabella", "bancoomeva",
                "serfinanza", "mundo mujer", "banco w", "finandina", "coopcentral", "nu ", "lulo")
 BUFFER = re.compile(  # a buffer and its own quantile; read before the cap so its percentile is not taken as the cap
-    r"\bcolchon(?:es)?(\s+reciente)?(?:\s+(?:de\s+la\s+mediana|del?\s+(?:la\s+)?(?:percentil|cuantil|p)\s*(\d{1,3})))?"
-    r"(\s+reciente)?\b")
+    r"\bcolchon(?:es)?(\s+reciente)?(?:\s+(?:de\s+la\s+mediana|(?:del?\s+)?(?:la\s+)?"
+    r"(?:(?:percentil|cuantil)\s*(?:p\s*)?|p\s*)(\d{1,3})))?(\s+reciente)?\b")
+QUANTILE = r"\b(?:(?:percentil|cuantil)\s*(?:p\s*)?|p\s*)(\d{1,3})\b"   # "percentil 90", "cuantil p90", "p90"
+# A cap value: an optional sign (a dash of any kind, or "menos" not followed by "de"), the number, an optional
+# "negativo". A comparison ("menos de 4,8 %", "más de 4,8 %") does not state a cap, so it is asked about.
+CAP_VALUE = re.compile(r"(?<![\w.,])(?:(-|menos(?!\s+de\b))\s*)?(\d+(?:[.,]\d+)?)\s*(?:%|por\s+ciento)"
+                       r"(\s+negativ[oa])?")
+COMPARISON = re.compile(r"\b(?:(?:menos|mas)\s+(?:de|que)|(?:menor|mayor|inferior|superior)\s+(?:a|al|que)|"
+                        r"(?:por\s+)?(?:debajo|encima)\s+del?|al\s+menos|como\s+(?:minimo|maximo))\s+(?:un\s+|el\s+)?(?=\d)")
 MODELS = (  # phrase -> model; longer phrases first
     ("carry-forward", "carry_forward"), ("carry forward", "carry_forward"), ("arrastre", "carry_forward"),
     ("persistencia", "carry_forward"), ("ingenuo", "carry_forward"),
@@ -64,10 +71,13 @@ OUTCOME = ("que paso", "que hubiera pasado", "que habria pasado", "se supero", "
            "resultado", "mora observada", "mora realizada", "rompio el limite")
 
 
+DASHES = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe63\uff0d"})
+
+
 def plain(text):
-    """Lower case without accents, so rules match with or without tildes."""
+    """Lower case without accents, every dash and minus sign as "-", so rules match however it was typed."""
     text = unicodedata.normalize("NFKD", text.lower())
-    return "".join(c for c in text if not unicodedata.combining(c)).replace("–", "-")
+    return "".join(c for c in text if not unicodedata.combining(c)).translate(DASHES)
 
 
 def month_end(year, month):
@@ -114,9 +124,11 @@ def find_buffers(q):
 def find_cap(q):
     """({'cap_quantile': ...} or {'cap_value_pct': ...} or {}, ambiguity or None). The sign of a value is
     kept, so a negative cap is refused instead of read as positive."""
-    quantiles = {str(int(x) / 100) for x in re.findall(r"\b(?:percentil|p)\s*(\d{1,3})\b", q)}
-    values = {float((s + v).replace(",", ".").replace("−", "-"))
-              for s, v in re.findall(r"(?<![\w.,])([-−]\s*)?(\d+(?:[.,]\d+)?)\s*(?:%|por ciento)", q)}
+    quantiles = {str(int(x) / 100) for x in re.findall(QUANTILE, q)}
+    values = {(-1 if sign or negative else 1) * float(v.replace(",", "."))
+              for sign, v, negative in CAP_VALUE.findall(q)}
+    if values and COMPARISON.search(q):
+        return {}, "comparacion"
     if values and not any(w in q for w in CAP_WORDS):
         return {}, "porcentaje"
     if len(quantiles) + len(values) > 1:
@@ -238,6 +250,9 @@ def interpret(question, inputs, context=None):
     if cap_problem == "limite":
         return answer("clarify", "limite_ambiguo", message="La pregunta da más de un límite de mora; ¿cuál quiere "
                       "usar: un percentil (50, 75 o 90) o un valor fijo?")
+    if cap_problem == "comparacion":
+        return answer("clarify", "limite_ambiguo", message="El límite de mora es un valor, no una comparación; "
+                      "¿qué valor quiere usar? Por ejemplo: «con un límite de mora de 4,8 %».")
     if cap_problem == "porcentaje":
         return answer("clarify", "limite_ambiguo", message="No sé a qué se refiere el porcentaje. Si es el límite "
                       "de mora, dígalo así: «con un límite de mora de 4,8 %».")

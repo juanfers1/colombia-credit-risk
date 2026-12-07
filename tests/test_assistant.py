@@ -110,6 +110,35 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertAnswer(self.ask("¿Qué sugería el colchón del percentil 60 en octubre de 2023?"), "refuse",
                           "modelo_no_disponible")
 
+    def test_every_displayed_model_label_round_trips(self):
+        """A committee member repeating the assistant's own label gets that model, and the cap they asked for."""
+        for model, label in ex.MODEL.items():
+            for shown in (label, ex.capital(label)):
+                for tail, cap in (("", ("0.75", None)), (" con un límite de mora de 4,8 %", (None, 4.8)),
+                                  (" con el percentil 50", ("0.5", None))):
+                    q = f"En octubre de 2023, usa {shown}{tail}"
+                    a = self.ask(q)
+                    self.assertAnswer(a, "ok", models=[model])
+                    self.assertEqual((a["scenario"]["cap_quantile"], a["scenario"]["cap_value_pct"]), cap, q)
+        a = self.ask("En octubre de 2023, usa el colchón del cuantil p90")
+        run = sc.run(a["scenario"], self.inputs)["versions"]["matched"]
+        self.assertEqual(run["cap_pct"], 4.911214)                          # the default cap, not the 90th
+        self.assertEqual(run["plans"][0]["shares_pct"]["21"], 0.0)
+
+    def test_negative_cap_spellings(self):
+        for spelled in ("-4,8 %", "- 4,8 %", "− 4,8 %", "–4,8 %", "—4,8 %", "menos 4,8 %", "4,8 % negativo",
+                        "-4,8 por ciento"):
+            cap, problem = it.find_cap(it.plain(f"con un límite de mora de {spelled}"))
+            self.assertEqual((cap.get("cap_value_pct"), problem), (-4.8, None), spelled)
+            a = self.ask(f"En octubre de 2023, usa boosting con un límite de mora de {spelled}")
+            self.assertAnswer(a, "refuse", "limite_fuera_de_rango", cap_value_pct=-4.8)
+        for comparison in ("menos de 4,8 %", "por debajo de 4,8 %", "más de 4,8 %"):
+            self.assertEqual(it.find_cap(it.plain(f"con un límite de mora de {comparison}")), ({}, "comparacion"))
+            self.assertAnswer(self.ask(f"En octubre de 2023, usa boosting con un límite de mora de {comparison}"),
+                              "clarify", "limite_ambiguo")
+        self.assertEqual(it.find_cap(it.plain("con un límite de mora de 4,8 %")),
+                         ({"cap_quantile": None, "cap_value_pct": 4.8}, None))
+
     def test_a_cap_keeps_its_sign_and_is_never_doubled(self):
         a = self.ask("Al cierre de octubre de 2023, ¿qué asignación había con un límite de mora de -4,8 %?")
         self.assertAnswer(a, "refuse", "limite_fuera_de_rango", cap_value_pct=-4.8)
