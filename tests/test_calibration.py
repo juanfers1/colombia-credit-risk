@@ -81,6 +81,15 @@ class DataTests(unittest.TestCase):
         cls.rows = load_snapshot(SNAPSHOT)
         cls.recorded = json.loads(RESULTS.read_text())
 
+    def test_documented_duplicate_count_matches_the_snapshot(self):
+        from collections import Counter
+        keys = Counter((r["fecha_corte"], r["codigo_entidad"], r["cuenta"]) for r in self.snapshot["cuif"]["rows"])
+        repeated = Counter(n for n in keys.values() if n > 1)
+        self.assertEqual((sum(repeated.values()), repeated[2], repeated[3], sum((n - 1) * k for n, k in repeated.items())),
+                         (3383, 3066, 317, 3700))
+        manifest = json.loads((ROOT / "docs/calibration-manifest-2026-12-05.json").read_text())
+        self.assertTrue(manifest["cuif_duplicates"].startswith("3,383 "))
+
     def test_recorded_results_regenerate(self):
         self.assertEqual(cal.evaluate(self.snapshot, self.rows), self.recorded)
 

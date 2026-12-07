@@ -46,7 +46,7 @@
   "210000": "liabilities_amortized_cost",
   "240000": "liabilities_bank_credit"
  },
- "cuif_duplicates": "2,771 (month, bank, account) keys appear more than once with identical values; they collapse. A conflicting duplicate raises.",
+ "cuif_duplicates": "3,383 (month, bank, account) keys appear more than once (3,066 twice, 317 three times; 3,700 extra rows across all 11 accounts), all with identical values; they collapse. A conflicting duplicate raises.",
  "regulation": {
   "title": "Circular Basica Contable y Financiera, Capitulo XXXI, Anexo 1: modelos de referencia comercial y consumo",
   "index_page": "https://www.superfinanciera.gov.co/publicaciones/10114386/normativa/normativa-general/circular-basica-contable-y-financiera-circular-externa--de--/anexos-capitulo-xxxi-10114386/",
