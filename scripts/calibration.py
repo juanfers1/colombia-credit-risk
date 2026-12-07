@@ -210,6 +210,9 @@ def quarterly(annual_pct):
     return 100 * ((1 + annual_pct / 100) ** Decimal(0.25) - 1)
 
 
+TIE = Decimal("1e-12")                     # pp of margin; equal margins can differ by Decimal rounding
+
+
 def solve(margins, risks, cap):
     """Maximize sum x_s m_s subject to sum x_s = 1, x >= 0 and sum x_s r_s <= cap.
 
@@ -229,7 +232,10 @@ def solve(margins, risks, cap):
     if not vertices:
         return None
     value = lambda v: sum(margins[s] * w for s, w in v[0].items())
-    best = max(vertices, key=value)        # first maximum in a fixed order breaks ties
+    risk = lambda v: sum(risks[s] * w for s, w in v[0].items())
+    top = max(value(v) for v in vertices)
+    # Among plans that earn the same (to rounding), take the least risky; then the first in a fixed order.
+    best = min((v for v in vertices if top - value(v) <= TIE), key=risk)
     shares, pair = best
     shadow = Decimal(0)
     if pair is not None:
