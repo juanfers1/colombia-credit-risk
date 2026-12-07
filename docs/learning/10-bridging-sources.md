@@ -125,7 +125,7 @@ At the 75th-percentile cap, breaches over 45 decisions, with the mean modeled ma
 
 ## 7. What follows
 
-- **Formato 88 cannot extend the three-segment comparison.** Without company size, empresarial and pymes share a price, and the decision becomes a different problem. The earlier period can support a two-segment experiment: preferential against ordinary credit. That needs its own arrears split, which Formato 453 does not provide by credit type. That limit is the next question for the backward extension.
+- **Formato 88 cannot extend the three-segment comparison.** Without company size, empresarial and pymes share a price, and the decision becomes a different problem. The earlier period can support a two-segment experiment: preferential against ordinary credit. That needs its own arrears split, which Formato 453 does not provide by credit type. Section 8 records the search for one: none exists, and the backward extension is closed.
 - **The calibration should exclude overdrafts and business cards.** They price revolving drawings, not new term loans, and Formato 88 kept them apart. Doing so changes lesson 7's margins and lesson 8's breach counts, though not lesson 9's comparison. The next milestone made that change: lessons 7–9 now use the *matched* margins as primary, and the *current* margins of this lesson are their all-products sensitivity. The recalibrated allocation reproduces this lesson's matched breach counts exactly.
 
 **Limits.**
@@ -135,3 +135,67 @@ At the 75th-percentile cap, breaches over 45 decisions, with the mean modeled ma
 - The criterion's threshold of 5 is an analytical choice. The result is far past it under every comparison.
 
 Run `python3 scripts/bridge.py data/reference/bridge-5f17716a9bbb.json.gz > docs/bridge-2026-12-07.json` to regenerate the report offline in about a second. `python3 scripts/bridge_fetch.py` refetches both sources from datos.gov.co.
+
+## 8. Closing the backward extension
+
+Section 7 left one possibility open. Formato 88 prices two commercial credit types before 2015: *preferencial o corporativo* (call it $P$) and *ordinario* ($O$). A two-segment backtest would allocate between them. This section states what that backtest needs, reports the search for it, and shows why the one series that does exist cannot replace it. The source audit is in [the data notes](../data.md#commercial-arrears-by-credit-type-source-audit), and its machine-checkable evidence is in [docs/credit-type-audit-2026-12-07.json](../credit-type-audit-2026-12-07.json).
+
+### What the backtest needs
+
+At each decision $d$, the two-segment program is
+
+$$\max_{x\in[0,1]}\; m_P\,x + m_O\,(1-x)\quad\text{s.t.}\quad \hat r_P\,x + \hat r_O\,(1-x)\le c .$$
+
+Here $x$ is the share in $P$. The margins $m_P, m_O$ (pp per quarter) would come from Formato 88's rates, which exist. The forecasts $\hat r_P, \hat r_O$ and the realized ratios $r_P, r_O$ at $d+3$ (%) must be arrears ratios, overdue over gross balance, **of the loans those rates price**. The rates are available; the arrears are not.
+
+### Solving it
+
+Call the higher-margin segment $H$ and the other $L$, so $m_H > m_L$. The objective rises with the share in $H$, so the plan holds as much $H$ as the cap allows. The constraint reads $x_H(\hat r_H-\hat r_L)\le c-\hat r_L$. Three cases follow:
+
+1. $\hat r_H\le c$. All $H$ is feasible and earns the most: $x_H=1$. The cap is slack, so its shadow price is $\lambda=0$.
+2. $\hat r_L < c < \hat r_H$. The cap binds:
+$$x_H=\frac{c-\hat r_L}{\hat r_H-\hat r_L},\qquad \text{margin}=m_L+x_H(m_H-m_L),\qquad \lambda=\frac{d\,\text{margin}}{dc}=\frac{m_H-m_L}{\hat r_H-\hat r_L}.$$
+3. $\min(\hat r_H,\hat r_L)>c$. No plan is feasible.
+
+When $\hat r_H<\hat r_L$, $H$ is both safer and better, so case 1 or 3 applies. This is lesson 1's derivation with two segments, and [lesson 11, section 3](11-spanish-assistant.md#3-from-scenario-to-numbers) gives the theorem behind $\lambda$. `calibration.solve` handles two segments unchanged.
+
+**The one-series shortcut fails.** The only commercial arrears that could reach before 2015 would be a total, one ratio for all commercial credit, and even that is not in the archive (see below). Using it for both segments sets $\hat r_P=\hat r_O=\hat r$. The constraint becomes $\hat r\le c$, whatever $x$ is. The plan is then all $H$ with $\lambda=0$, or infeasible. The cap never trades margin for risk, every forecast answers only the yes-or-no question "$\hat r\le c$?", and every plan holds the same segment. Lessons 8 and 9 compare *which* mix each forecast chooses on the binding line, and that comparison vanishes.
+
+### Hand example
+
+Use section 5's size-free margins at 31 October 2023: corporativo $m_L=1.706101$ and empresarial $m_H=2.088581$, so $m_H-m_L=0.382480$. This is the two-segment problem the size-free plans solve. Carry-forward forecast $\hat r_L=2.336118$ and $\hat r_H=4.789792$.
+
+- **75th-percentile cap, $c=4.911214$.** Case 1: $\hat r_H<c$, so the plan is all empresarial with $\lambda=0$.
+- **50th-percentile cap, $c=4.293728$.** Case 2:
+$$x_H=\frac{4.293728-2.336118}{4.789792-2.336118}=\frac{1.957610}{2.453674}=0.797828,\qquad \text{margin}=1.706101+0.797828(0.382480)=2.011254,$$
+$$\lambda=0.382480/2.453674=0.155881 \text{ pp of margin per point of cap}.$$
+
+Now give both segments one series, empresarial's $\hat r=4.789792$. At the 75th percentile the plan is still all empresarial, by coincidence. At the 50th it is infeasible, because $4.789792>4.293728$. The two-segment plan held 20.2% corporativo instead. The single series has erased what makes corporativo the safe segment.
+
+### What the search found
+
+Section 7 asked for an arrears series split like Formato 88: *preferencial o corporativo* against *ordinario*.
+
+- **No public series splits commercial arrears by credit type at any date.**
+  - Formato 453 (`rvii-eis8`) starts in January 2015. It splits commercial credit by firm size, sector, product and currency, and no row names a credit type.
+  - The 31 archived workbooks from June 2008 to December 2014 contain no commercial segment at all; their only *COMERCIAL* label heads residential leasing.
+  - The other sources (CUIF, municipal balances, Banco de la República's reports and statistics) either start after 2015, split commercial credit by collateral or risk rating, or publish balances without arrears.
+- **The categories differ by definition.** The SFC calls a client *preferencial o corporativo* when it "posee los elementos necesarios para entrar a pactar una tasa de interés": the class describes how a loan was priced. Formato 453's *corporativo* is a portfolio segment of firms. In the current rate data, July 2022 to August 2026, 20.5% of preferential volume went to firms that are not large, and 54.3% of large-firm volume was ordinary. A shared word does not make shared loans.
+- **No proxy can be validated.** Validating a proxy needs a true credit-type series on some overlap, and none exists. The proxy proposed in the handoff, a mix of Formato 453 size segments, does not exist before 2015 either.
+
+**Conclusion.** Public data cannot support a two-segment backtest before 2015. The question it was meant to answer, whether the median buffer still matches boosting in an earlier credit cycle, stays open. Answering it needs a source that is not public, such as Formato 341 under a data agreement, or a different allocation altogether, for example across credit modalities. Neither belongs to this project's public-data scope as it stands.
+
+### Check
+
+Use boosting's forecasts at the same date, $\hat r_L=2.399134$ and $\hat r_H=5.220952$, with the size-free margins above.
+
+1. Solve the two-segment program at the 50th-percentile cap ($c=4.293728$). Give $x_H$, the margin and $\lambda$.
+2. Give both segments boosting's empresarial forecast, 5.220952. At which of the three caps (4.293728, 4.911214, 5.477359) is the plan feasible, and what is it?
+
+### Solution
+
+1. Case 2: $x_H=(4.293728-2.399134)/(5.220952-2.399134)=1.894594/2.821818=0.671409$. The margin is $1.706101+0.671409(0.382480)=1.962902$ pp, and $\lambda=0.382480/2.821818=0.135544$. That is the same shadow price as at the 75th percentile (section 5's check), because the binding pair is the same and $\lambda$ depends only on the pair.
+2. The constraint is $5.220952\le c$. It fails at 4.293728 and 4.911214 and holds at 5.477359, where the plan is all empresarial with $\lambda=0$. With two segments, boosting held 32.9%, 11.0% and 0% corporativo at the three caps. With one series it holds nothing at two caps, then everything in empresarial.
+
+The test `test_lesson_10_two_segment_example` in `tests/test_credit_type_audit.py` checks these numbers with `calibration.solve`.
+

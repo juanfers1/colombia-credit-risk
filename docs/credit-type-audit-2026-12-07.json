@@ -1,0 +1,1360 @@
+{
+ "retrieved_utc": "2026-12-07T21:19:01+00:00",
+ "formato453": {
+  "dataset": "rvii-eis8",
+  "url": "https://www.datos.gov.co/d/rvii-eis8",
+  "name": "Distribución de cartera por producto",
+  "rows_updated_at": "2026-11-17T21:15:11+00:00",
+  "query": {
+   "$select": "unicap,descrip_uc,renglon,desc_renglon,min(fecha_corte) as first,max(fecha_corte) as last,count(*) as n",
+   "$group": "unicap,descrip_uc,renglon,desc_renglon",
+   "$order": "unicap,renglon",
+   "$limit": 1000
+  },
+  "units": [
+   {
+    "unicap": 1,
+    "unit": "CRÉDITO ROTATIVO",
+    "renglon": 5,
+    "row": "CRÉDITO ROTATIVO TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2750
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 5,
+    "row": "TARJETA DE CRÉDITO TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3459
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 10,
+    "row": "TARJ. DE CREDITO HASTA 2 SMMLV",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 505
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 10,
+    "row": "TARJETA DE CRÉDITO INGRESO HASTA 2 SMMLV",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3304
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 15,
+    "row": "TARJ. DE CREDITO SUP2 SMMLV",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 505
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 15,
+    "row": "TARJETA CREDITO INGRESO MAYOR 2SMMLV",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2677
+   },
+   {
+    "unicap": 2,
+    "unit": "TARJETAS DE CRÉDITO",
+    "renglon": 15,
+    "row": "TARJETA DE CRÉDITO INGRESO SUP 2 SMMLV",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 781
+   },
+   {
+    "unicap": 3,
+    "unit": "LIBRE INVERSIÓN",
+    "renglon": 5,
+    "row": "LIBRE INVERSIÓN",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 5171
+   },
+   {
+    "unicap": 4,
+    "unit": "LIBRANZA",
+    "renglon": 5,
+    "row": "LIBRANZA TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 4274
+   },
+   {
+    "unicap": 4,
+    "unit": "LIBRANZA",
+    "renglon": 10,
+    "row": "LIBRANZA EDUCATIVO",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 570
+   },
+   {
+    "unicap": 4,
+    "unit": "LIBRANZA",
+    "renglon": 15,
+    "row": "LIBRANZA OTROS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 4273
+   },
+   {
+    "unicap": 5,
+    "unit": "VEHÍCULO",
+    "renglon": 5,
+    "row": "VEHÍCULO",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3470
+   },
+   {
+    "unicap": 6,
+    "unit": "OTROS PORTAFOLIOS DE CONSUMO",
+    "renglon": 5,
+    "row": "CONSUMO OTROS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3398
+   },
+   {
+    "unicap": 7,
+    "unit": "MICROCREDITOS < O IGUALES A 25 SMMLV",
+    "renglon": 5,
+    "row": "MICRO MENOR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3207
+   },
+   {
+    "unicap": 8,
+    "unit": "MICROCREDITOS > 25  Y HASTA 120 SMMLV",
+    "renglon": 5,
+    "row": "MICRO MAYOR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2966
+   },
+   {
+    "unicap": 9,
+    "unit": "VIVIENDA VIS PESOS",
+    "renglon": 5,
+    "row": "VIS PESOS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2985
+   },
+   {
+    "unicap": 10,
+    "unit": "VIVIENDA VIS UVR",
+    "renglon": 5,
+    "row": "VIS UVR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1874
+   },
+   {
+    "unicap": 11,
+    "unit": "VIVIENDA NO VIS PESOS",
+    "renglon": 5,
+    "row": "NO VIS PESOS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3432
+   },
+   {
+    "unicap": 12,
+    "unit": "VIVIENDA NO VIS UVR",
+    "renglon": 5,
+    "row": "NO VIS UVR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1941
+   },
+   {
+    "unicap": 13,
+    "unit": "LEASING HABITACIONAL VIS PESOS",
+    "renglon": 5,
+    "row": "L. HAB. VIS PESOS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 822
+   },
+   {
+    "unicap": 14,
+    "unit": "LEASING HABITACIONAL VIS UVR",
+    "renglon": 5,
+    "row": "L. HAB. VIS UVR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 416
+   },
+   {
+    "unicap": 15,
+    "unit": "LEASING HABITACIONAL NO VIS PESOS",
+    "renglon": 5,
+    "row": "L. HAB. NO VIS PESOS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1626
+   },
+   {
+    "unicap": 16,
+    "unit": "LEASING HABITACIONAL NO VIS UVR",
+    "renglon": 5,
+    "row": "L. HAB. NO VIS UVR TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 722
+   },
+   {
+    "unicap": 17,
+    "unit": "LIBRANZA VIVIENDA VIS",
+    "renglon": 5,
+    "row": "LIBRANZA VIVIENDA VIS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 953
+   },
+   {
+    "unicap": 18,
+    "unit": "LIBRANZA VIVIENDA NO VIS",
+    "renglon": 5,
+    "row": "LIBRANZA VIVIENDA NO VIS TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1008
+   },
+   {
+    "unicap": 19,
+    "unit": "CARTERA COMERCIAL CORPORATIVO",
+    "renglon": 5,
+    "row": "CORPORATIVO",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 4615
+   },
+   {
+    "unicap": 20,
+    "unit": "CARTERA COMERCIAL EMPRESARIAL",
+    "renglon": 5,
+    "row": "EMPRESARIAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 4903
+   },
+   {
+    "unicap": 21,
+    "unit": "CARTERA COMERCIAL PYMES",
+    "renglon": 5,
+    "row": "PYMES",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 5064
+   },
+   {
+    "unicap": 22,
+    "unit": "CARTERA COMERCIAL MICROEMPRESA",
+    "renglon": 5,
+    "row": "MICROEMPRESA",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 5308
+   },
+   {
+    "unicap": 23,
+    "unit": "CARTERA COMERCIAL OFICIAL O GOBIERNO",
+    "renglon": 5,
+    "row": "OFICIAL O GOBIERNO",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2533
+   },
+   {
+    "unicap": 24,
+    "unit": "CARTERA COMERCIAL FACTOTING",
+    "renglon": 5,
+    "row": "FACTORING",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2089
+   },
+   {
+    "unicap": 25,
+    "unit": "CARTERA COMERCIAL FINAN E INSTITUCIO",
+    "renglon": 5,
+    "row": "FINANCIERO E INSTITUCIONAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2770
+   },
+   {
+    "unicap": 26,
+    "unit": "CARTERA COMERCIAL MONEDA EXTRANJERA",
+    "renglon": 5,
+    "row": "MONEDA EXTRANJERA",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1873
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 5,
+    "row": "CONSTRUCCION TOTAL",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 235
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 5,
+    "row": "CONSTRUCCIÓN TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2534
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 10,
+    "row": "FINANCIACION DE PROYACTOS VIALES DE CUAR",
+    "first": "2019-02-28",
+    "last": "2023-01-31",
+    "n": 46
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 10,
+    "row": "FINANCIACIÓN DE PROYECTOS VIALES DE 4G",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1061
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 15,
+    "row": "CONTRUCCIÓN DE PROYECTOS DE VIVIENDA",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2245
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 15,
+    "row": "CONTRU DE PROYRCTOS DE VIVIENDA",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 226
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 20,
+    "row": "OTROS CONSTRUCCION",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 185
+   },
+   {
+    "unicap": 27,
+    "unit": "CARTERA COMERCIAL CONSTRUCCION",
+    "renglon": 20,
+    "row": "OTROS CONSTRUCCIÓN",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1536
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 5,
+    "row": "LEASING FINANCIERO TOTAL",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2342
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 10,
+    "row": "LEASING FINANCIERO INMUEBLES DIF  HABITA",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1448
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 10,
+    "row": "LEASING FINAN FINAN INMUEBLES DIF HABITA",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 475
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 15,
+    "row": "LEASIN FINANCI FINANCICACION VEHICULOS",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 533
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 15,
+    "row": "LEASING FINANCIERO VEHICULOS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1628
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 20,
+    "row": "LEASING FINANCIERO MAQUINARIA Y EQUIPOS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 1269
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 20,
+    "row": "LEASING FINAN FINAN MAQUI Y EQUIPOS",
+    "first": "2016-01-31",
+    "last": "2025-03-31",
+    "n": 344
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 25,
+    "row": "LEASING FINANCIERO OTROS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 992
+   },
+   {
+    "unicap": 28,
+    "unit": "CARTERA COMERCIAL LEASING FINANCIERO",
+    "renglon": 25,
+    "row": "LEASING FINANCIEROS OTROS",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 323
+   },
+   {
+    "unicap": 29,
+    "unit": "CONSUMO BAJO MONTO",
+    "renglon": 5,
+    "row": "CREDITOS DE CONSUMO BAJO MONTO",
+    "first": "2021-07-31",
+    "last": "2026-09-30",
+    "n": 81
+   },
+   {
+    "unicap": 29,
+    "unit": "CONSUMO BAJO MONTO",
+    "renglon": 5,
+    "row": "CRÉDITOS DE CONSUMO BAJO MONTO",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 489
+   },
+   {
+    "unicap": 30,
+    "unit": "CREDITOS DE CONSUMO PARA EMPLEADOS",
+    "renglon": 5,
+    "row": "CREDITOS DE CONSUMO PARA EMPLEADOS",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 819
+   },
+   {
+    "unicap": 30,
+    "unit": "CREDITOS DE CONSUMO PARA EMPLEADOS",
+    "renglon": 5,
+    "row": "CRÉDITOS DE CONSUMO PARA EMPLEADOS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 3299
+   },
+   {
+    "unicap": 31,
+    "unit": "CREDITOS DE VIVIENDA PARA EMPLEADOS VIS",
+    "renglon": 5,
+    "row": "CRÉDITO EMPLEADOS VIVIENDA VIS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2136
+   },
+   {
+    "unicap": 32,
+    "unit": "CREDITOS DE VIVIENDA PARA EMPL NO VIS",
+    "renglon": 5,
+    "row": "CREDITO EMPLEADOS VIVIENDA NO VIS",
+    "first": "2016-01-31",
+    "last": "2026-09-30",
+    "n": 288
+   },
+   {
+    "unicap": 32,
+    "unit": "CREDITOS DE VIVIENDA PARA EMPL NO VIS",
+    "renglon": 5,
+    "row": "CRÉDITO EMPLEADOS VIVIENDA NO VIS",
+    "first": "2015-01-31",
+    "last": "2026-09-30",
+    "n": 2640
+   }
+  ]
+ },
+ "archived_workbooks": [
+  {
+   "id": "1012034",
+   "label": "Diciembre 2014",
+   "bytes": 363008,
+   "sha256": "c701b5a7dbe23a75979ee43313ede7a0ce05d449dc0bbc7593980b57d1ec234c",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte Desde  : 31/12/2014  Hasta  31/12/2014",
+    "Fecha de corte: Diciembre 31 de 2014"
+   ],
+   "term_counts": {
+    "comercial": 3,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "1011601",
+   "label": "Noviembre 2014",
+   "bytes": 237056,
+   "sha256": "869ebcbf74ae043b088ab36ebdab8bf2393159fc5a5e30b729f16e3adc548ea2",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1011600",
+   "label": "Octubre 2014",
+   "bytes": 236544,
+   "sha256": "58a762f75f8100577fa0ee9a270a42b16d297afcc45046408e10307918bb8c45",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010719",
+   "label": "Septiembre 2014",
+   "bytes": 239104,
+   "sha256": "690a87465556b050cce1969da604acbf35cdc737688a258deaeb0285f4b82bf7",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010272",
+   "label": "Agosto 2014",
+   "bytes": 239104,
+   "sha256": "8b52a01851de0c16d06919a2385f7f7e2b7352b461abc46b5bafdbd02251fc0f",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010259",
+   "label": "Julio 2014",
+   "bytes": 239104,
+   "sha256": "cea4a721aa536909edd11452cce31b1d574bb841c3e99c7024b1844ce1d05293",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010266",
+   "label": "Junio 2014",
+   "bytes": 241664,
+   "sha256": "b46821f719e62c221fa74e839d4bc1ed7a9845d0f0f6d32c941633badd8bafe6",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010258",
+   "label": "Mayo 2014",
+   "bytes": 243200,
+   "sha256": "aa11de9f256cb46567cb9b1fa8a38cb91a1300885523c3b02fcafdf61ebb7f7a",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1010257",
+   "label": "Abril 2014",
+   "bytes": 240640,
+   "sha256": "a49d80082ae4e4f80ab03b540597fd1dda43f30cf762d9d788cf963c5cba3dff",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1008032",
+   "label": "Marzo 2014",
+   "bytes": 238080,
+   "sha256": "7db496f53231cc9e054ac0c7d00f204f0a945d6829cc9004b4399189701df960",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1007579",
+   "label": "Febrero 2014",
+   "bytes": 238080,
+   "sha256": "6c90689ad679c4cb80e2d597f517d856033b3ad539322aa39fca1547f50a0214",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1007162",
+   "label": "Enero 2014",
+   "bytes": 237568,
+   "sha256": "80eee29a04bdc40f6ed84cb450d62be4e3d2a0bde7a968879fdb56dee6f36323",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1006650",
+   "label": "Diciembre 2013",
+   "bytes": 237056,
+   "sha256": "6aece657babed55b80a28fc4bd377798ee982615206a70418cf632248e51f9d0",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1006213",
+   "label": "Noviembre 2013",
+   "bytes": 237056,
+   "sha256": "fbe3c9d09f4fa8db9fa423b4abad03ddfa40249285ef1b73b985125f5bd728b8",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1005422",
+   "label": "Octubre 2013",
+   "bytes": 236544,
+   "sha256": "9485376649e65702d095e47a59af497cfb87e044d0ece69826df0d17a9222c91",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1005421",
+   "label": "Septiembre 2013",
+   "bytes": 236544,
+   "sha256": "7a3b82bc41af7efdeecdd0c998415063df235a4edcbb5f881b603c5fd4882052",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1004827",
+   "label": "Agosto 2013",
+   "bytes": 240128,
+   "sha256": "f48efba8e6766b408cb81fe283aad38b1760262e803a708d221fb6c0e31b47d2",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1004826",
+   "label": "Julio 2013",
+   "bytes": 237568,
+   "sha256": "b79244cae3c88ad8e79761ff77593d1a1d62be348df7400cabe9faf2c227d0d2",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1004163",
+   "label": "Junio 2013",
+   "bytes": 237568,
+   "sha256": "e7dbddf48d3f06940352a6f9c3c7537674685a00eaa0d0490264d6514d10f1e3",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1012342",
+   "label": "Mayo 2013",
+   "bytes": 237568,
+   "sha256": "d8a76e87302a095286e9f8a712c4c096fe83acb55e25b9073efac23a717e4106",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1012341",
+   "label": "Abril 2013",
+   "bytes": 237056,
+   "sha256": "a34e765b36d5d6f80d2ef945b1c0055ee361cdb784543a78e590b266c0eb522a",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1002441",
+   "label": "Marzo 2013",
+   "bytes": 235520,
+   "sha256": "7b25859225b879381777cd79600178a766a8343c213cfb65fc87a395e4959a4a",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1012301",
+   "label": "Febrero 2013",
+   "bytes": 233472,
+   "sha256": "5b0c7f3a8c9493f8a887a5f9e114853884da6e1849cee315cf8fbc731203a920",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1012300",
+   "label": "Enero 2013",
+   "bytes": 232448,
+   "sha256": "2a6e2c011393d142cefdf5295490b63892f926951a2b808aaefffcd7b9ae5952",
+   "sheets": [
+    "Bancos",
+    "CF",
+    "CCF",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [],
+   "term_counts": {
+    "comercial": 0,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": []
+  },
+  {
+   "id": "1002440",
+   "label": "Diciembre 2012",
+   "bytes": 576512,
+   "sha256": "7aa2b98a3cacbe9f3292330d6b26f275ab50af8e8d310d572d634012fed8f12a",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema",
+    "Hoja1"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte: Diciembre 31 de 2012",
+    "Fecha de corte: Diciembre 31 de 2012",
+    "Sdo Cartera a fecha de corte del reporte"
+   ],
+   "term_counts": {
+    "comercial": 11,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "1002439",
+   "label": "Septiembre 2012",
+   "bytes": 275456,
+   "sha256": "308de7ce0f9a1bb90a5d71b422710dbd58ab3f37199af7f4a6c4c1e5c69cc47a",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte Desde: 30/09/2012",
+    "Fecha de corte:"
+   ],
+   "term_counts": {
+    "comercial": 11,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "30405",
+   "label": "Junio 2012",
+   "bytes": 287232,
+   "sha256": "6cb5d3acd5671d14dff55f23f4a230bae05f96b6611ddd9d3d9312820e390d36",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte : 30/06/2012",
+    "Fecha de Corte Desde: 30/06/2012",
+    "Fecha de Corte: 30 de junio de 2012.",
+    "Fecha de corte:"
+   ],
+   "term_counts": {
+    "comercial": 10,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "4660",
+   "label": "Marzo 2012",
+   "bytes": 287232,
+   "sha256": "4da813d1618b70827681aa1d971e24c6b441497cd8d3401fe15b32f51a385f73",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte: 31/03/2012",
+    "Fecha de corte:"
+   ],
+   "term_counts": {
+    "comercial": 8,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "4661",
+   "label": "Diciembre 2011",
+   "bytes": 259584,
+   "sha256": "0d12306d5995c209c3b9d850e01936304fe4eb0223641ca75578f6f6a1f2f643",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte Desde  : 31/12/2011  Hasta  31/12/2011",
+    "Fecha de corte:"
+   ],
+   "term_counts": {
+    "comercial": 8,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "1004164",
+   "label": "Septiembre 2011",
+   "bytes": 257536,
+   "sha256": "47960e93bcdf766617618e4d11e4909ef3ac34235e296ef4a8f5bddfb2a72254",
+   "sheets": [
+    "Bancos y FNA",
+    "Compañías",
+    "Sector Solidario",
+    "total sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte Desde  : 30/09/2011  Hasta  30/09/2011",
+    "Fecha de corte:"
+   ],
+   "term_counts": {
+    "comercial": 5,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  },
+  {
+   "id": "4663",
+   "label": "Junio 2008 - junio 2011",
+   "bytes": 1320448,
+   "sha256": "8e1a191f18e4e7cb18cfe22e1719ca8c0e87715b9a7b2960dee110e3d3ff8710",
+   "sheets": [
+    "Bancos + FNA",
+    "Compañías",
+    "Sector Solidario",
+    "Total Sistema"
+   ],
+   "cut_off_lines": [
+    "Fecha de Corte Desde :  30/06/2008  Fecha de Corte Hasta :  30/06/2011",
+    "Fecha de Corte:"
+   ],
+   "term_counts": {
+    "comercial": 6,
+    "corporativ": 0,
+    "empresarial": 0,
+    "pyme": 0,
+    "preferencial": 0,
+    "ordinari": 0,
+    "tesorer": 0
+   },
+   "commercial_labels": [
+    "COMERCIAL"
+   ]
+  }
+ ],
+ "archive_page": "https://www.superfinanciera.gov.co/publicaciones/61036/",
+ "type_by_size": {
+  "dataset": "w9zh-vetq",
+  "months": [
+   "2022-07",
+   "2026-08"
+  ],
+  "product_scope": "matched",
+  "volume_cop_trillions": 1115.385122,
+  "type_share": {
+   "Comercial ordinario": 0.634502,
+   "Comercial preferencial o corporativo": 0.365498
+  },
+  "size_share_within_type": {
+   "Comercial ordinario": {
+    "Gran empresa": 0.544918,
+    "Mediana empresa": 0.205336,
+    "Microempresa": 0.089994,
+    "Pequeña empresa": 0.159752
+   },
+   "Comercial preferencial o corporativo": {
+    "Gran empresa": 0.79522,
+    "Mediana empresa": 0.080441,
+    "Microempresa": 0.059247,
+    "Pequeña empresa": 0.065092
+   }
+  },
+  "type_share_within_size": {
+   "Gran empresa": {
+    "Comercial ordinario": 0.54329,
+    "Comercial preferencial o corporativo": 0.45671
+   },
+   "Mediana empresa": {
+    "Comercial ordinario": 0.815882,
+    "Comercial preferencial o corporativo": 0.184118
+   },
+   "Microempresa": {
+    "Comercial ordinario": 0.725041,
+    "Comercial preferencial o corporativo": 0.274959
+   },
+   "Pequeña empresa": {
+    "Comercial ordinario": 0.809906,
+    "Comercial preferencial o corporativo": 0.190094
+   }
+  }
+ },
+ "findings": {
+  "formato453_first_month": "2015-01-31",
+  "formato453_rows_before_2015": 0,
+  "formato453_commercial_units": [
+   "CARTERA COMERCIAL CONSTRUCCION",
+   "CARTERA COMERCIAL CORPORATIVO",
+   "CARTERA COMERCIAL EMPRESARIAL",
+   "CARTERA COMERCIAL FACTOTING",
+   "CARTERA COMERCIAL FINAN E INSTITUCIO",
+   "CARTERA COMERCIAL LEASING FINANCIERO",
+   "CARTERA COMERCIAL MICROEMPRESA",
+   "CARTERA COMERCIAL MONEDA EXTRANJERA",
+   "CARTERA COMERCIAL OFICIAL O GOBIERNO",
+   "CARTERA COMERCIAL PYMES"
+  ],
+  "formato453_rows_naming_a_credit_type": [],
+  "archived_workbooks_checked": 31,
+  "archived_workbooks_naming_a_credit_type": [],
+  "archived_workbooks_naming_a_size_segment": [],
+  "archived_commercial_labels": [
+   "COMERCIAL"
+  ],
+  "preferential_volume_outside_large_firms": 0.20478,
+  "large_firm_volume_at_the_ordinary_type": 0.54329
+ }
+}

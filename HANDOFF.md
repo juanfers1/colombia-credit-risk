@@ -4,7 +4,7 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [tenth lesson](docs/learning/10-bridging-sources.md) tests whether the older Formato 88 rates can extend the decisions backward, and finds that the current rates include overdrafts; lessons 7–9 now leave them out, with the all-products results kept as a sensitivity. The [eleventh lesson](docs/learning/11-spanish-assistant.md) answers committee questions in Spanish from a validated scenario and the solver's output, with faithfulness and attribution checks. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [tenth lesson](docs/learning/10-bridging-sources.md) tests whether the older Formato 88 rates can extend the decisions backward, and finds that the current rates include overdrafts; lessons 7–9 now leave them out, with the all-products results kept as a sensitivity. Its section 8 closes the backward extension: no public source splits commercial arrears by credit type. The [eleventh lesson](docs/learning/11-spanish-assistant.md) answers committee questions in Spanish from a validated scenario and the solver's output, with faithfulness and attribution checks. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Done — dated modeling table
 
@@ -347,20 +347,65 @@ The task and design as fixed before the run:
 >     - The checks must reject constructed faulty explanations in unit tests: a wrong number, a misrounded number, an unknown source and a passage not in its source.
 >   - *Known limit.* The same author wrote the fixtures and the interpreter, so even the held-out score measures coverage of one author's phrasing, not of a committee's.
 
-## Next — two-segment backward experiment
+## Done — two-segment backward experiment: closed
 
-Lesson 10 showed that Formato 88 (`yvb2-ppaa`, 2002–2022) can price only two commercial segments, preferential and ordinary credit, and that Formato 453 does not split arrears that way. Decide, with public evidence, whether an earlier two-segment comparison is possible, and run it if it is.
+The search found no public series of commercial arrears by credit type, and no proxy that could be validated. The backward extension is closed. [Lesson 10, section 8](docs/learning/10-bridging-sources.md#8-closing-the-backward-extension) explains why, and [the data notes](docs/data.md#commercial-arrears-by-credit-type-source-audit) record every source checked on 2026-12-07.
 
-- **Search first, and record the search.** Before any modeling, list in `docs/data.md` every public source checked for monthly commercial arrears by credit type (preferential or corporate against ordinary) before 2015, or by a proxy. Check SFC datasets on datos.gov.co, SFC archived reports and Banco de la República publications. Give each source's id or URL, retrieval date, fields, coverage and whether it splits arrears that way.
-- **Fix the design in this file before running.**
-  - The arrears series, or the proxy and why it is justified. An example would be a balance-weighted mix of Formato 453 segments, checked where both exist.
-  - The overlap test and its tolerance.
-  - The decision dates, caps, forecasts and margins (Formato 88 preferential and ordinary rates, with overdrafts outside as in lesson 10).
-  - The comparisons to report: breaches and margin for carry-forward, a learned forecast and the median buffer.
-- **If a series or a defensible proxy exists**, rebuild the two-segment margins and arrears, verify them on the overlap against the fixed tolerance, and run the allocation at the three caps with dated forecasts. Report breaches and margins against the 2022–2026 three-segment results, with the same paired comparison as lesson 8.
-- **If none exists**, record that in `docs/data.md` and in a lesson 10 addendum, and close the backward extension in this file.
-- **Teach.** A lesson section derives the two-segment program's solution and shadow price, explains why the result can or cannot be compared with lessons 8–9, and gives a hand example, a check and its solution.
-- **Checks.** Tests regenerate every reported number, cover the source refusals and the overlap check, and the full suite passes.
+- **Audit.**
+  - `python3 scripts/credit_type_audit.py docs/credit-type-audit-2026-12-07.json` (network) records the machine-checkable evidence in [docs/credit-type-audit-2026-12-07.json](docs/credit-type-audit-2026-12-07.json):
+    - every Formato 453 (`rvii-eis8`) unit and row, with its first and last month (rows updated 2026-11-17);
+    - the labels, sizes and SHA-256 of the 31 archived workbooks before 2015 that lesson 6 did not use (June 2008 – December 2014);
+    - the `w9zh-vetq` disbursement shares by credit type and size, from the pinned snapshots.
+  - `findings` derives the conclusions from that evidence alone.
+  - Sources checked by hand: the SFC's definitions (publicación 60956), `u2wk-tfe3`, the CUIF, the lending-rate datasets, a datos.gov.co catalog search (31 SFC datasets), Banco de la República's 2014 financial-stability and credit-risk reports and its loan statistics, and Formato 341, which is not public.
+- **Findings.**
+  - Formato 453 starts in January 2015 and has no row before it. It splits commercial credit by size, sector, product and currency, and no row names a credit type.
+  - The 31 earlier workbooks have no commercial segment. Their only *COMERCIAL* label heads residential leasing, and none names a size segment or a credit type.
+  - `u2wk-tfe3` (quarterly from 2006) splits commercial credit by collateral and risk rating, which Formato 88 cannot price. The CUIF starts in 2016. The rate datasets hold disbursements only. Banco de la República publishes balances without arrears, and its firm-level analysis uses the non-public Formato 341.
+  - The two classifications differ. The SFC defines *preferencial o corporativo* by the client's ability to negotiate the rate. In `w9zh-vetq` (July 2022 – August 2026, without overdrafts and business cards, COP 1,115 trillion), 20.5% of preferential volume went to firms that are not large, and 54.3% of large-firm volume was ordinary.
+  - No proxy can be validated, because no credit-type series exists on any overlap. The proposed mix of Formato 453 size segments does not exist before 2015.
+- **Teaching.** Lesson 10, section 8:
+  - derives the two-segment program's solution and shadow price in three cases;
+  - shows that one arrears series for both segments makes the cap independent of the mix, so every plan is all the higher-margin segment or infeasible, and lessons 8–9's comparison vanishes;
+  - works 31 October 2023 with size-free margins (50th-percentile cap: 79.8% empresarial, margin 2.011254, shadow price 0.155881; infeasible with one series);
+  - gives a check with boosting's forecasts and its solution.
+- **Open question.** Whether the median buffer still matches boosting in an earlier credit cycle remains unanswered. It would need a non-public source, such as Formato 341 under a data agreement, or a different allocation, for example across credit modalities, with its own source audit.
+- **Checks.** Eight new tests in `tests/test_credit_type_audit.py` cover:
+  - the findings recomputed from the recorded evidence;
+  - the recorded conclusions and the workbook list against the archive manifest;
+  - the type-by-size shares regenerated from the pinned snapshots;
+  - synthetic evidence that must be flagged (a credit-type row, a pre-2015 month, a workbook naming a credit type or size);
+  - the refusal of an exclusion larger than its cell;
+  - lesson 10's section 8 example and check;
+  - that equal forecasts never bind the cap.
+
+The task as fixed before the search:
+
+> Lesson 10 showed that Formato 88 (`yvb2-ppaa`, 2002–2022) can price only two commercial segments, preferential and ordinary credit, and that Formato 453 does not split arrears that way. Decide, with public evidence, whether an earlier two-segment comparison is possible, and run it if it is.
+>
+> - **Search first, and record the search.** Before any modeling, list in `docs/data.md` every public source checked for monthly commercial arrears by credit type (preferential or corporate against ordinary) before 2015, or by a proxy. Check SFC datasets on datos.gov.co, SFC archived reports and Banco de la República publications. Give each source's id or URL, retrieval date, fields, coverage and whether it splits arrears that way.
+> - **Fix the design in this file before running.**
+>   - The arrears series, or the proxy and why it is justified. An example would be a balance-weighted mix of Formato 453 segments, checked where both exist.
+>   - The overlap test and its tolerance.
+>   - The decision dates, caps, forecasts and margins (Formato 88 preferential and ordinary rates, with overdrafts outside as in lesson 10).
+>   - The comparisons to report: breaches and margin for carry-forward, a learned forecast and the median buffer.
+> - **If a series or a defensible proxy exists**, rebuild the two-segment margins and arrears, verify them on the overlap against the fixed tolerance, and run the allocation at the three caps with dated forecasts. Report breaches and margins against the 2022–2026 three-segment results, with the same paired comparison as lesson 8.
+> - **If none exists**, record that in `docs/data.md` and in a lesson 10 addendum, and close the backward extension in this file.
+> - **Teach.** A lesson section derives the two-segment program's solution and shadow price, explains why the result can or cannot be compared with lessons 8–9, and gives a hand example, a check and its solution.
+> - **Checks.** Tests regenerate every reported number, cover the source refusals and the overlap check, and the full suite passes.
+
+## Next — test new predictors of overdue pesos
+
+Lesson 3 found that most of carry-forward's squared error comes from changes in overdue pesos, and lesson 4's system-wide features helped ridge only slightly. Test whether two public macroeconomic predictors, dated by their release, improve the overdue forecast.
+
+- **Sources first.**
+  - Pin Banco de la República's monetary policy rate and DANE's *Indicador de Seguimiento a la Economía* (ISE), with their retrieval dates, units and publication dates. Record any vintage problem: the ISE is revised, so use the values as first published where the archive allows, and document what it does not.
+  - If an endpoint refuses automated access, as Banco de la República's statistics page did on 2026-12-07, record that and look for the same series on datos.gov.co or in an archived release before choosing a substitute.
+- **Fix in this file before fitting:** the two features, namely the three-month change in the policy rate and the latest published year-over-year ISE growth. Also fix their dating rule (a value enters at origin $t$ only if released by then), the model (lesson 3's ridge with lesson 4's system features as the baseline), the pairs, and the expected direction of each effect with its reasoning.
+- **Score** on lesson 3's pairs, primary target, lags 2–4, both panels: exposure and portfolio RMSE, underprediction share, exposure shortfall, and the overdue-component error of lesson 5. Report paired differences against ridge with system features, with the six 2021–2022 reversal dates shown separately.
+- **Check the allocation** only if the forecast improves: rerun lesson 8's 75th-percentile system comparison with the new forecast and report breaches and margin against boosting and the median buffer.
+- **Teach.** A lesson section explains why the policy rate and activity might lead overdue pesos, how publication lags date them, and why a correlation in one cycle is weak evidence. Include a hand-solvable feature-dating example, a check and its solution.
+- **Checks.** Tests refuse a feature value not yet released at the origin, regenerate every reported number, and the full suite passes.
 
 ## Real-data principle
 
@@ -379,12 +424,11 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Following milestones
 
-1. **Test new predictors of overdue pesos.** Add the three-month change in Banco de la República's policy rate and the latest published year-over-year growth of DANE's ISE, dated by release, to ridge; score the overdue component, ratio RMSE and underprediction.
-2. **Score a language-model interpreter and phraser.** Keep lesson 11's pipeline and checks. Record a model's scenario JSON and phrasing for the 30 fixtures as files, so tests need no credentials, and score them with the same criteria. Make the phraser return structured claims (model, segment, field, value) and check each one at its key. Add questions written by someone other than the fixture author.
-3. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
+1. **Score a language-model interpreter and phraser.** Keep lesson 11's pipeline and checks. Record a model's scenario JSON and phrasing for the 30 fixtures as files, so tests need no credentials, and score them with the same criteria. Make the phraser return structured claims (model, segment, field, value) and check each one at its key. Add questions written by someone other than the fixture author.
+2. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 145 tests in about 80–150 seconds (140 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 153 tests in about 80–150 seconds (148 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

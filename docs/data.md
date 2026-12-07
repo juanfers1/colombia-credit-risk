@@ -182,3 +182,38 @@ The [calibration manifest](calibration-manifest-2026-12-05.json) pins one snapsh
 - **Use.** A citation passes the attribution check only if it quotes its source's pinned title or description verbatim. The metadata may change on the portal; the registry fixes what was there on the retrieval date.
 
 [Lesson 11](learning/11-spanish-assistant.md#5-attribution-every-citation-resolves-to-a-dated-public-passage) describes the check.
+
+## Commercial arrears by credit type: source audit
+
+Formato 88 (`yvb2-ppaa`, 2002–2022) prices commercial lending in three credit types: *ordinario*, *preferencial o corporativo* and *de tesorería*. A two-segment backtest before 2015 would also need, for the same two categories, gross and overdue balances each month: the arrears ratio a plan is forecast and scored on. On 7 December 2026 we searched for such a series, or for a proxy that could be validated. **None exists in the public sources checked.** `python3 scripts/credit_type_audit.py docs/credit-type-audit-2026-12-07.json` records the machine-checkable evidence in [credit-type-audit-2026-12-07.json](credit-type-audit-2026-12-07.json). It needs network access, and the archived workbooks are cached under the ignored `data/raw/sfc-archive/`.
+
+**Definitions.** The SFC's notes to its rate report ([publicación 60956](https://www.superfinanciera.gov.co/publicaciones/60956/), read 2026-12-07) define commercial credit as everything that is not housing, consumer or microcredit. Within it:
+- *preferencial o corporativo* is a loan of more than 30 days to a client who "posee los elementos necesarios para entrar a pactar una tasa de interés", that is, one who can negotiate the rate;
+- *tesorería* is the same kind of client at 30 days or less;
+- *ordinario* is the residual.
+
+The classification describes a disbursement's pricing. Formato 453's *corporativo*, *empresarial* and *pymes* are portfolio segments by firm. Their assignment rule is not published ([open limitation](#dated-modeling-table)). The current rate data show that the two classifications differ. In `w9zh-vetq` disbursements from July 2022 to August 2026, without overdrafts and business cards (COP 1,115 trillion):
+- 20.5% of *preferencial o corporativo* volume went to firms that are not large;
+- 54.3% of large-firm volume was *ordinario*.
+
+The word *corporativo* in both sources does not make them the same loans.
+
+| Source | Id or URL, retrieved 2026-12-07 | Fields | Coverage | Arrears by credit type? |
+| --- | --- | --- | --- | --- |
+| SFC, *Distribución de cartera por producto* (Formato 453) | [`rvii-eis8`](https://www.datos.gov.co/d/rvii-eis8), rows updated 2026-11-17 | Gross, current and overdue balances by age bucket, clients in arrears and ratings, by entity, capture unit and row | Monthly, January 2015 – September 2026; no row before 2015 | **No.** Commercial credit is split by firm size (corporativo, empresarial, pymes, microempresa), sector (official, financial, construction), product (factoring, financial leasing) and foreign currency. No row names a credit type. |
+| SFC, archived *saldos de cartera por producto* workbooks | [Archive page 61036](https://www.superfinanciera.gov.co/publicaciones/61036/), the 31 links before 2015 listed in the [archive manifest](archive-manifest-2026-12-04.json) | Gross, current and overdue balances by product, for consumer, housing, residential leasing and microcredit | June 2008 – June 2011 in one file, quarterly to December 2012, monthly 2013–2014 | **No.** They contain no commercial segment at all. The only *COMERCIAL* label heads residential leasing. No workbook names a size segment or a credit type. |
+| SFC, *Saldo de las captaciones y colocaciones por municipios* | [`u2wk-tfe3`](https://www.datos.gov.co/d/u2wk-tfe3) | Loan balances by entity and municipality; commercial loans by risk category A–E and by collateral (*garantía idónea* or other); allowances | Quarterly, March 2006 – September 2026 | **No.** It splits commercial credit by collateral, which Formato 88 does not report, and by risk rating, not by days past due. |
+| SFC, CUIF financial statements | [`mxk5-ce6w`](https://www.datos.gov.co/d/mxk5-ce6w) | Accounts by entity and currency | Monthly, January 2016 – September 2026 | **No.** Commercial loans are reported in total and by risk category, and the series starts after 2015. |
+| SFC, lending-rate datasets | [`yvb2-ppaa`](https://www.datos.gov.co/d/yvb2-ppaa), [`w9zh-vetq`](https://www.datos.gov.co/d/w9zh-vetq), [`qzsc-9esp`](https://www.datos.gov.co/d/qzsc-9esp), [`9qzn-d9we`](https://www.datos.gov.co/d/9qzn-d9we) | Rate, amount and number of disbursements by credit type (and, from July 2022, size and product) | 2002 – 2026 | **No.** They hold disbursements, not balances or arrears. |
+| Other SFC datasets on datos.gov.co | Catalog search for *cartera*, *mora*, *calidad de cartera*, *cartera vencida*, *preferencial*, *crédito comercial*, *indicador de calidad*, *tipo de crédito*, *formato 341* and *cartera por modalidad*: 31 SFC datasets | Pensions, insurance, cards, complaints, rates, inclusion | — | **No.** Only `rvii-eis8` holds arrears. |
+| Banco de la República, *Reporte de Estabilidad Financiera*, September 2014, and *Informe especial de riesgo de crédito*, March 2014 | [ref_sep_2014.pdf](https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/ref_sep_2014.pdf), [iepref_mar_4_2014.pdf](https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/iepref_mar_4_2014.pdf) | Analysis of credit risk, of households and of the private corporate sector | Semiannual and occasional | **No.** Neither report mentions *preferencial*. Firm-level analysis uses Formato 341, which is not public, and *sector corporativo* means all private firms. |
+| Banco de la República, loan statistics | [Cartera](https://www.banrep.gov.co/en/node/50331) | Gross loans by type (commercial, consumer, housing, microcredit) and net loans, weekly and monthly | From 2002 | **No.** Balances only, no arrears, and commercial credit is not split. The Spanish statistics page answered with a bot-manager block and was not retried. |
+| SFC Formato 341, *Informe individual por deudor* | Defined in the Circular Básica Contable y Financiera | Loan-level ratings, allowances and borrower data | Quarterly | **Not public.** Supervisors and Banco de la República use it; it is not published as data. |
+
+**Why no proxy qualifies.**
+- A proxy needs a real credit-type series somewhere to be validated against. None exists at any date: Formato 453 has never split arrears by credit type, and the rate data hold disbursements only.
+- The proxy suggested in the handoff, a balance-weighted mix of Formato 453 size segments, cannot be built before 2015, because those segments start in January 2015 in both the open data and the archive. It would also assume the very size-to-type mapping the cross-tabulation above contradicts.
+- The pre-2015 sources that do split commercial credit, by collateral in `u2wk-tfe3`, have no matching rates in Formato 88.
+- A single total commercial series would give both segments the same arrears ratio, which removes the risk trade-off the allocation studies. [Lesson 10, section 8](learning/10-bridging-sources.md#8-closing-the-backward-extension) shows why.
+
+The backward extension is therefore closed.
