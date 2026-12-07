@@ -4,7 +4,7 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Done — dated modeling table
 
@@ -70,15 +70,37 @@ At each decision the selector chooses among carry-forward, overdue only, gross o
 - **Sensitivity.** Funding and a uniform loss basis shift every margin equally and never change a plan, although with the all-allowance basis and CDT funding at least one segment's margin is negative on 18 (by size) or 48 (by credit type) dates, and the optimal plan's margin on 11 or 18. The mapping changes the mix: under the credit-type mapping, corporativo is never held alone. Scaling expected loss by segment arrears changes it most, to all-corporativo on 35 of 48 dates. The CUIF does not split allowances by segment, so this remains the key unknown.
 - **Checks.** Fourteen tests cover the documented duplicate count, amount weighting, omitted CUIF accounts, the CDT window, both mappings, year-to-date differencing, duplicate handling, quarterly compounding, the lesson 1 allocation, quantiles, regeneration of the recorded report, that tripling CUIF values for July 2026 or zeroing September 2026 rates leaves the 30 September 2026 inputs unchanged, the loss-scaling identity and cap feasibility of every plan.
 
-## Next — compare forecast-driven and carry-forward allocations
+## Done — compare forecast-driven and carry-forward allocations
 
-Use the calibrated inputs to test whether a better arrears forecast improves allocations, on dates where the realized outcome is known.
+[Lesson 8](docs/learning/08-allocations.md) defines a breach, its size and the modeled margin. It shows why a binding cap breaches whenever the plan's share-weighted forecast error is positive, and derives the variance of a mean of autocorrelated differences and the Newey–West estimator. It states the hypotheses of the Newey–West theorems and where they fail here. It works the 31 October 2023 decision by hand for carry-forward, boosting and perfect foresight, with a check and its solution, and explains what the frozen-denominator sensitivity can and cannot show.
 
-- At each of the 48 decisions, solve the allocation with carry-forward arrears and with the dated forecast from lessons 3–5 (ridge, boosting or the selector), using the same margins and caps. Score each plan on the realized segment arrears at $d+3$: breach frequency, the size of breaches in pp, and modeled margin.
-- Report infeasible dates and which constraint binds, and give a paired comparison across dates with its uncertainty, since forecast windows overlap.
-- Flag plans that pass with realized growth but breach with frozen segment denominators, and explain what this sensitivity can and cannot show.
-- Add per-bank results for at least one named bank, using `funding_rate(..., bank=)` and `expected_loss_rate(..., bank=)`.
-- Write a lesson with a worked decision, a check and its solution.
+- **Run.** `python3 scripts/allocation.py "$snapshot"` (about four minutes) refits the dated forecasts of lesson 6 at each calibrated decision. It solves lesson 7's allocation with each model's segment forecast (carry-forward, ridge, boosting, gross only, the selector and perfect foresight), keeping the primary margins (`by_size/average_cuif/performing`) and the three caps. It scores every plan on realized segment arrears at $d+3$. The result is [docs/allocations-2026-12-07.json](docs/allocations-2026-12-07.json). It covers 45 of the 48 decisions (October 2022 to June 2026); the outcomes for July–September 2026 are not yet published.
+- **System, 75th-percentile cap.** The cap binds on 32–36 dates. On the other dates the plan holds all corporativo, which had the highest margin from October 2022 to June 2023, or all empresarial. No date is infeasible for any model, cap or scope.
+  - Breaches: carry-forward 24, ridge 22, boosting 20, selected 23, gross only 28, perfect foresight 0.
+  - Mean margin: 2.3631, 2.3615, 2.3608, 2.3595, 2.3658 and 2.3510 pp per quarter.
+  - Paired breach-rate differences from carry-forward, with Newey–West SE at lag 5 (forecast windows share five of six months): ridge −0.044 ± 0.040, boosting −0.089 ± 0.043, selected −0.022 ± 0.021, gross only +0.089 ± 0.050.
+  - Margin differences: −0.0016, −0.0023, −0.0036 and +0.0027 pp.
+  - The learned models reduce breaches and excess arrears at all three caps for 0.0002–0.0044 pp of margin. Only boosting at the 75th percentile reaches two standard errors on breaches. Perfect foresight removes about half the breaches for 0.012 pp.
+- **Mechanism.** Every model underpredicted the plan's realized arrears while arrears rose (mean −0.243 pp for carry-forward, −0.211 to −0.219 for the learned models, −0.300 for gross only). The learned models are less biased downward. They do not overpredict.
+- **Frozen denominators.** Overdue at $d+3$ over gross at $d-3$.
+  - Frozen-only flags at the 75th percentile: carry-forward 3, ridge 6, boosting 5, selected 5, gross only 2, perfect foresight 17.
+  - Frozen breaches: 27, 27, 25, 26, 29, 17. Part of the learned models' advantage depends on book growth.
+  - The measure is not a cohort measure, and when a segment shrinks it is not a stress test.
+- **Bancolombia (code 7).** It uses its own lending rates, `funding_rate(..., bank="7")`, `expected_loss_rate(..., bank="7")`, its own forecasts and realized ratios, and the system caps. At the 75th percentile:
+  - breaches: carry-forward 21, ridge 18, boosting 17, selected 17, gross only 23, perfect foresight 0;
+  - margins: 2.9425 to 2.9485 pp, and 2.9140 for perfect foresight;
+  - paired breach difference for the selector: −0.089 ± 0.044.
+- **Open question.** A carry-forward forecast plus a buffer set from data public at the decision would also reduce the downward bias. Whether the learned models beat it is untested.
+- **Checks.** Nine new tests (one skipped unless `FULL_REGENERATION=1`, which regenerates the report) cover segment weighting and both denominators, the cap tolerance, a hand-computed Newey–West example, equal dates across models, perfect foresight never breaching, every plan respecting its forecast, the frozen-breach counts and the lesson's worked decision.
+
+## Next — explain an allocation in Spanish
+
+Answer a committee question in Spanish with a scenario the solver can run, and an explanation grounded in its output and in dated public reports.
+
+- Define a validated scenario schema over what the pipeline can change: decision date, cap quantile or value, size mapping, funding and loss basis, forecast model, and system or a named bank. Reject values outside the recorded ranges and say why.
+- Keep the path from scenario to explanation callable without a language model. A scenario JSON runs `calibration.solve` with lesson 7 and 8 inputs and returns shares, margin, binding constraint, shadow price and, where the outcome is known, the realized breach. A model, if used, only maps the question to a scenario and phrases the answer. Record its responses as fixtures so the tests need no credentials.
+- Build a fixture set of at least 20 Spanish questions with the expected scenario and solver output, including questions that must be refused or need clarification. Score scenario accuracy, check that every number in the explanation appears in the solver output, and check that every citation resolves to a dated public passage (SFC or Banco de la República) with its retrieval date.
+- Write a lesson on structured outputs, faithfulness and attribution checks, with a worked question, a check and its solution.
 
 ## Real-data principle
 
@@ -97,11 +119,10 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Following milestones
 
-1. **Explain in Spanish.** Translate a committee question into a validated scenario, call the solver, and ground the explanation in its results and dated public reports. Test numbers, parameter changes and citations against fixtures.
-2. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
+1. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 93 tests in about 50–150 seconds (91 pass, 2 skipped on 2026-12-07). The skipped tests regenerate the full boosting and archived-release results only when `FULL_REGENERATION=1` is set. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 102 tests in about 50–150 seconds (99 pass, 3 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release and allocation results only when `FULL_REGENERATION=1` is set. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.
