@@ -4,17 +4,25 @@ For each decision month d and commercial segment this module gives the
 lending rate, the funding cost, the expected-loss rate, the starting mix and
 candidate arrears caps, each built only from data assumed public by d. The
 mapping from company size to segment is an analytical decision, with an
-alternative for sensitivity. See docs/learning/07-calibration.md.
+alternative for sensitivity. So is the product scope: the primary "matched"
+scope leaves out overdrafts and business credit cards, which Formato 88 kept
+outside commercial credit (lesson 10); "all_products" reproduces the report
+lessons 7-9 first published. See docs/learning/07-calibration.md.
 """
 
 from collections import defaultdict
 from decimal import Decimal
+from pathlib import Path
 
 if __package__:
+    from .bridge_fetch import OUTSIDE_F88
+    from .bridge_fetch import load as load_bridge
     from .calibration_fetch import ACCOUNTS, load
     from .coverage import CURRENT, GROSS, SEGMENTS, load_snapshot
     from .modeling_table import month_end
 else:
+    from bridge_fetch import OUTSIDE_F88
+    from bridge_fetch import load as load_bridge
     from calibration_fetch import ACCOUNTS, load
     from coverage import CURRENT, GROSS, SEGMENTS, load_snapshot
     from modeling_table import month_end
@@ -34,22 +42,60 @@ MAPPINGS = {
 }
 
 
+# Product scope of the lending rates. Overdrafts and business cards are revolving lines: a "disbursement"
+# is a drawing, repeated month after month near the usury cap, so amount weights overcount them.
+PRODUCT_SCOPES = {"matched": OUTSIDE_F88, "all_products": ()}
+PRIMARY_SCOPE = "matched"
+BRIDGE_SNAPSHOT = Path(__file__).resolve().parents[1] / "data/reference/bridge-5f17716a9bbb.json.gz"
+
+
 def index(day):
     """Month index (year * 12 + month - 1) of an ISO date or timestamp."""
     return int(day[:4]) * 12 + int(day[5:7]) - 1
 
 
-def lending_rates(rows, mapping):
-    """{(month, segment): (amount-weighted effective annual rate in %, amount)} over all banks."""
+def lending_rates(rows, mapping, minus=()):
+    """{(month, segment): (amount-weighted effective annual rate in %, amount)} over the banks in `rows`,
+    with the disbursements in `minus` (a subset of the same cells, such as excluded products) taken out."""
     product, amount = defaultdict(Decimal), defaultdict(Decimal)
-    for r in rows:
-        size = r["tama_o_de_empresa"]
-        if size not in SIZE:
-            continue                                       # "No aplica": not a firm
-        key = (index(r["fecha_corte"]), MAPPINGS[mapping](r["tipo_de_cr_dito"], size))
-        product[key] += Decimal(r["rate_x_amount"])
-        amount[key] += Decimal(r["amount"])
+    for sign, part in ((1, rows), (-1, minus)):
+        for r in part:
+            size = r["tama_o_de_empresa"]
+            if size not in SIZE:
+                continue                                   # "No aplica": not a firm
+            key = (index(r["fecha_corte"]), MAPPINGS[mapping](r["tipo_de_cr_dito"], size))
+            product[key] += sign * Decimal(r["rate_x_amount"])
+            amount[key] += sign * Decimal(r["amount"])
+    if any(a < 0 for a in amount.values()):
+        raise ValueError("More disbursements removed than reported; the two fetches disagree")
     return {k: (product[k] / amount[k], amount[k]) for k in amount if amount[k] > 0}
+
+
+def excluded_rows(snapshot, excluded, scope):
+    """The disbursements a product scope leaves out, checked against the calibration snapshot's release."""
+    if not PRODUCT_SCOPES[scope]:
+        return ()
+    if excluded is None:
+        raise ValueError(f"Scope {scope!r} needs the excluded product rows (the bridge snapshot)")
+    if excluded["rows_updated_at"] != snapshot["lending_rates"]["rows_updated_at"]:
+        raise ValueError("Excluded products and lending-rate totals come from different releases")
+    rows = [r for r in excluded["rows"] if r["producto_de_cr_dito"] in PRODUCT_SCOPES[scope]]
+    if {r["producto_de_cr_dito"] for r in rows} != set(PRODUCT_SCOPES[scope]):
+        raise ValueError("The excluded rows do not cover every product of the scope")
+    return rows
+
+
+def excluded_shares(rows, minus):
+    """Share of firm commercial volume, and of Comercial ordinario's, that each excluded product had."""
+    firm = [r for r in rows if r["tama_o_de_empresa"] in SIZE]
+    total = sum(Decimal(r["amount"]) for r in firm)
+    ordinary = sum(Decimal(r["amount"]) for r in firm if r["tipo_de_cr_dito"] == "Comercial ordinario")
+    out = {}
+    for product in sorted({r["producto_de_cr_dito"] for r in minus}):
+        a = sum(Decimal(r["amount"]) for r in minus
+                if r["producto_de_cr_dito"] == product and r["tama_o_de_empresa"] in SIZE)
+        out[product] = {"of_commercial": a / total, "of_ordinario": a / ordinary}
+    return out
 
 
 def cdt_rates(rows):
@@ -308,8 +354,11 @@ def decision_months(rates):
             if all(m in months for m in range(d - 3, d))]
 
 
-def evaluate(snapshot, f453_rows):
-    rates = {m: lending_rates(snapshot["lending_rates"]["rows"], m) for m in MAPPINGS}
+def evaluate(snapshot, f453_rows, scope="all_products", excluded=None):
+    """The calibration report. `excluded` is the bridge snapshot's outside_f88_products part,
+    needed by any scope that leaves products out."""
+    minus = excluded_rows(snapshot, excluded, scope)
+    rates = {m: lending_rates(snapshot["lending_rates"]["rows"], m, minus) for m in MAPPINGS}
     cdt = cdt_rates(snapshot["cdt_rates"]["rows"])
     banks = cuif_series(cuif_values(snapshot["cuif"]["rows"], ACCOUNTS))
     system = f453_system(f453_rows)
@@ -322,7 +371,12 @@ def evaluate(snapshot, f453_rows):
             plans["/".join(config)] = {"margin_pp": m, **{f"cap_q{q}": solve(m, inputs["arrears_pct"], cap)
                                                           for q, cap in inputs["cap_candidates_pct"].items()}}
         out.append({**inputs, "plans": plans})
-    return {"lags_months": LAGS, "mappings": list(MAPPINGS), "primary": "/".join(PRIMARY),
+    scoped = {}
+    if minus:                                  # the all-products report keeps its published form
+        scoped = {"product_scope": scope, "excluded_products": list(PRODUCT_SCOPES[scope]),
+                  "excluded_rows_updated_at": excluded["rows_updated_at"],
+                  "excluded_volume_share": rounded(excluded_shares(snapshot["lending_rates"]["rows"], minus))}
+    return {**scoped, "lags_months": LAGS, "mappings": list(MAPPINGS), "primary": "/".join(PRIMARY),
             "units": {"rates": "effective annual %, amount-weighted",
                       "margin_pp": "three-month margin per peso, percentage points",
                       "shadow_price": "margin pp per pp of arrears cap"},
@@ -332,12 +386,16 @@ def evaluate(snapshot, f453_rows):
 def main():
     import argparse
     import json
-    from pathlib import Path
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("calibration", type=Path)
     parser.add_argument("snapshot", type=Path, help="pinned Formato 453 snapshot")
+    parser.add_argument("--products", choices=list(PRODUCT_SCOPES), default=PRIMARY_SCOPE)
+    parser.add_argument("--bridge-snapshot", type=Path, default=BRIDGE_SNAPSHOT,
+                        help="pinned bridge snapshot holding the excluded products")
     args = parser.parse_args()
-    print(json.dumps(evaluate(load(args.calibration), load_snapshot(args.snapshot)), indent=1))
+    excluded = load_bridge(args.bridge_snapshot)["outside_f88_products"] if PRODUCT_SCOPES[args.products] else None
+    report = evaluate(load(args.calibration), load_snapshot(args.snapshot), args.products, excluded)
+    print(json.dumps(report, indent=1, ensure_ascii=args.products == "all_products"))
 
 
 if __name__ == "__main__":

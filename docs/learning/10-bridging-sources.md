@@ -50,7 +50,7 @@ The handoff recorded the test before any size-free plan was computed, and amende
 
   | Version | Segment rates |
   | --- | --- |
-  | *current* | By company size, all products (lessons 7–9) |
+  | *current* | By company size, all products (lessons 7–9 as first published) |
   | *matched* | By company size, without overdrafts and business cards |
   | *size-free* | Corporativo at the preferential rate; empresarial and pymes both at the ordinary rate; without overdrafts and business cards |
 
@@ -126,7 +126,7 @@ At the 75th-percentile cap, breaches over 45 decisions, with the mean modeled ma
 ## 7. What follows
 
 - **Formato 88 cannot extend the three-segment comparison.** Without company size, empresarial and pymes share a price, and the decision becomes a different problem. The earlier period can support a two-segment experiment: preferential against ordinary credit. That needs its own arrears split, which Formato 453 does not provide by credit type. That limit is the next question for the backward extension.
-- **The calibration should exclude overdrafts and business cards.** They price revolving drawings, not new term loans, and Formato 88 kept them apart. Doing so changes lesson 7's margins and lesson 8's breach counts, though not lesson 9's comparison. That is a change to the primary calibration, so it is left as a decision in the handoff rather than made here.
+- **The calibration should exclude overdrafts and business cards.** They price revolving drawings, not new term loans, and Formato 88 kept them apart. Doing so changes lesson 7's margins and lesson 8's breach counts, though not lesson 9's comparison. The next milestone made that change: lessons 7–9 now use the *matched* margins as primary, and the *current* margins of this lesson are their all-products sensitivity. The recalibrated allocation reproduces this lesson's matched breach counts exactly.
 
 **Limits.**
 

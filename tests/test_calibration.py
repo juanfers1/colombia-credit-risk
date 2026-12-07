@@ -10,12 +10,15 @@ from scripts.coverage import load_snapshot
 ROOT = Path(__file__).resolve().parents[1]
 CALIBRATION = ROOT / "data/reference/calibration-17e9e8d16307.json.gz"
 SNAPSHOT = ROOT / "data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz"
-RESULTS = ROOT / "docs/calibration-2026-12-05.json"
+RESULTS = ROOT / "docs/calibration-2026-12-05.json"                     # all products, as first published
+MATCHED = ROOT / "docs/calibration-matched-2026-12-07.json"              # primary: without overdrafts and cards
+BRIDGE = ROOT / "data/reference/bridge-5f17716a9bbb.json.gz"
 
 
-def rate_row(size, credit_type, amount, rate, day="2026-08-07T00:00:00.000"):
-    return {"fecha_corte": day, "tama_o_de_empresa": size, "tipo_de_cr_dito": credit_type,
-            "amount": str(amount), "rate_x_amount": str(Decimal(str(rate)) * amount)}
+def rate_row(size, credit_type, amount, rate, day="2026-08-07T00:00:00.000", product=None):
+    row = {"fecha_corte": day, "tama_o_de_empresa": size, "tipo_de_cr_dito": credit_type,
+           "amount": str(amount), "rate_x_amount": str(Decimal(str(rate)) * amount)}
+    return row if product is None else dict(row, producto_de_cr_dito=product)
 
 
 class LogicTests(unittest.TestCase):
@@ -25,6 +28,29 @@ class LogicTests(unittest.TestCase):
                 rate_row("No aplica", "Comercial ordinario", 999, "99")]           # not a firm: ignored
         rate, amount = cal.lending_rates(rows, "by_size")[2026 * 12 + 7, "21"]
         self.assertEqual((rate, amount), (Decimal(26), Decimal(400)))           # (20*100 + 28*300) / 400
+
+    def test_excluded_products_are_subtracted_from_their_cells(self):
+        total = rate_row("Gran empresa", "Comercial ordinario", 400, "20")               # 100 at 30 and 300 at 50/3
+        overdraft = rate_row("Gran empresa", "Comercial ordinario", 100, "30", product=cal.OUTSIDE_F88[0])
+        rate, amount = cal.lending_rates([total], "by_size", [overdraft])[2026 * 12 + 7, "19"]
+        self.assertEqual((rate, amount), ((Decimal(8000) - 3000) / 300, Decimal(300)))  # (20*400 - 30*100) / 300
+        self.assertEqual(cal.lending_rates([total], "by_size", ()), cal.lending_rates([total], "by_size"))
+        too_much = rate_row("Gran empresa", "Comercial ordinario", 500, "30", product=cal.OUTSIDE_F88[0])
+        with self.assertRaises(ValueError):
+            cal.lending_rates([total], "by_size", [too_much])
+
+    def test_a_scope_needs_rows_from_the_same_release(self):
+        snapshot = {"lending_rates": {"rows_updated_at": "2026-12-04T23:23:06+00:00"}}
+        rows = [{"producto_de_cr_dito": p} for p in cal.OUTSIDE_F88]
+        self.assertEqual(cal.excluded_rows(snapshot, None, "all_products"), ())
+        with self.assertRaises(ValueError):
+            cal.excluded_rows(snapshot, None, "matched")
+        with self.assertRaises(ValueError):
+            cal.excluded_rows(snapshot, {"rows_updated_at": "2026-12-05T00:00:00+00:00", "rows": rows}, "matched")
+        with self.assertRaises(ValueError):                                               # cards missing
+            cal.excluded_rows(snapshot, {"rows_updated_at": "2026-12-04T23:23:06+00:00", "rows": rows[:1]}, "matched")
+        same = {"rows_updated_at": "2026-12-04T23:23:06+00:00", "rows": rows}
+        self.assertEqual(cal.excluded_rows(snapshot, same, "matched"), rows)
 
     def test_mappings_cover_every_size(self):
         corporate = "Comercial preferencial o corporativo"
@@ -92,6 +118,35 @@ class DataTests(unittest.TestCase):
 
     def test_recorded_results_regenerate(self):
         self.assertEqual(cal.evaluate(self.snapshot, self.rows), self.recorded)
+        self.assertEqual(cal.evaluate(self.snapshot, self.rows, "all_products"), self.recorded)
+
+    def test_matched_results_regenerate_and_equal_the_bridge_margins(self):
+        from scripts.bridge_fetch import load as load_bridge
+        matched = json.loads(MATCHED.read_text())
+        excluded = load_bridge(BRIDGE)["outside_f88_products"]
+        self.assertEqual(json.loads(json.dumps(cal.evaluate(self.snapshot, self.rows, "matched", excluded),
+                                               ensure_ascii=False)), matched)
+        self.assertEqual(matched["excluded_products"], list(cal.OUTSIDE_F88))
+        bridge = json.loads((ROOT / "docs/bridge-2026-12-07.json").read_text())
+        primary = {d["decision"]: d["plans"][matched["primary"]]["margin_pp"] for d in matched["decisions"]}
+        system = [m for m in bridge["margins"] if m["scope"] == "system"]
+        self.assertEqual(len(system), 45)
+        for m in system:                                                    # lesson 10's matched margins
+            self.assertEqual(primary[m["decision"]], m["matched"])
+
+    def test_lesson_7_worked_decision(self):
+        matched = json.loads(MATCHED.read_text())
+        for report, line, shares, margin, shadow in (
+                (matched, ("19", "21"), (0.596719, 0.403281), 1.696681, 0.082421),
+                (self.recorded, ("19", "20"), (0.295178, 0.704822), 2.139523, 0.060173)):
+            d = next(x for x in report["decisions"] if x["decision"] == "2026-09-30")
+            plan = d["plans"][report["primary"]]["cap_q0.75"]
+            self.assertEqual(tuple(plan["shares"][s] for s in line), shares)
+            self.assertEqual((plan["margin_pp"], plan["shadow_price_pp_per_pp"]), (margin, shadow))
+        check = next(x for x in matched["decisions"] if x["decision"] == "2026-09-30")
+        alternative = check["plans"]["by_credit_type/average_cuif/performing"]["cap_q0.75"]
+        self.assertEqual((alternative["shares"]["21"], alternative["margin_pp"], alternative["shadow_price_pp_per_pp"]),
+                         (0.403281, 1.729869, 0.107041))
 
     def test_inputs_ignore_months_not_yet_public(self):
         decision = 2026 * 12 + 8                                                # 30 September 2026
