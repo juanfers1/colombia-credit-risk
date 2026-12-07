@@ -4,7 +4,7 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [tenth lesson](docs/learning/10-bridging-sources.md) tests whether the older Formato 88 rates can extend the decisions backward, and finds that the current rates include overdrafts. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Done — dated modeling table
 
@@ -134,14 +134,70 @@ The rule as fixed before the run:
 > - **Comparison.** At all three caps, for the system and Bancolombia, report breaches, mean breach, margin, infeasible dates and Newey–West paired differences (lag 5) between each buffered rule and boosting. Show breaches against margin for every policy, and compare boosting with the buffered rule closest to it in margin.
 > - **Lesson.** Explain why a uniform buffer is a cap change, how the dating rule keeps future errors out, and what 45 decisions in one cycle can and cannot establish. Include a worked buffer and plan with a check and its solution.
 
-## Next — test whether Formato 88 can extend the decisions backward
+## Done — Formato 88 bridge test
 
-The comparison rests on 45 decisions in one arrears cycle. The SFC's historical Formato 88 rates and disbursements by credit modality start in 2002 but have no company-size field. Test whether margins built without size keep the decisions, before extending them.
+[Lesson 10](docs/learning/10-bridging-sources.md) tests on 2022–2026 data whether margins built without company size, the only kind Formato 88 can supply, keep the decisions of lessons 8–9. The results are in [docs/bridge-2026-12-07.json](docs/bridge-2026-12-07.json).
 
-- Verify the source: dataset or download URL, fields, credit modalities, date range, row count and retrieval date. Pin a snapshot with its SHA-256 as for the calibration.
-- On the 2022+ lending-rate data, rebuild segment margins using only the fields Formato 88 shares. Report as a single table, at each cap, how often the plan changes, how often its breach changes, and the change in margin, against the current size-based margins.
-- If the decisions survive, define the earlier decisions where Formato 453 segments (2015) and CUIF (2016) also exist. Fix in advance the comparison of carry-forward, the expanding-median buffer and boosting on them. Otherwise, report the earlier period as a separate two-modality experiment.
-- Write a lesson on joining two data sources: what the mapping assumes, how the bridge test checks it, and a worked decision with a check and its solution.
+- **Source, checked on 2026-12-07.**
+  - Formato 88 is [`yvb2-ppaa`](https://www.datos.gov.co/d/yvb2-ppaa): weekly, 3 May 2002 to 24 June 2022, 732,673 rows (139,684 commercial rows for banks), last updated 18 January 2024.
+  - Commercial types: *ordinario*, *preferencial o corporativo* and *de tesorería*, with term buckets. There is no company-size field. Amounts are in thousands of COP.
+  - `python3 scripts/bridge_fetch.py` pins the commercial unit (11) and the unit-12 overdraft and business-card lines, aggregated by bank, week and type. It also pins the current format's two excluded products from `w9zh-vetq`. The snapshot is `data/reference/bridge-5f17716a9bbb.json.gz` (2.3 MB, SHA-256 `5f17716a9bbb940f42b3ab62f062dc13b5336ce98bd9c1d446d00b004d32314b`), with 87,726 Formato 88 rows and 24,179 product rows. Its `w9zh-vetq` rows come from the same release as the calibration snapshot (rows updated 2026-12-04T23:23:06), and a test checks that.
+- **Scope finding.**
+  - The current *Comercial ordinario* includes overdrafts (37.9% of its July 2022–August 2026 volume; July 2022 COP 7.7 trillion at 29.9%) and business cards (4.2%). Formato 88 reported both outside the commercial unit.
+  - With both excluded, the June–July 2022 junction is continuous. Preferential went 10.81 → 12.17%, ordinary 12.54 → 13.76% and overdrafts 28.25 → 29.89%, all within 2022's monthly moves. Business cards moved most (12.56 → 14.79%) and are excluded.
+  - The overdrafts inflated corporativo's margin in lessons 7–8: October 2022 was 3.27 pp per quarter with them and 1.92 without.
+- **Result: the criterion fails.**
+  - Size-free against product-matched: 33 of 135 breach indicators change at the 75th-percentile system cap (limit 5). The policies' order changes at 4 of 6 scope–cap combinations; only the system's 50th and 75th percentiles keep it.
+  - At that cap, 29–31 of 45 system plans change. Size-free plans never hold pymes; matched plans hold pymes on 29–31 dates. Valued at matched margins, size-free plans earn 0.025–0.028 pp per quarter less for the system and 0.080–0.086 for Bancolombia.
+  - Breaches at the 75th-percentile cap (carry-forward / boosting / median buffer; perfect foresight 0 throughout):
+
+    | Scope | Current | Matched | Size-free |
+    | --- | --- | --- | --- |
+    | System | 24 / 20 / 21 | 29 / 25 / 25 | 24 / 23 / 23 |
+    | Bancolombia | 21 / 17 / 17 | 25 / 22 / 23 | 15 / 13 / 12 |
+
+  - Sensitivity (c), matched against current: margins fall by about 0.71 pp per quarter (system) and 0.82 (Bancolombia). 30 of 135 breach indicators change. Lessons 7–8's breach levels and plan composition depend on including overdrafts.
+  - Under every margin version, the median buffer and boosting breach equally or nearly equally. Lesson 9's conclusion holds.
+- **Decision.** Formato 88 cannot extend the three-segment comparison: without size, empresarial and pymes share a price, and the problem becomes a two-segment one. The earlier period could support only a preferential-versus-ordinary experiment, and that needs arrears split by credit type, which Formato 453 does not give.
+- **Solver tie-break.** With equal size-free margins, Decimal rounding let six plans fill the cap with pymes. `calibration.solve` now takes, among vertices within `TIE` = 1e-12 pp of the best margin, the one with the lowest forecast arrears. The [section 4 proof](docs/learning/10-bridging-sources.md#4-why-size-free-plans-never-hold-pymes) shows that is the size-free optimum. The calibration report and docs/allocations-2026-12-07.json regenerate byte-identical, and the criterion's counts are unchanged.
+- **Commands.**
+  - `python3 scripts/bridge.py data/reference/bridge-5f17716a9bbb.json.gz > docs/bridge-2026-12-07.json` regenerates the report offline in about a second.
+  - `python3 scripts/bridge_fetch.py` refetches both sources (network).
+- **Checks.** Seven new tests cover:
+  - size-free rates and product subtraction, including refusing to remove more than was lent;
+  - the pymes-dominance tie-break;
+  - the criterion's sign comparison;
+  - reproduction of every recorded plan under current margins, with the same source release;
+  - no size-free plan holding pymes;
+  - lesson 10's worked decision and its check;
+  - full regeneration under `FULL_REGENERATION=1`.
+
+The test as fixed before the run:
+
+> The comparison rests on 45 decisions in one arrears cycle. The SFC's historical Formato 88 rates and disbursements by credit modality start in 2002 but have no company-size field. Test whether margins built without size keep the decisions, before extending them.
+>
+> - Verify the source: dataset or download URL, fields, credit modalities, date range, row count and retrieval date. Pin a snapshot with its SHA-256 as for the calibration.
+> - On the 2022+ lending-rate data, rebuild segment margins using only the fields Formato 88 shares. Report as a single table, at each cap, how often the plan changes, how often its breach changes, and the change in margin, against the current size-based margins.
+> - If the decisions survive, define the earlier decisions where Formato 453 segments (2015) and CUIF (2016) also exist. Fix in advance the comparison of carry-forward, the expanding-median buffer and boosting on them. Otherwise, report the earlier period as a separate two-modality experiment.
+> - Write a lesson on joining two data sources: what the mapping assumes, how the bridge test checks it, and a worked decision with a check and its solution.
+> - **Criterion, fixed on 2026-12-07 before any size-free plan was computed.**
+>   - Size-free margins: corporativo (19) takes the *preferencial o corporativo* rate; empresarial (20) and pymes (21) both take the *ordinario* rate. These are the only commercial credit types both sources share; *tesorería* stays excluded as in lesson 7. Funding, expected loss, caps and forecasts are unchanged.
+>   - Policies: carry-forward, boosting and the expanding-median buffer, plus perfect foresight as the bound. Scopes: system and Bancolombia. Caps: the three percentiles. Dates: the 45 scored decisions.
+>   - The decisions *survive* if both hold: (a) at the 75th-percentile system cap, the breach indicator changes on at most 5 of the 135 date–policy pairs of the three policies (under 4%); and (b) at every cap and scope, each pairwise difference in breaches among the three policies has the same sign (negative, zero or positive) under both margins.
+>   - If they survive, extend backward with the same policies. If not, report the earlier period as a two-modality experiment.
+> - **Amendment, 2026-12-07, after checking the source and before any size-free plan was computed.**
+>   - Formato 88 reported overdrafts (*descubiertos en cuenta corriente*) and business credit cards under unit 12, outside the commercial modality. The current format puts them inside *Comercial ordinario* as "Sobregiro en cuenta corriente persona jurídica" (about 37% of July 2022 ordinario volume, at 29.9%) and "Tarjeta de crédito empresarial".
+>   - Both margins in the bridge test therefore use 2022+ rates without those two products. Criteria (a) and (b) compare size-free with size-based margins on those product-matched rates.
+>   - Also reported, with the same counts: (c) size-based product-matched margins against the current size-based margins (all products). This is a sensitivity of lessons 7–9, which include the overdrafts.
+
+## Next — exclude overdrafts and business cards from the calibration
+
+Lesson 10 found that lesson 7's *Comercial ordinario* rates include overdraft drawings and business cards, which price revolving lines near the usury cap and repeat month after month in the amount weights. Formato 88 kept both outside commercial credit. Make the product-matched margins primary, and keep the current results as a sensitivity.
+
+- Add the product exclusion to `calibration.py` as a named, documented choice. Refetch or reuse the pinned product rows from the same `w9zh-vetq` release, and record the excluded products and their volume shares in the calibration report.
+- Regenerate lessons 7–9's results under the matched margins: the calibration report, the allocations at three caps for the system and Bancolombia, the buffered benchmark and the paired comparisons. Keep the current-margin files as a named sensitivity, so lessons 7–9's numbers stay reproducible.
+- Before running, fix in this file which conclusions are expected to hold, for example that the median buffer and boosting differ by at most 2 breaches at each cap and scope. Report every number that changes in lessons 7–9, and revise their text and worked examples. Lesson 10 already gives the matched results that the new calibration must reproduce (system 75th-percentile cap: 29 / 25 / 25 breaches).
+- Teach the change: why a revolving line's "disbursements" overweight it in an amount-weighted rate, with a hand example, a check and its solution, in lesson 7 or a short addendum.
 
 ## Real-data principle
 
@@ -165,11 +221,12 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
    - Keep the path from scenario to explanation callable without a language model. A scenario JSON runs `calibration.solve` with lesson 7 and 8 inputs and returns shares, margin, binding constraint, shadow price and, where the outcome is known, the realized breach. A model, if used, only maps the question to a scenario and phrases the answer. Record its responses as fixtures so the tests need no credentials.
    - Build a fixture set of at least 20 Spanish questions with the expected scenario and solver output, including questions that must be refused or need clarification. Score scenario accuracy, check that every number in the explanation appears in the solver output, and check that every citation resolves to a dated public passage (SFC or Banco de la República) with its retrieval date.
    - Write a lesson on structured outputs, faithfulness and attribution checks, with a worked question, a check and its solution. Start from the committee question «Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?», with «¿Qué pasó después?» as the follow-up that introduces realized arrears.
-2. **Test new predictors of overdue pesos.** Add the three-month change in Banco de la República's policy rate and the latest published year-over-year growth of DANE's ISE, dated by release, to ridge; score the overdue component, ratio RMSE and underprediction.
-3. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
+2. **Two-segment backward experiment.** Lesson 10 shows Formato 88 supports only preferential against ordinary credit. Find a public arrears series split by those credit types, or by a proxy fixed in advance, before 2015. If none exists, record that and close the backward extension.
+3. **Test new predictors of overdue pesos.** Add the three-month change in Banco de la República's policy rate and the latest published year-over-year growth of DANE's ISE, dated by release, to ridge; score the overdue component, ratio RMSE and underprediction.
+4. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 108 tests in about 70–150 seconds (105 pass, 3 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release and allocation results only when `FULL_REGENERATION=1` is set. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 115 tests in about 70–150 seconds (111 pass, 4 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation and bridge results only when `FULL_REGENERATION=1` is set; the bridge regeneration passed on 2026-12-07. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

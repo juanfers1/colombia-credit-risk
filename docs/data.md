@@ -153,3 +153,19 @@ The [calibration manifest](calibration-manifest-2026-12-05.json) pins one snapsh
 - **Portal behaviour.** Large aggregates take 5–45 seconds each, and parallel requests were reset. The fetch caches every answer under the ignored `data/raw/calibration-cache/` and retries with backoff, so an interrupted run resumes.
 
 [Lesson 7](learning/07-calibration.md) derives the margin, the size-to-segment mapping and the caps from these inputs.
+
+## Formato 88 bridge inputs
+
+`python3 scripts/bridge_fetch.py` pins [bridge-5f17716a9bbb.json.gz](../data/reference/bridge-5f17716a9bbb.json.gz) (2.3 MB, SHA-256 `5f17716a9bbb940f42b3ab62f062dc13b5336ce98bd9c1d446d00b004d32314b`), fetched on 2026-12-07. Both parts are server-side SoQL aggregates, fetched through the calibration query and cached under the ignored `data/raw/calibration-cache/`:
+
+| Part | Dataset | Content kept | Span | Rows |
+| --- | --- | --- | --- | ---: |
+| `formato88` | [`yvb2-ppaa`](https://www.datos.gov.co/d/yvb2-ppaa), *Tasas de Interés Activas – Informe Semanal* (Formato 88) | Weekly amount and amount × rate by bank, capture unit and type: commercial unit 11 (*ordinario*, *preferencial o corporativo*, *de tesorería*) and the unit 12 overdraft and business-card lines | May 2002 – Jun 2022 | 87,726 |
+| `outside_f88_products` | [`w9zh-vetq`](https://www.datos.gov.co/d/w9zh-vetq) | The two *Comercial ordinario* products Formato 88 reported outside commercial credit, by date, bank, type, size and product | Jul 2022 – Aug 2026 | 24,179 |
+
+- **Scope.** The current format includes overdrafts ("Sobregiro en cuenta corriente persona jurídica o persona natural", 37.9% of *ordinario* volume from July 2022 to August 2026) and business cards ("Tarjeta de crédito empresarial", 4.2%) in *Comercial ordinario*. Product-matched rates subtract them from the calibration totals, and the product rows come from the same release (rows updated 2026-12-04T23:23:06).
+- **Units.** Formato 88 amounts are in thousands of COP. The bridge compares rates, which are effective annual percentages in both formats, and uses amounts only as weights.
+- **Fields.** Formato 88 has no company size, product or collateral field. Its last update was 18 January 2024.
+- **Portal behaviour.** A full product breakdown of `w9zh-vetq` timed out repeatedly. Fetching only the two excluded products was reliable.
+
+[Lesson 10](learning/10-bridging-sources.md) checks the junction and tests the size-free mapping.
