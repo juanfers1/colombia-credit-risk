@@ -153,9 +153,11 @@ Here $x$ is the share in $P$. The margins $m_P, m_O$ (pp per quarter) would come
 Call the higher-margin segment $H$ and the other $L$, so $m_H > m_L$. The objective rises with the share in $H$, so the plan holds as much $H$ as the cap allows. The constraint reads $x_H(\hat r_H-\hat r_L)\le c-\hat r_L$. Three cases follow:
 
 1. $\hat r_H\le c$. All $H$ is feasible and earns the most: $x_H=1$. The cap is slack, so its shadow price is $\lambda=0$.
-2. $\hat r_L < c < \hat r_H$. The cap binds:
+2. $\hat r_L \le c < \hat r_H$. The cap binds:
 $$x_H=\frac{c-\hat r_L}{\hat r_H-\hat r_L},\qquad \text{margin}=m_L+x_H(m_H-m_L),\qquad \lambda=\frac{d\,\text{margin}}{dc}=\frac{m_H-m_L}{\hat r_H-\hat r_L}.$$
 3. $\min(\hat r_H,\hat r_L)>c$. No plan is feasible.
+
+The two ends of case 2 are kinks, where the derivative formula's hypothesis fails: lesson 11 needs $\hat r_L<c<\hat r_H$ strictly. At $c=\hat r_L$ the plan is all $L$, with $x_H=0$ and margin $m_L$. Raising $c$ adds margin at the rate $(m_H-m_L)/(\hat r_H-\hat r_L)$, and lowering it leaves no feasible plan. At $c=\hat r_H$ the formula gives $x_H=1$, as case 1 does. Raising $c$ adds nothing, and lowering it costs margin at the case-2 rate. The margin is therefore concave and piecewise linear in $c$, and $\lambda$ is only a one-sided derivative at each kink. There the optimal dual values are the supergradients of the margin (Bertsimas and Tsitsiklis, 1997, section 5.2): any $\lambda\ge(m_H-m_L)/(\hat r_H-\hat r_L)$ at $c=\hat r_L$, and any $\lambda$ from $0$ to that rate at $c=\hat r_H$.
 
 When $\hat r_H<\hat r_L$, $H$ is both safer and better, so case 1 or 3 applies. This is lesson 1's derivation with two segments, and [lesson 11, section 3](11-spanish-assistant.md#3-from-scenario-to-numbers) gives the theorem behind $\lambda$. `calibration.solve` handles two segments unchanged.
 

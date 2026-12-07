@@ -396,7 +396,7 @@ The task as fixed before the search:
 
 ## Next — test new predictors of overdue pesos
 
-Lesson 3 found that most of carry-forward's squared error comes from changes in overdue pesos, and lesson 4's system-wide features helped ridge only slightly. Test whether two public macroeconomic predictors, dated by their release, improve the overdue forecast.
+Lesson 2's attribution found that most of carry-forward's squared error comes from changes in overdue pesos (1.638 of 1.765 pp², primary target, lag 3, full panel), and lesson 4's system-wide features helped ridge only slightly. Test whether two public macroeconomic predictors, dated by their release, improve the overdue forecast.
 
 - **Sources first.**
   - Pin Banco de la República's monetary policy rate and DANE's *Indicador de Seguimiento a la Economía* (ISE), with their retrieval dates, units and publication dates. Record any vintage problem: the ISE is revised, so use the values as first published where the archive allows, and document what it does not.
