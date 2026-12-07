@@ -250,7 +250,8 @@ def choose(pairs_by_month, train_months, horizon, min_leaf=MIN_LEAF_WEIGHT):
     return depth, rate, trees
 
 
-def evaluate_boosting(rows, target, lag, panel, decisions=None, min_leaf=MIN_LEAF_WEIGHT, use_system=True):
+def evaluate_boosting(rows, target, lag, panel, decisions=None, min_leaf=MIN_LEAF_WEIGHT, use_system=True,
+                      unscored=False):
     """Boosting pairs by decision date for one configuration; `decisions` restricts the dates."""
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
@@ -277,7 +278,7 @@ def evaluate_boosting(rows, target, lag, panel, decisions=None, min_leaf=MIN_LEA
             last = (d, chosen)
         as_of = month_end(d)
         out = []
-        for p in scored_pairs(table, d, lag):
+        for p in scored_pairs(table, d, lag, unscored):
             if panel == "balanced" and not p["balanced_panel"]:
                 continue
             x = features(index, p["bank_code"], SEGMENT_CODES[p["segment"]],
@@ -290,7 +291,8 @@ def evaluate_boosting(rows, target, lag, panel, decisions=None, min_leaf=MIN_LEA
             prediction = min(max(p["prediction_pp"] + change, 0.0), 100.0)
             # Shift carry-forward's own error so an unchanged prediction gives an identical error.
             out.append({**p, "prediction_pp": prediction,
-                        "error_pp": p["error_pp"] + (prediction - p["prediction_pp"])})
+                        "error_pp": None if p["error_pp"] is None
+                        else p["error_pp"] + (prediction - p["prediction_pp"])})
         by_date[d] = out
     return by_date, choices, short, fallbacks, gains_total, last
 

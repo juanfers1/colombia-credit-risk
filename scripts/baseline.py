@@ -67,17 +67,29 @@ def shapley_split(a0, g0, a1, g1):
     return numerator, denominator
 
 
-def scored_pairs(table, decision_month, lag):
+def scored_pairs(table, decision_month, lag, unscored=False):
     """Carry-forward errors for the rows predicted at one decision date, once targets are known.
 
     Errors are prediction minus outcome in percentage points. A negative error
-    is underprediction: arrears ended higher than carried forward.
+    is underprediction: arrears ended higher than carried forward. With `unscored`,
+    every valid origin report is kept, so the set of forecasts depends only on what
+    was public at the decision; pairs without an observed target carry None outcomes.
     """
     index = {(r["bank_code"], r["segment_code"], month_index(r["month_end"])): r for r in table}
     _, test = split(table, decision_month, lag)
     pairs = []
     for origin in test:
         if origin["target_status"] != "observed":
+            if unscored:
+                pairs.append({
+                    "bank_code": origin["bank_code"], "segment": origin["segment"],
+                    "balanced_panel": origin["balanced_panel"],
+                    "origin_month_end": origin["month_end"], "target_month_end": origin["target_month_end"],
+                    "weight_gross_cop": float(origin["gross_cop"]),
+                    "prediction_pp": 100 * float(origin["ratio_residual"]),
+                    "outcome_pp": None, "error_pp": None,
+                    "numerator_change_pp": None, "denominator_change_pp": None,
+                })
             continue
         key = (origin["bank_code"], origin["segment_code"], month_index(origin["target_month_end"]))
         target = index[key]

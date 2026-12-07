@@ -264,11 +264,12 @@ def choose_and_fit(moments_by_month, train_months, horizon):
     return best, fit(all_m, a, best), a
 
 
-def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None):
+def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, unscored=False):
     """Ridge and carry-forward pairs by decision date for one configuration.
 
     With use_system, the two system-wide changes are added to the features.
     `decisions` restricts the dates (default: every decision month); each date is fit independently.
+    `unscored` also forecasts origins whose target is not yet observed (see baseline.scored_pairs).
     """
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
@@ -290,7 +291,7 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None):
         else:
             penalties.append(penalty)
         as_of = month_end(d)
-        carry = [p for p in scored_pairs(table, d, lag) if panel == "full" or p["balanced_panel"]]
+        carry = [p for p in scored_pairs(table, d, lag, unscored) if panel == "full" or p["balanced_panel"]]
         ridge = []
         for p in carry:
             x = features(index, p["bank_code"], SEGMENT_CODES[p["segment"]],
@@ -302,7 +303,7 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None):
                 change = predict(beta, a, x)
             prediction = min(max(p["prediction_pp"] + change, 0.0), 100.0)
             # Shift carry-forward's own error so an unchanged prediction gives an identical error.
-            error = p["error_pp"] + (prediction - p["prediction_pp"])
+            error = None if p["error_pp"] is None else p["error_pp"] + (prediction - p["prediction_pp"])
             ridge.append({**p, "prediction_pp": prediction, "error_pp": error})
         ridge_by_date[d], carry_by_date[d] = ridge, carry
         if beta is not None:

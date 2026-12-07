@@ -107,14 +107,14 @@ def scored_forecast(p, prediction, gross, future):
             "numerator_change_pp": n, "denominator_change_pp": g}
 
 
-def forecasts(rows, target, lag, panel, decisions=None):
+def forecasts(rows, target, lag, panel, decisions=None, unscored=False):
     """Direct ridge, carry-forward and every component rule, as pairs by decision date."""
     horizon = lag + ridge.TARGETS[target]
     table, _ = ridge.build(rows, lag, horizon)
     index, labels, moments = prepare(table, panel)
     if decisions is None:
         decisions = ridge.decision_months()
-    direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel, decisions=decisions)
+    direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel, decisions=decisions, unscored=unscored)
     dated = {k: {} for k in (*VARIANTS[1:], "selected")}
     choices = []
     for d in decisions:
@@ -129,10 +129,11 @@ def forecasts(rows, target, lag, panel, decisions=None):
             origin = ridge.month_index(p["origin_month_end"])
             x = ridge.features(index, *key, origin, ridge.month_end(d))
             a, g = component_predictions(models, x)
-            future = index[(*key, origin + horizon)]
+            future = index.get((*key, origin + horizon)) if p["outcome_pp"] is not None else None
             for name in dated:
                 pred, gross = forecast(choice if name == "selected" else name, p["prediction_pp"], a, g)
-                dated[name][d].append(scored_forecast(p, pred, gross, future))
+                dated[name][d].append(scored_forecast(p, pred, gross, future) if future is not None
+                                      else {**p, "prediction_pp": pred})
     return direct, carry, dated, choices
 
 

@@ -78,10 +78,12 @@ def candidate_dates(lag, months_after, released):
 
 # ---------------------------------------------------------------- forecasts
 
-def forecasts(rows, target, lag, decisions):
-    """{model: {decision: {(bank, segment): prediction in pp}}} and the carry-forward pairs."""
-    direct, carry, dated, _ = components.forecasts(rows, target, lag, "full", decisions)
-    boosted = boosting.evaluate_boosting(rows, target, lag, "full", decisions)[0]
+def forecasts(rows, target, lag, decisions, unscored=False):
+    """{model: {decision: {(bank, segment): prediction in pp}}} and the carry-forward pairs.
+
+    With `unscored`, every origin valid at d - lag is forecast, whether or not it reports later."""
+    direct, carry, dated, _ = components.forecasts(rows, target, lag, "full", decisions, unscored)
+    boosted = boosting.evaluate_boosting(rows, target, lag, "full", decisions, unscored=unscored)[0]
     models = {"carry_forward": carry, "ridge": direct, "boosting": boosted,
               "gross_only": dated["gross_only"], "selected": dated["selected"]}
     out = {}

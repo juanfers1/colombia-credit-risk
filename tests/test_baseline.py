@@ -102,6 +102,15 @@ class CarryForwardTests(unittest.TestCase):
         self.assertEqual(scored_pairs(table, month_index(date(2015, 4, 30)), 3), [])  # label April
         self.assertEqual(len(scored_pairs(table, month_index(date(2015, 8, 31)), 3)), 1)
 
+    def test_unscored_keeps_origins_whose_target_is_missing(self):
+        table, _ = build([row(m) for m in (0, 1, 2, 4, 5, 6, 7)], 3, 3)    # April 2015 missing
+        pairs = scored_pairs(table, month_index(date(2015, 4, 30)), 3, unscored=True)  # origin January
+        self.assertEqual(len(pairs), 1)                                  # its target, April, is missing
+        self.assertIsNone(pairs[0]["outcome_pp"])
+        self.assertIsNone(pairs[0]["error_pp"])
+        scored = scored_pairs(table, month_index(date(2015, 8, 31)), 3)[0]
+        self.assertEqual(scored_pairs(table, month_index(date(2015, 8, 31)), 3, unscored=True), [scored])
+
 
 class FrozenBaselineTests(unittest.TestCase):
     def test_recorded_results_regenerate(self):
