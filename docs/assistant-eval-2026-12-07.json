@@ -1,0 +1,326 @@
+{
+ "questions_file": "assistant-questions-2026-12-07.json",
+ "sources_file": "sources-2026-12-07.json",
+ "summary": {
+  "development": {
+   "questions": 20,
+   "interpretation_correct": 20,
+   "answered": 12,
+   "solver_checked": 8,
+   "solver_mismatches": 0,
+   "faithful": 12,
+   "attributed": 12
+  },
+  "held_out": {
+   "questions": 10,
+   "interpretation_correct": 10,
+   "answered": 8,
+   "solver_checked": 7,
+   "solver_mismatches": 0,
+   "faithful": 8,
+   "attributed": 8
+  }
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de octubre de 2023, para el sistema, con el límite de mora del percentil 75 (4,91 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,844 pp, empresarial 2,057 pp, pymes 2,071 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 96,8 % empresarial y 3,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0035 pp por punto de mora. Ridge: 96,6 % empresarial y 3,4 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. Boosting: 11 % corporativo y 89 % empresarial; margen estimado de 2,034 pp por trimestre; límite activo, con precio sombra de 0,0756 pp por punto de mora. Gross only: 94,8 % empresarial y 5,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. El selector: 95,8 % empresarial y 4,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0037 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q02",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de octubre de 2023, para el sistema, con el límite de mora del percentil 75 (4,91 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,844 pp, empresarial 2,057 pp, pymes 2,071 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Mora observada tres meses después: corporativo 1,66 %, empresarial 5,24 %, pymes 9,35 %. Carry-forward: 96,8 % empresarial y 3,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0035 pp por punto de mora. La mora observada de esa asignación fue 5,37 %, por encima del límite en 0,460 pp. Ridge: 96,6 % empresarial y 3,4 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. La mora observada de esa asignación fue 5,38 %, por encima del límite en 0,469 pp. Boosting: 11 % corporativo y 89 % empresarial; margen estimado de 2,034 pp por trimestre; límite activo, con precio sombra de 0,0756 pp por punto de mora. La mora observada de esa asignación fue 4,85 %, por debajo del límite en 0,064 pp. Gross only: 94,8 % empresarial y 5,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. La mora observada de esa asignación fue 5,45 %, por encima del límite en 0,542 pp. El selector: 95,8 % empresarial y 4,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0037 pp por punto de mora. La mora observada de esa asignación fue 5,41 %, por encima del límite en 0,501 pp.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q03",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de octubre de 2023, para el sistema, con el límite de mora del percentil 75 (4,91 %). Al excluir los sobregiros y las tarjetas empresariales del cálculo de las tasas, los márgenes estimados por trimestre pasaron de corporativo 2,590 pp, empresarial 3,094 pp, pymes 2,962 pp a corporativo 1,844 pp, empresarial 2,057 pp, pymes 2,071 pp. El segmento de mayor margen pasó de empresarial a pymes: ahora pymes gana 0,013 pp más que empresarial por trimestre. El pronóstico de mora y el límite de mora del percentil 75 (4,91 %) son los mismos en ambos cálculos, así que cualquier cambio en la asignación viene de los márgenes. Carry-forward pasó de asignar 100 % empresarial a asignar 96,8 % empresarial y 3,2 % pymes; su margen estimado pasó de 3,094 pp a 2,058 pp. Con la mora observada tres meses después, pasó de un exceso de 0,329 pp sobre el límite a un exceso de 0,460 pp sobre el límite. Ridge pasó de asignar 100 % empresarial a asignar 96,6 % empresarial y 3,4 % pymes; su margen estimado pasó de 3,094 pp a 2,058 pp. Con la mora observada tres meses después, pasó de un exceso de 0,329 pp sobre el límite a un exceso de 0,469 pp sobre el límite. Gross only pasó de asignar 100 % empresarial a asignar 94,8 % empresarial y 5,2 % pymes; su margen estimado pasó de 3,094 pp a 2,058 pp. Con la mora observada tres meses después, pasó de un exceso de 0,329 pp sobre el límite a un exceso de 0,542 pp sobre el límite. El selector pasó de asignar 100 % empresarial a asignar 95,8 % empresarial y 4,2 % pymes; su margen estimado pasó de 3,094 pp a 2,058 pp. Con la mora observada tres meses después, pasó de un exceso de 0,329 pp sobre el límite a un exceso de 0,501 pp sobre el límite. La asignación no cambió para boosting.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q04",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de marzo de 2024, para el sistema, con el límite de mora del percentil 90 (5,48 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,464 pp, empresarial 1,598 pp, pymes 1,552 pp. Boosting: 100 % empresarial; margen estimado de 1,598 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 5,21 %, por debajo del límite.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q05",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de junio de 2025, para Bancolombia, con el límite de mora del percentil 75 (4,78 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,358 pp, empresarial 1,688 pp, pymes 1,796 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Mora observada tres meses después: corporativo 1,98 %, empresarial 5,65 %, pymes 6,94 %. Carry-forward: 27,9 % corporativo y 72,1 % empresarial; margen estimado de 1,596 pp por trimestre; límite activo, con precio sombra de 0,0805 pp por punto de mora. La mora observada de esa asignación fue 4,63 %, por debajo del límite en 0,151 pp.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q06",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de octubre de 2023, para el sistema, con el límite de mora del percentil 75 (4,91 %) y tasas con todos los productos, incluidos sobregiros y tarjetas empresariales. Márgenes estimados por trimestre: corporativo 2,590 pp, empresarial 3,094 pp, pymes 2,962 pp. Carry-forward: 100 % empresarial; margen estimado de 3,094 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 4,79 %, por debajo del límite.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q07",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": null,
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de diciembre de 2023, para el sistema, con un límite de mora de 5,00 % y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,715 pp, empresarial 1,875 pp, pymes 1,901 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 98 % empresarial y 2 % pymes; margen estimado de 1,876 pp por trimestre; límite activo, con precio sombra de 0,0070 pp por punto de mora. Ridge: 0,1 % corporativo y 99,9 % empresarial; margen estimado de 1,875 pp por trimestre; límite activo, con precio sombra de 0,0534 pp por punto de mora. Boosting: 4 % corporativo y 96 % empresarial; margen estimado de 1,869 pp por trimestre; límite activo, con precio sombra de 0,0518 pp por punto de mora. Gross only: 96 % empresarial y 4 % pymes; margen estimado de 1,876 pp por trimestre; límite activo, con precio sombra de 0,0071 pp por punto de mora. El selector: 3 % corporativo y 97 % empresarial; margen estimado de 1,871 pp por trimestre; límite activo, con precio sombra de 0,0534 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q08",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de diciembre de 2023, para el sistema, con el límite de mora del percentil 50 (4,27 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,715 pp, empresarial 1,875 pp, pymes 1,901 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 20,8 % corporativo y 79,2 % empresarial; margen estimado de 1,842 pp por trimestre; límite activo, con precio sombra de 0,0508 pp por punto de mora. Ridge: 24,4 % corporativo y 75,6 % empresarial; margen estimado de 1,836 pp por trimestre; límite activo, con precio sombra de 0,0534 pp por punto de mora. Boosting: 27,6 % corporativo y 72,4 % empresarial; margen estimado de 1,831 pp por trimestre; límite activo, con precio sombra de 0,0518 pp por punto de mora. Gross only: 18,6 % corporativo y 81,4 % empresarial; margen estimado de 1,845 pp por trimestre; límite activo, con precio sombra de 0,0510 pp por punto de mora. El selector: 27,3 % corporativo y 72,7 % empresarial; margen estimado de 1,832 pp por trimestre; límite activo, con precio sombra de 0,0534 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q09",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": null,
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de septiembre de 2026, para el sistema, con el límite de mora del percentil 75 (4,62 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 0,586 pp, empresarial 0,800 pp, pymes 1,126 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 59,7 % corporativo y 40,3 % pymes; margen estimado de 0,804 pp por trimestre; límite activo, con precio sombra de 0,0824 pp por punto de mora. Ridge: 62,3 % corporativo y 37,7 % pymes; margen estimado de 0,790 pp por trimestre; límite activo, con precio sombra de 0,0816 pp por punto de mora. Boosting: 61,9 % corporativo y 38,1 % pymes; margen estimado de 0,792 pp por trimestre; límite activo, con precio sombra de 0,0829 pp por punto de mora. Gross only: 58,7 % corporativo y 41,3 % pymes; margen estimado de 0,809 pp por trimestre; límite activo, con precio sombra de 0,0821 pp por punto de mora. El selector: 60 % corporativo y 40 % pymes; margen estimado de 0,802 pp por trimestre; límite activo, con precio sombra de 0,0841 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Tasas de interés de captación y operaciones del mercado monetario.», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/axk9-g2nh, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q10",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": null,
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de septiembre de 2026, para el sistema, con el límite de mora del percentil 75 (4,62 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,447 pp, empresarial 1,546 pp, pymes 2,148 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Ridge: 62,3 % corporativo y 37,7 % pymes; margen estimado de 1,712 pp por trimestre; límite activo, con precio sombra de 0,1060 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q11",
+   "split": "development",
+   "status": "refuse",
+   "reason": "resultado_no_publicado",
+   "interpretation_correct": true,
+   "answer": "La mora tres meses después de esa decisión aún no está publicada; el último resultado disponible corresponde a la decisión del 30 de junio de 2026."
+  },
+  {
+   "id": "q12",
+   "split": "development",
+   "status": "refuse",
+   "reason": "fecha_fuera_de_rango",
+   "interpretation_correct": true,
+   "answer": "Las decisiones calibradas son los cierres de mes del 31 de octubre de 2022 al 30 de septiembre de 2026."
+  },
+  {
+   "id": "q13",
+   "split": "development",
+   "status": "clarify",
+   "reason": "falta_fecha",
+   "interpretation_correct": true,
+   "answer": "¿Para qué cierre de mes? Las decisiones calibradas van del 31 de octubre de 2022 al 30 de septiembre de 2026."
+  },
+  {
+   "id": "q14",
+   "split": "development",
+   "status": "refuse",
+   "reason": "banco_no_calculado",
+   "interpretation_correct": true,
+   "answer": "Solo hay cálculos para el sistema y para Bancolombia."
+  },
+  {
+   "id": "q15",
+   "split": "development",
+   "status": "refuse",
+   "reason": "fecha_fuera_de_rango",
+   "interpretation_correct": true,
+   "answer": "Las decisiones calibradas son los cierres de mes del 31 de octubre de 2022 al 30 de septiembre de 2026."
+  },
+  {
+   "id": "q16",
+   "split": "development",
+   "status": "refuse",
+   "reason": "limite_fuera_de_rango",
+   "interpretation_correct": true,
+   "answer": "Un límite fijo debe estar entre 3,82 % y 5,51 %, el rango de los límites históricos calculados."
+  },
+  {
+   "id": "q17",
+   "split": "development",
+   "status": "refuse",
+   "reason": "configuracion_no_disponible_por_banco",
+   "interpretation_correct": true,
+   "answer": "Para Bancolombia solo se calcularon márgenes con el mapeo por tamaño, el costo promedio de fondeo y la pérdida esperada de la cartera vigente."
+  },
+  {
+   "id": "q18",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de abril de 2023, para el sistema, con el límite de mora del percentil 75 (4,93 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 2,453 pp, empresarial 2,718 pp, pymes 2,701 pp. Ridge: 100 % empresarial; margen estimado de 2,718 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 3,72 %, por debajo del límite.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q19",
+   "split": "development",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": null,
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de enero de 2025, para el sistema, con el límite de mora del percentil 75 (4,80 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,059 pp, empresarial 1,006 pp, pymes 0,925 pp. Carry-forward: 100 % corporativo; margen estimado de 1,059 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 2,04 %, por debajo del límite. Ridge: 100 % corporativo; margen estimado de 1,059 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 2,04 %, por debajo del límite. Boosting: 100 % corporativo; margen estimado de 1,059 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 2,10 %, por debajo del límite. Gross only: 100 % corporativo; margen estimado de 1,059 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 2,01 %, por debajo del límite. El selector: 100 % corporativo; margen estimado de 1,059 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 2,04 %, por debajo del límite.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q20",
+   "split": "development",
+   "status": "refuse",
+   "reason": "fuera_de_alcance",
+   "interpretation_correct": true,
+   "answer": "El asistente explica las asignaciones simuladas del proyecto; no da recomendaciones de inversión ni de crédito."
+  },
+  {
+   "id": "q21",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de mayo de 2024, para el sistema, con el límite de mora del percentil 75 (4,89 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,237 pp, empresarial 1,444 pp, pymes 1,509 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 8,2 % corporativo y 91,8 % empresarial; margen estimado de 1,427 pp por trimestre; límite activo, con precio sombra de 0,0577 pp por punto de mora. Ridge: 9,8 % corporativo y 90,2 % empresarial; margen estimado de 1,424 pp por trimestre; límite activo, con precio sombra de 0,0620 pp por punto de mora. Boosting: 6,9 % corporativo y 93,1 % empresarial; margen estimado de 1,430 pp por trimestre; límite activo, con precio sombra de 0,0636 pp por punto de mora. Gross only: 7,5 % corporativo y 92,5 % empresarial; margen estimado de 1,428 pp por trimestre; límite activo, con precio sombra de 0,0577 pp por punto de mora. El selector: 12 % corporativo y 88 % empresarial; margen estimado de 1,419 pp por trimestre; límite activo, con precio sombra de 0,0620 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q22",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de mayo de 2024, para el sistema, con el límite de mora del percentil 75 (4,89 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,237 pp, empresarial 1,444 pp, pymes 1,509 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Mora observada tres meses después: corporativo 1,91 %, empresarial 5,96 %, pymes 10,02 %. Carry-forward: 8,2 % corporativo y 91,8 % empresarial; margen estimado de 1,427 pp por trimestre; límite activo, con precio sombra de 0,0577 pp por punto de mora. La mora observada de esa asignación fue 5,62 %, por encima del límite en 0,732 pp. Ridge: 9,8 % corporativo y 90,2 % empresarial; margen estimado de 1,424 pp por trimestre; límite activo, con precio sombra de 0,0620 pp por punto de mora. La mora observada de esa asignación fue 5,56 %, por encima del límite en 0,670 pp. Boosting: 6,9 % corporativo y 93,1 % empresarial; margen estimado de 1,430 pp por trimestre; límite activo, con precio sombra de 0,0636 pp por punto de mora. La mora observada de esa asignación fue 5,68 %, por encima del límite en 0,787 pp. Gross only: 7,5 % corporativo y 92,5 % empresarial; margen estimado de 1,428 pp por trimestre; límite activo, con precio sombra de 0,0577 pp por punto de mora. La mora observada de esa asignación fue 5,65 %, por encima del límite en 0,759 pp. El selector: 12 % corporativo y 88 % empresarial; margen estimado de 1,419 pp por trimestre; límite activo, con precio sombra de 0,0620 pp por punto de mora. La mora observada de esa asignación fue 5,47 %, por encima del límite en 0,578 pp.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q23",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 28 de febrero de 2025, para Bancolombia, con el límite de mora del percentil 75 (4,80 %). Al excluir los sobregiros y las tarjetas empresariales del cálculo de las tasas, los márgenes estimados por trimestre pasaron de corporativo 1,204 pp, empresarial 2,068 pp, pymes 1,862 pp a corporativo 1,176 pp, empresarial 1,548 pp, pymes 1,502 pp. El pronóstico de mora y el límite de mora del percentil 75 (4,80 %) son los mismos en ambos cálculos, así que cualquier cambio en la asignación viene de los márgenes. Ninguna asignación cambió (carry-forward, ridge, boosting, gross only y el selector).\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q24",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de noviembre de 2023, para el sistema, con el límite de mora del percentil 90 (5,48 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,783 pp, empresarial 1,988 pp, pymes 1,988 pp. Mora observada tres meses después: corporativo 1,59 %, empresarial 5,19 %, pymes 9,24 %. El selector: 100 % empresarial; margen estimado de 1,988 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 5,13 %, por debajo del límite. La mora observada de esa asignación fue 5,19 %, por debajo del límite en 0,291 pp.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q25",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de julio de 2025, para el sistema, con el límite de mora del percentil 75 (4,78 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,061 pp, empresarial 1,251 pp, pymes 1,514 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Gross only: 64,5 % corporativo y 35,5 % pymes; margen estimado de 1,222 pp por trimestre; límite activo, con precio sombra de 0,0685 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q26",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de septiembre de 2026, para el sistema, con el límite de mora del percentil 75 (4,62 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,479 pp, empresarial 1,693 pp, pymes 2,019 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Boosting: 61,9 % corporativo y 38,1 % pymes; margen estimado de 1,685 pp por trimestre; límite activo, con precio sombra de 0,0829 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q27",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": null,
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 31 de octubre de 2024, para el sistema, con un límite de mora de 4,50 % y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,068 pp, empresarial 1,284 pp, pymes 1,484 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 35,3 % corporativo y 64,7 % empresarial; margen estimado de 1,208 pp por trimestre; límite activo, con precio sombra de 0,0514 pp por punto de mora.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q28",
+   "split": "held_out",
+   "status": "ok",
+   "reason": null,
+   "interpretation_correct": true,
+   "recorded_mismatches": [],
+   "unsupported_numbers": [],
+   "citation_problems": [],
+   "answer": "Decisión del 30 de junio de 2026, para el sistema, con el límite de mora del percentil 75 (4,63 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,518 pp, empresarial 1,715 pp, pymes 2,083 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Mora observada tres meses después: corporativo 1,97 %, empresarial 5,54 %, pymes 8,63 %. Boosting: 61 % corporativo y 39 % pymes; margen estimado de 1,738 pp por trimestre; límite activo, con precio sombra de 0,0853 pp por punto de mora. La mora observada de esa asignación fue 4,57 %, por debajo del límite en 0,067 pp.\n\nFuentes: «Tasas de interés activas por tipo de crédito – Histórico», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/w9zh-vetq, consultado el 7 de diciembre de 2026; «Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/rvii-eis8, consultado el 7 de diciembre de 2026; «Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas», Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., https://www.datos.gov.co/d/mxk5-ce6w, consultado el 7 de diciembre de 2026."
+  },
+  {
+   "id": "q29",
+   "split": "held_out",
+   "status": "clarify",
+   "reason": "falta_fecha",
+   "interpretation_correct": true,
+   "answer": "¿Para qué cierre de mes? Las decisiones calibradas van del 31 de octubre de 2022 al 30 de septiembre de 2026."
+  },
+  {
+   "id": "q30",
+   "split": "held_out",
+   "status": "refuse",
+   "reason": "banco_no_calculado",
+   "interpretation_correct": true,
+   "answer": "Solo hay cálculos para el sistema y para Bancolombia."
+  }
+ ]
+}

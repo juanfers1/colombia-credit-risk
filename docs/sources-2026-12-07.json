@@ -1,0 +1,52 @@
+{
+ "rvii-eis8": {
+  "url": "https://www.datos.gov.co/d/rvii-eis8",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "title": "Distribución de cartera por producto",
+  "description": "Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo",
+  "rows_updated_at": "2026-11-17T21:15:11+00:00",
+  "retrieved_utc": "2026-12-07T19:55:44+00:00",
+  "role": "Formato 453: segment balances and arrears (forecasts, outcomes, caps)",
+  "snapshot": "data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz"
+ },
+ "w9zh-vetq": {
+  "url": "https://www.datos.gov.co/d/w9zh-vetq",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "title": "Tasas de interés activas por tipo de crédito – Histórico",
+  "description": "Este conjunto de datos contiene la información histórica desde la fecha de inicio de la serie hasta dos meses antes de la fecha de corte actual. Para visualizar la información más reciente (últimos dos meses) ir al vínculo: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-ltimo/qzsc-9esp/about_data\n\nA partir del corte 29 de septiembre de 2023, las tasas de los productos en UVR no incluyen la variación de la UVR.\nLa información corresponde a las tasas de interés promedio ponderadas, el monto y el número de créditos desembolsados durante la semana para los diferentes tipos de crédito (consumo, vivienda, comercial ordinario, comercial preferencial o corporativo, comercial tesorería, comercial especial y créditos productivos), clasificadas por tipo de persona, sexo, tamaño de empresa, tipo de crédito, tipo de garantía, producto de crédito, plazo del crédito, grupo étnico, antigüedad de la empresa, tipo de tasa, rango por monto desembolsado en salarios mínimos legales mensuales vigentes (SMLMV), clase de deudor, código CIIU y código del municipio, de los establecimientos de crédito.",
+  "rows_updated_at": "2026-12-04T23:23:06+00:00",
+  "retrieved_utc": "2026-12-07T19:55:50+00:00",
+  "role": "Lending rates by credit type, company size and product (margins)",
+  "snapshot": "data/reference/calibration-17e9e8d16307.json.gz"
+ },
+ "mxk5-ce6w": {
+  "url": "https://www.datos.gov.co/d/mxk5-ce6w",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "title": "Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas",
+  "description": "Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas sin cierres en cuentas de ingresos y gastos (cuentas 4 y 5)",
+  "rows_updated_at": "2026-11-17T22:36:48+00:00",
+  "retrieved_utc": "2026-12-07T19:55:51+00:00",
+  "role": "CUIF financial statements (average funding cost, expected loss)",
+  "snapshot": "data/reference/calibration-17e9e8d16307.json.gz"
+ },
+ "axk9-g2nh": {
+  "url": "https://www.datos.gov.co/d/axk9-g2nh",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "title": "Tasas de interés de captación y operaciones del mercado monetario.",
+  "description": "La información contenida en este conjunto tiene como objetivo conocer y divulgar con\nmayor oportunidad la estructura temporal de las tasas de interés pasivas en todos los\nplazos de captación a través de CDT y de CDAT, así como el volumen total captado por\nred de oficinas y por tesorería, la tasa interbancaria para operaciones pasivas y activas, la\ntasa de las operaciones repos pasivas y activas, desarrolladas por las entidades vigiladas\na quienes su régimen legal no les prohíba la realización de estas operaciones.",
+  "rows_updated_at": "2026-12-07T14:25:03+00:00",
+  "retrieved_utc": "2026-12-07T19:55:57+00:00",
+  "role": "CDT issuance rates (marginal funding cost)",
+  "snapshot": "data/reference/calibration-17e9e8d16307.json.gz"
+ },
+ "yvb2-ppaa": {
+  "url": "https://www.datos.gov.co/d/yvb2-ppaa",
+  "publisher": "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.",
+  "title": "Tasas de Interés Activas - Informe Semanal",
+  "description": "La información corresponde a las tasas de interés promedio ponderadas, el monto desembolsado y el número de créditos desembolsados de la cartera para las diferentes modalidades de crédito de los establecimientos de crédito.\n\nNota:La actualización del conjunto de datos depende de la publicación oficial de dichos datos en la página web de la SFC. (tasas de interés\nactivas por tipo de crédito  https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito/u8ud-84pb )",
+  "rows_updated_at": "2024-01-18T00:47:35+00:00",
+  "retrieved_utc": "2026-12-07T19:55:59+00:00",
+  "role": "Formato 88 lending rates, 2002-2022 (lesson 10)",
+  "snapshot": "data/reference/bridge-5f17716a9bbb.json.gz"
+ }
+}
