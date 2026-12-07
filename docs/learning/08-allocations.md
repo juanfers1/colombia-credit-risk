@@ -74,7 +74,7 @@ $$
 R(x)-c=\sum_s x_s(r_s-\hat r_s)=\sum_s x_s e_s .
 $$
 
-The plan breaches exactly when its share-weighted forecast error is positive. If the error of the plan is equally likely to be positive or negative, a binding plan breaches half the time, whatever the cap. A plan that does not breach sits on the cap with an underpredicted portfolio by design. A lower breach rate requires one of two things: errors that are smaller and skewed upward, or a forecast that lies above the expected outcome, which costs margin. Perfect foresight has $e_s=0$, so it never breaches: by construction, not by evidence.
+The plan breaches exactly when its share-weighted forecast error is positive. If the error of the plan is equally likely to be positive or negative, a binding plan breaches half the time, whatever the cap. A binding plan that does not breach had a forecast at or above the realized ratio, $\sum_s x_s\hat r_s = c \ge R(x)$: its portfolio was overpredicted. A lower breach rate requires one of two things: errors that are smaller and skewed upward, or a forecast that lies above the expected outcome, which costs margin. Perfect foresight has $e_s=0$, so it never breaches: by construction, not by evidence.
 
 ## 4. A worked decision: 31 October 2023
 
@@ -181,7 +181,7 @@ Treat a ratio $|\bar D|/\text{SE}$ near 2 as suggestive, not as a test at 5%.
 
 At the 50th percentile the breach differences are −0.044 ± 0.028 (ridge), −0.044 ± 0.027 (boosting) and −0.067 ± 0.050 (selected). At the 90th they are −0.067 ± 0.054, −0.067 ± 0.038 and −0.044 ± 0.027.
 
-**Reading.** The three learned models move every score in the safe direction at every cap. They give up 0.0002–0.0044 pp of margin per quarter (COP 0.2–4.4 million on COP 100 billion) and cut breaches by 2–9 decisions per hundred. At the 50th and 75th percentiles, the margin cost and the drop in excess arrears are 1.5–3 standard errors from zero. At the 90th, where the cap binds less often, most are within one. The breach reduction reaches two standard errors only for boosting at the 75th percentile. Gross only is worse than carry-forward on every safety score at every cap. Perfect foresight shows the available room: it removes about half the breaches for 0.012 pp of margin, and no model comes close.
+**Reading.** In the paired comparison, the three learned models move margin, breach rate and excess arrears in the safe direction at every cap. Outside these columns there are exceptions: at the 90th percentile, boosting's mean breach size (0.1566 against 0.1491 pp) and its frozen breaches (21 against 20) are slightly worse than carry-forward's. They give up 0.0002–0.0044 pp of margin per quarter (COP 0.2–4.4 million on COP 100 billion) and cut breaches by 2–9 decisions per hundred. At the 50th and 75th percentiles, the margin cost and the drop in excess arrears are 1.5–3 standard errors from zero. At the 90th, where the cap binds less often, most are within one. The breach reduction reaches two standard errors only for boosting at the 75th percentile. Gross only is worse than carry-forward on every safety score at every cap. Perfect foresight shows the available room: it removes about half the breaches for 0.012 pp of margin, and no model comes close.
 
 ## 7. The frozen-denominator sensitivity
 

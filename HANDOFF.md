@@ -88,7 +88,7 @@ At each decision the selector chooses among carry-forward, overdue only, gross o
   - The measure is not a cohort measure, and when a segment shrinks it is not a stress test.
 - **Bancolombia (code 7).** It uses its own lending rates, `funding_rate(..., bank="7")`, `expected_loss_rate(..., bank="7")`, its own forecasts and realized ratios, and the system caps. At the 75th percentile:
   - breaches: carry-forward 21, ridge 18, boosting 17, selected 17, gross only 23, perfect foresight 0;
-  - margins: 2.9425 to 2.9485 pp, and 2.9140 for perfect foresight;
+  - margins: 2.9360 to 2.9485 pp across the five forecast models (ridge lowest, gross only highest; carry-forward 2.9425), and 2.9140 for perfect foresight;
   - paired breach difference for the selector: −0.089 ± 0.044.
 - **Open question.** A carry-forward forecast plus a buffer set from data public at the decision would also reduce the downward bias. Whether the learned models beat it is untested.
 - **Checks.** Nine new tests (one skipped unless `FULL_REGENERATION=1`, which regenerates the report) cover segment weighting and both denominators, the cap tolerance, a hand-computed Newey–West example, equal dates across models, perfect foresight never breaching, every plan respecting its forecast, the frozen-breach counts and the lesson's worked decision.
