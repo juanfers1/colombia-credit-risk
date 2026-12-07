@@ -53,13 +53,13 @@ def lending_rates(rows, mapping):
 
 
 def cdt_rates(rows):
-    """{month: amount-weighted CDT issuance rate in % (effective annual)} over all banks."""
+    """{month: (amount-weighted CDT issuance rate in % effective annual, amount)} over all banks."""
     product, amount = defaultdict(Decimal), defaultdict(Decimal)
     for r in rows:
         m = index(r["month"])
         product[m] += Decimal(r["rate_x_amount"])
         amount[m] += Decimal(r["amount"])
-    return {m: product[m] / amount[m] for m in amount if amount[m] > 0}
+    return {m: (product[m] / amount[m], amount[m]) for m in amount if amount[m] > 0}
 
 
 def cuif_values(rows, accounts):
@@ -74,14 +74,20 @@ def cuif_values(rows, accounts):
     return dict(out)
 
 
+def reported(values, name, month, bank):
+    """An account's value in a month the bank reported. The CUIF omits zero accounts (none of the
+    interest or liability accounts used here ever appears with an explicit zero), so an account
+    missing from a reported month is zero; a month the bank did not report is None."""
+    cell = values.get((month, bank))
+    return None if cell is None else cell.get(name, Decimal(0))
+
+
 def monthly_flow(values, name, month, bank):
     """One month's flow from a year-to-date account; January's year-to-date is its own flow."""
-    now = values.get((month, bank), {}).get(name)
-    if now is None:
-        return None
-    if month % 12 == 0:
+    now = reported(values, name, month, bank)
+    if now is None or month % 12 == 0:
         return now
-    before = values.get((month - 1, bank), {}).get(name)
+    before = reported(values, name, month - 1, bank)
     return None if before is None else now - before
 
 
@@ -180,6 +186,11 @@ QUANTILES = ("0.5", "0.75", "0.9")
 DIGITS = 6
 
 
+def window(d, lag, months=3):
+    """The `months` source months ending at the newest one public at decision d."""
+    return range(d - lag - months + 1, d - lag + 1)
+
+
 def window_rate(series, months):
     """Amount-weighted rate over several months of {(month, ...): (rate, amount)} cells."""
     cells = [series[m] for m in months if m in series]
@@ -230,7 +241,6 @@ def solve(margins, risks, cap):
 
 def decision_inputs(d, rates, cdt, banks, system, mappings=("by_size", "by_credit_type")):
     """Every input as of the end of month d, from months public by then (see LAGS)."""
-    rate_months = range(d - 3, d - LAGS["lending_rates"] + 1)
     t = d - LAGS["cuif"]                            # newest CUIF and Formato 453 month
     gross = {s: system[t, s][0] for s in SEGMENTS}
     arrears = {s: 100 * system[t, s][1] / gross[s] for s in SEGMENTS}
@@ -244,9 +254,10 @@ def decision_inputs(d, rates, cdt, banks, system, mappings=("by_size", "by_credi
                          "cdt_rates": month_end(d - LAGS["cdt_rates"]).isoformat(),
                          "cuif": month_end(t).isoformat(), "f453": month_end(t).isoformat()},
         "lending_rate_ea_pct": {m: {s: window_rate({k[0]: v for k, v in rates[m].items() if k[1] == s},
-                                                   rate_months) for s in SEGMENTS} for m in mappings},
+                                                   window(d, LAGS["lending_rates"]))
+                                       for s in SEGMENTS} for m in mappings},
         "funding_ea_pct": {"average_cuif": funding_rate(banks, t),
-                           "marginal_cdt": window_rate({m: (cdt[m], Decimal(1)) for m in cdt}, rate_months)},
+                           "marginal_cdt": window_rate(cdt, window(d, LAGS["cdt_rates"]))},
         "expected_loss_12m_pct": {
             "performing": {s: performing for s in SEGMENTS},
             "performing_arrears_scaled": {s: performing * arrears[s] / pooled for s in SEGMENTS},

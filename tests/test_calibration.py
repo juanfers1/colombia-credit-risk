@@ -40,6 +40,19 @@ class LogicTests(unittest.TestCase):
         self.assertEqual(cal.monthly_flow(values, "x", feb, "7"), 15)
         self.assertIsNone(cal.monthly_flow(values, "x", feb + 1, "7"))
 
+    def test_an_omitted_account_in_a_reported_month_is_zero(self):
+        feb = 2026 * 12 + 1
+        values = {(feb - 1, "67"): {"x": Decimal(4)}, (feb, "67"): {"y": Decimal(1)}}
+        self.assertEqual(cal.monthly_flow(values, "x", feb, "67"), -4)        # x omitted in February: zero
+        self.assertEqual(cal.monthly_flow(values, "y", feb, "67"), 1)         # y omitted in January: zero
+        self.assertIsNone(cal.monthly_flow(values, "y", feb, "51"))           # bank not reported at all
+
+    def test_cdt_window_is_weighted_by_amount(self):
+        rows = [{"month": "2026-06-01T00:00:00.000", "amount": "100", "rate_x_amount": "1000"},
+                {"month": "2026-07-01T00:00:00.000", "amount": "300", "rate_x_amount": "3600"}]
+        cdt = cal.cdt_rates(rows)
+        self.assertEqual(cal.window_rate(cdt, cal.window(2026 * 12 + 7, 1, 2)), Decimal(11.5))  # not 11
+
     def test_duplicate_cuif_rows_collapse_and_conflicts_raise(self):
         row = {"fecha_corte": "2026-02-28T00:00:00.000", "codigo_entidad": "7", "cuenta": "141000", "valor": "5"}
         self.assertEqual(len(cal.cuif_values([row, dict(row)], ACCOUNTS)), 1)

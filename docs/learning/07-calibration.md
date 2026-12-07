@@ -64,31 +64,31 @@ Inputs (CUIF and Formato 453 as of June 2026, rates June–August 2026):
 
 | Segment | $i_s$ (% E.A.) | Quarterly rate | $r_s$ (%) | $m_s$ (pp per quarter) |
 | --- | ---: | ---: | ---: | ---: |
-| Corporativo | 16.5437 | 3.9016 | 1.9828 | 1.9810 |
-| Empresarial | 17.5578 | 4.1269 | 5.7267 | 2.2063 |
-| Pymes | 17.7897 | 4.1782 | 8.5262 | 2.2576 |
+| Corporativo | 16.5437 | 3.9016 | 1.9828 | 1.9807 |
+| Empresarial | 17.5578 | 4.1269 | 5.7267 | 2.2060 |
+| Pymes | 17.7897 | 4.1782 | 8.5262 | 2.2573 |
 
-Average funding is 6.9589% E.A., or 1.6961% per quarter. A quarter of the performing loss is 0.2245 pp. The 75th-percentile cap is 4.6216%.
+Average funding is 6.9599% E.A., or 1.6963% per quarter. A quarter of the performing loss is 0.2245 pp. The 75th-percentile cap is 4.6216%.
 
 **A theorem that makes it hand-solvable.** The feasible set $P=\{x\in\mathbb R^n: x\ge0,\ \sum x_s=1,\ \sum x_s r_s\le L\}$ is bounded, since every share lies in $[0,1]$. A bounded, nonempty polyhedron has a vertex, and a linear objective attains its maximum over it at a vertex: the fundamental theorem of linear programming (Bertsimas and Tsitsiklis, *Introduction to Linear Optimization*, 1997, section 2.6). At a vertex of $P\subset\mathbb R^n$, $n$ linearly independent constraints hold with equality. Only two constraints are not of the form $x_s=0$, so at least $n-2$ shares are zero. So it suffices to compare single segments and pairs on the cap line. `solve` in `scripts/calibration.py` enumerates exactly those.
 
 Corporativo alone is feasible, since 1.98 ≤ 4.62, but earns least. Moving from corporativo toward a riskier segment buys margin at the rate $(m_t-m_{19})/(r_t-r_{19})$ per point of arrears: 0.0602 toward empresarial and 0.0423 toward pymes. Empresarial is the better use of the risk budget, so the cap binds on the corporativo–empresarial line:
 
 $$
-x_{20}=\frac{4.6216-1.9828}{5.7267-1.9828}=0.7048,\qquad m=1.9810+0.7048(0.2253)=2.1398\text{ pp}.
+x_{20}=\frac{4.6216-1.9828}{5.7267-1.9828}=0.7048,\qquad m=1.9807+0.7048(0.2253)=2.1395\text{ pp}.
 $$
 
 On COP 100 billion that is about COP 2.14 billion of margin net of expected loss over the quarter. Relaxing the cap by one point adds 0.0602 pp, about COP 60 million: the shadow price. The pymes margin is highest, but its arrears ratio makes each peso of margin cost more of the cap.
 
-**Check.** Using the alternative mapping, corporativo earns 1.4477 pp and empresarial 2.2092 pp, with the same arrears and cap. Does the plan change? What happens to the shadow price?
+**Check.** Using the alternative mapping, corporativo earns 1.4474 pp and empresarial 2.2090 pp, with the same arrears and cap. Does the plan change? What happens to the shadow price?
 
-**Solution.** The shares depend only on which line binds and on the arrears ratios. The slope toward empresarial is $(2.2092-1.4477)/3.7440=0.2034$. Toward pymes it is $(2.3815-1.4477)/6.5434=0.1427$. Empresarial still wins, so $x_{20}=0.7048$ again. The margin falls to $1.4477+0.7048(0.7615)=1.9844$ pp, and the shadow price rises to 0.2034. The cap is worth more because the safe segment now earns less.
+**Solution.** The shares depend only on which line binds and on the arrears ratios. The slope toward empresarial is $(2.2090-1.4474)/3.7440=0.2034$. Toward pymes it is $(2.3813-1.4474)/6.5434=0.1427$. Empresarial still wins, so $x_{20}=0.7048$ again. The margin falls to $1.4474+0.7048(0.7616)=1.9842$ pp, and the shadow price rises to 0.2034. The cap is worth more because the safe segment now earns less.
 
 ## 6. Which assumptions matter over 48 decisions
 
 The [report](../calibration-2026-12-05.json) repeats the calculation at every month-end from October 2022 to September 2026, under two mappings, two funding measures and three loss bases, at all three caps. At the 75th-percentile cap:
 
-- **Funding and the loss basis.** These move every margin equally, so by section 3 they never change a plan. With the all-allowance loss and marginal CDT funding, margins turn negative on 18 dates under the size mapping and on all 48 under the credit-type mapping. The level is fragile even where the plan is not.
+- **Funding and the loss basis.** These move every margin equally, so by section 3 they never change a plan. With the all-allowance loss and marginal CDT funding, at least one segment's margin is negative on 18 dates under the size mapping and on all 48 under the credit-type mapping. The optimal plan's own margin is negative on 11 and 18 dates. The level is fragile even where the plan is not.
 - **Mapping.** The primary plan mixes corporativo and empresarial on 27 dates, holds corporativo alone on 9, empresarial alone on 3, and includes pymes on 9. Under the credit-type mapping, corporativo is cheaper credit and loses ground: corporativo–empresarial on 35 dates, empresarial alone on 9, empresarial–pymes on 4, and corporativo never alone.
 - **Segment losses.** Scaling the performing loss by each segment's arrears ratio relative to the pooled ratio, $\ell_s=\ell\,r_s/\bar r$, keeps the exposure-weighted loss unchanged. Since $\bar r=\sum_s w_s r_s$ with balance weights $w_s$, $\sum_s w_s\ell_s=\ell$. This assumption changes the plan most: all-corporativo on 35 of 48 dates, because pymes then carries an expected loss of 2.25% against 0.52% for corporativo. Whether expected loss differs across segments as much as arrears do is the key unknown. The CUIF does not split allowances by segment.
 
