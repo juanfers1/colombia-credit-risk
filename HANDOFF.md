@@ -4,7 +4,7 @@
 
 The repository and provider-neutral workflow are set up. The public-data feasibility check is recorded in [docs/data.md](docs/data.md). The coverage script reconstructs the bank–segment–month keys and counts valid calendar pairs. Offline tests cover month arithmetic, missing observations and duplicate keys. The initial feasibility counts came from direct public API queries. The later snapshot and the archived releases differ for some observations.
 
-The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [tenth lesson](docs/learning/10-bridging-sources.md) tests whether the older Formato 88 rates can extend the decisions backward, and finds that the current rates include overdrafts; lessons 7–9 now leave them out, with the all-products results kept as a sensitivity. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
+The [first lesson](docs/learning/01-balances-to-decisions.md) derives the portfolio arrears ratio, the squared-error forecast target, label dating and a two-segment allocation. The [second lesson](docs/learning/02-forecast-evaluation.md) fixes the forecast horizon and scores carry-forward. The [third lesson](docs/learning/03-ridge-regression.md) fits ridge regression and compares it with carry-forward. The [fourth lesson](docs/learning/04-gradient-boosting.md) adds gradient boosting and system-wide features. The [fifth lesson](docs/learning/05-component-forecasts.md) forecasts overdue and gross balances separately. The [sixth lesson](docs/learning/06-archived-releases.md) reruns the comparison on the values the SFC first published. The [seventh lesson](docs/learning/07-calibration.md) calibrates the allocation from public rates, funding costs and expected losses. The [eighth lesson](docs/learning/08-allocations.md) solves that allocation with each forecast and scores the plans on realized arrears. The [ninth lesson](docs/learning/09-buffered-benchmark.md) dates every plan at its decision and compares boosting with a buffered carry-forward. The [tenth lesson](docs/learning/10-bridging-sources.md) tests whether the older Formato 88 rates can extend the decisions backward, and finds that the current rates include overdrafts; lessons 7–9 now leave them out, with the all-products results kept as a sensitivity. The [eleventh lesson](docs/learning/11-spanish-assistant.md) answers committee questions in Spanish from a validated scenario and the solver's output, with faithfulness and attribution checks. The [archive decomposition](docs/data.md#isolating-the-difference-between-releases) explains the six published comparisons.
 
 ## Done — dated modeling table
 
@@ -257,15 +257,92 @@ The task and expectations as fixed before the run:
 >     - Lesson 9: the expanding-median buffer and boosting differ by at most 2 breaches at every cap and scope. The 75th and 90th percentile buffers trade margin for fewer breaches, monotonically in the quantile.
 >   - *Expected to change.* Mean margins fall by about 0.7 pp per quarter (system) and 0.8 (Bancolombia). Corporativo loses its lead from October 2022 to June 2023. Plans hold pymes more often, and breach levels rise. Each change is reported against the all-products value.
 
-## Next — explain an allocation in Spanish
+## Done — explain an allocation in Spanish
 
-Answer a committee question in Spanish with a scenario the solver can run, and an explanation grounded in its output and in dated public reports.
+[Lesson 11](docs/learning/11-spanish-assistant.md) answers a committee question in Spanish. A rule-based interpreter maps the question to a validated scenario, the solver reruns it from the recorded inputs, and Spanish templates explain the output with dated citations. No language model is used. The results are in [docs/assistant-eval-2026-12-07.json](docs/assistant-eval-2026-12-07.json).
 
-- Define a validated scenario schema over what the pipeline can change: decision date, cap quantile or value, size mapping, product scope (matched or all products), funding and loss basis, forecast model, and system or a named bank. Reject values outside the recorded ranges and say why.
-- Keep the path from scenario to explanation callable without a language model. A scenario JSON runs `calibration.solve` with lesson 7 and 8 inputs and returns shares, margin, binding constraint, shadow price and, where the outcome is known, the realized breach. A model, if used, only maps the question to a scenario and phrases the answer. Record its responses as fixtures so the tests need no credentials.
-- Build a fixture set of at least 20 Spanish questions with the expected scenario and solver output, including questions that must be refused or need clarification. Score scenario accuracy, check that every number in the explanation appears in the solver output, and check that every citation resolves to a dated public passage (SFC or Banco de la República) with its retrieval date.
-- Write a lesson on structured outputs, faithfulness and attribution checks, with a worked question, a check and its solution. Start from the committee question «Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?», with «¿Qué pasó después?» as the follow-up that introduces realized arrears.
-- Include «¿Por qué cambió la asignación?» among the fixtures. Its expected answer is the verified product-scope change: lesson 7, section 5 (30 September 2026, no outcome yet) and lesson 8, section 4 (31 October 2023, realized breach 0.328956 → 0.460231 pp), with every number taken from the two calibration and allocation reports.
+- **Code.**
+  - `scripts/scenario.py`: the schema, `normalize`, `validate` (coded `Refusal`s, plus `modelo_no_disponible`) and `run`. `run` reads the recorded margins, caps, forecasts and realized arrears of both product scopes and re-solves with `calibration.solve`. For `why_changed` it runs both scopes and records whether forecasts and cap are the same.
+  - `scripts/interpret.py`: accent-insensitive rules for dates (dd/mm/yyyy, month and year, a year alone), caps (percentile or value), models, bank, product scope, mapping, funding, loss and intent. Follow-ups inherit the previous scenario.
+  - `scripts/explain.py`: Spanish templates and structured citations; `render` appends the sources.
+  - `scripts/assistant_eval.py`: the faithfulness check (`unsupported_numbers`), the attribution check (`citation_problems`), comparison with the recorded plans, and the scored evaluation.
+  - `scripts/sources_fetch.py` pins the five datasets' public metadata in [docs/sources-2026-12-07.json](docs/sources-2026-12-07.json), retrieved 2026-12-07 about 19:55 UTC; see [docs/data.md](docs/data.md#assistant-source-registry).
+  - Commands: `python3 scripts/assistant_eval.py > docs/assistant-eval-2026-12-07.json` (offline, about a second) and `python3 scripts/sources_fetch.py docs/sources-2026-12-07.json` (network).
+- **Fixtures.** [docs/assistant-questions-2026-12-07.json](docs/assistant-questions-2026-12-07.json) holds 30 questions. Development, q01–q20: 12 answerable, 7 refusals, 1 clarification. Held-out, q21–q30: 8 answerable, 1 refusal, 1 clarification. They include the committee question for October 2023 (q01), «¿Qué pasó después?» (q02) and «¿Por qué cambió la asignación?» (q03).
+- **Results: every criterion fixed in advance holds.**
+  - Status and scenario exact match: development 20/20; held-out 10/10, its first and only scoring.
+  - Faithfulness and attribution: 12/12 development and 8/8 held-out answers.
+  - `scenario.run` reproduces all 3,168 forecast-driven plans of each allocation report (worst share difference 6.3e-7, the same breaches). The plans the fixtures ask for match their recorded records: 8 development and 7 held-out, 0 mismatches.
+  - The checks reject constructed faulty answers: a wrong or misrounded number, a wrong percentile, an unknown source, an invented passage, a passage quoted from the wrong field, no citation and a foreign publisher.
+- **After the held-out scoring**, the explainer's wording was shortened without changing the interpreter or any number. For example, the shadow price is now defined once per answer. The evaluation file was regenerated, and every score above is unchanged.
+- **The answer to «¿Por qué cambió la asignación?»** at 31 October 2023 (75th-percentile system cap) is produced by the pipeline and tested. Margins went from 2,590 / 3,094 / 2,962 pp to 1,844 / 2,057 / 2,071 pp. Pymes overtook empresarial by 0,013 pp, with the same forecasts and cap. Carry-forward moved from 100 % empresarial to 96,8 % empresarial and 3,2 % pymes, its margin from 3,094 to 2,058 pp, and its excess over the cap from 0,329 to 0,460 pp. Boosting did not change. This matches the verified answer of the recalibration milestone.
+- **Known limits.**
+  - One author wrote both the fixtures and the rules, so the held-out score measures coverage of that author's phrasing.
+  - The number check matches values, not labels: «89 % pymes» passes because 89 is boosting's empresarial share. Lesson 11's check works through it; a model-based phraser would need claim-level checks.
+  - Refusal and clarification messages quote recorded ranges but are not checked.
+  - Attribution establishes provenance, not that the passage supports the claim.
+  - Every pinned source is SFC; Banco de la República's IBR dataset returned HTTP 403.
+- **Teaching.** [Lesson 11](docs/learning/11-spanish-assistant.md) covers:
+  - structured outputs, the schema and the refusals;
+  - the shadow price as a dual value, with its theorem reference and the hypothesis verified;
+  - what the faithfulness and attribution checks do and do not guarantee;
+  - the evaluation design, with a Clopper–Pearson bound on the held-out score;
+  - the worked question and its two follow-ups, solved by hand;
+  - a check with its solution.
+- **Checks.** Twelve new tests in `tests/test_assistant.py` cover:
+  - both checks, on accepted and rejected answers;
+  - the pinned sources;
+  - date forms, cap follow-ups and refusal precedence;
+  - reproduction of every recorded plan;
+  - the October 2023 why-changed phrases;
+  - lesson 11's worked question and check;
+  - the evaluation's criteria and its byte-for-byte regeneration;
+  - fixture coverage of this task.
+
+The task and design as fixed before the run:
+
+> Answer a committee question in Spanish with a scenario the solver can run, and an explanation grounded in its output and in dated public reports.
+>
+> - Define a validated scenario schema over what the pipeline can change: decision date, cap quantile or value, size mapping, product scope (matched or all products), funding and loss basis, forecast model, and system or a named bank. Reject values outside the recorded ranges and say why.
+> - Keep the path from scenario to explanation callable without a language model. A scenario JSON runs `calibration.solve` with lesson 7 and 8 inputs and returns shares, margin, binding constraint, shadow price and, where the outcome is known, the realized breach. A model, if used, only maps the question to a scenario and phrases the answer. Record its responses as fixtures so the tests need no credentials.
+> - Build a fixture set of at least 20 Spanish questions with the expected scenario and solver output, including questions that must be refused or need clarification. Score scenario accuracy, check that every number in the explanation appears in the solver output, and check that every citation resolves to a dated public passage (SFC or Banco de la República) with its retrieval date.
+> - Write a lesson on structured outputs, faithfulness and attribution checks, with a worked question, a check and its solution. Start from the committee question «Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?», with «¿Qué pasó después?» as the follow-up that introduces realized arrears.
+> - Include «¿Por qué cambió la asignación?» among the fixtures. Its expected answer is the verified product-scope change: lesson 7, section 5 (30 September 2026, no outcome yet) and lesson 8, section 4 (31 October 2023, realized breach 0.328956 → 0.460231 pp), with every number taken from the two calibration and allocation reports.
+>
+> - **Evaluation design, fixed on 2026-12-07 before the interpreter or the explainer was written.**
+>   - *Pipeline.* Question → `interpret` (rule-based, no language model) → scenario JSON → `scenario.validate` → `scenario.run` (lesson 7 margins, lesson 8–9 recorded forecasts, caps and outcomes, `calibration.solve`) → `explain` (Spanish templates) → text with citations. No model is used in this milestone. A model-based interpreter or phraser can be added later and scored on the same fixtures and checks.
+>   - *Scenario fields and defaults.*
+>     - `intent`: `allocation`, `outcome` or `why_changed` (the product-scope comparison).
+>     - `decision`: a calibrated month-end from 2022-10-31 to 2026-09-30. Outcomes are known through 2026-06-30.
+>     - `scope`: `system` or `bank_7` (Bancolombia).
+>     - The cap: exactly one of `cap_quantile` (0.5, 0.75 or 0.9; default 0.75) and `cap_value_pct`. A value must lie within the range of the recorded cap candidates.
+>     - `models`: lesson 8's five forecasts by default, or any subset of them and the expanding-median buffer.
+>     - `product_scope`: `matched` by default, or `all_products`.
+>     - `mapping`, `funding` and `loss` default to the primary configuration. Bancolombia admits only the primary configuration.
+>     - A refusal takes precedence over a clarification. Codes: `fecha_fuera_de_rango`, `resultado_no_publicado`, `banco_no_calculado`, `configuracion_no_disponible_por_banco`, `limite_fuera_de_rango`, `fuera_de_alcance` (for example investment advice); clarification: `falta_fecha`.
+>   - *Fixtures.* `docs/assistant-questions-2026-12-07.json` holds 30 Spanish questions, each with its expected status, reason and normalized scenario. Twenty form the development set. Ten form a held-out set, written at the same time and not used while writing the interpreter. Some follow-ups depend on an earlier question. The set includes «Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo…?», «¿Qué pasó después?» and «¿Por qué cambió la asignación?».
+>   - *Scores and pass criteria.*
+>     - Status and scenario exact match, reported separately for the two sets. The development set must reach 20/20. The held-out set is scored once, and its first score is reported even if fixes follow; it passes at 8/10.
+>     - Solver: `scenario.run` reproduces every recorded plan of both allocation reports (3,438 records each: shares within 2e-6, the same breach) and the recorded margins and caps.
+>     - Faithfulness: every number in every generated explanation equals a value of the solver output, rounded to the decimals shown, or a part of the scenario (date, percentile). Required: 100%.
+>     - Attribution: every citation names a pinned source published by the SFC or Banco de la República, with a retrieval date, and quotes a passage that occurs verbatim in that source's pinned title or description (`docs/sources-2026-12-07.json`). Required: 100%.
+>     - The checks must reject constructed faulty explanations in unit tests: a wrong number, a misrounded number, an unknown source and a passage not in its source.
+>   - *Known limit.* The same author wrote the fixtures and the interpreter, so even the held-out score measures coverage of one author's phrasing, not of a committee's.
+
+## Next — two-segment backward experiment
+
+Lesson 10 showed that Formato 88 (`yvb2-ppaa`, 2002–2022) can price only two commercial segments, preferential and ordinary credit, and that Formato 453 does not split arrears that way. Decide, with public evidence, whether an earlier two-segment comparison is possible, and run it if it is.
+
+- **Search first, and record the search.** Before any modeling, list in `docs/data.md` every public source checked for monthly commercial arrears by credit type (preferential or corporate against ordinary) before 2015, or by a proxy. Check SFC datasets on datos.gov.co, SFC archived reports and Banco de la República publications. Give each source's id or URL, retrieval date, fields, coverage and whether it splits arrears that way.
+- **Fix the design in this file before running.**
+  - The arrears series, or the proxy and why it is justified. An example would be a balance-weighted mix of Formato 453 segments, checked where both exist.
+  - The overlap test and its tolerance.
+  - The decision dates, caps, forecasts and margins (Formato 88 preferential and ordinary rates, with overdrafts outside as in lesson 10).
+  - The comparisons to report: breaches and margin for carry-forward, a learned forecast and the median buffer.
+- **If a series or a defensible proxy exists**, rebuild the two-segment margins and arrears, verify them on the overlap against the fixed tolerance, and run the allocation at the three caps with dated forecasts. Report breaches and margins against the 2022–2026 three-segment results, with the same paired comparison as lesson 8.
+- **If none exists**, record that in `docs/data.md` and in a lesson 10 addendum, and close the backward extension in this file.
+- **Teach.** A lesson section derives the two-segment program's solution and shadow price, explains why the result can or cannot be compared with lessons 8–9, and gives a hand example, a check and its solution.
+- **Checks.** Tests regenerate every reported number, cover the source refusals and the overlap check, and the full suite passes.
 
 ## Real-data principle
 
@@ -284,12 +361,12 @@ The Banco de la República IBR dataset on datos.gov.co (`ev8i-uzwt`) returned HT
 
 ## Following milestones
 
-1. **Two-segment backward experiment.** Lesson 10 shows Formato 88 supports only preferential against ordinary credit. Find a public arrears series split by those credit types, or by a proxy fixed in advance, before 2015. If none exists, record that and close the backward extension.
-2. **Test new predictors of overdue pesos.** Add the three-month change in Banco de la República's policy rate and the latest published year-over-year growth of DANE's ISE, dated by release, to ridge; score the overdue component, ratio RMSE and underprediction.
+1. **Test new predictors of overdue pesos.** Add the three-month change in Banco de la República's policy rate and the latest published year-over-year growth of DANE's ISE, dated by release, to ridge; score the overdue component, ratio RMSE and underprediction.
+2. **Score a language-model interpreter and phraser.** Keep lesson 11's pipeline and checks. Record a model's scenario JSON and phrasing for the 30 fixtures as files, so tests need no credentials, and score them with the same criteria. Make the phraser return structured claims (model, segment, field, value) and check each one at its key. Add questions written by someone other than the fixture author.
 3. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 126 tests in about 70–150 seconds (121 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 138 tests in about 80–150 seconds (133 pass, 5 skipped on 2026-12-07). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes) and bridge results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No model weights, API keys, private data or previous chat history are required for the next task.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

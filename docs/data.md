@@ -171,3 +171,14 @@ The [calibration manifest](calibration-manifest-2026-12-05.json) pins one snapsh
 - **Portal behaviour.** A full product breakdown of `w9zh-vetq` timed out repeatedly. Fetching only the two excluded products was reliable.
 
 [Lesson 10](learning/10-bridging-sources.md) checks the junction and tests the size-free mapping.
+
+## Assistant source registry
+
+`python3 scripts/sources_fetch.py docs/sources-2026-12-07.json` pins the public metadata of the five datasets the assistant cites. It reads `https://www.datos.gov.co/api/views/<id>.json` for `rvii-eis8`, `w9zh-vetq`, `mxk5-ce6w`, `axk9-g2nh` and `yvb2-ppaa`.
+
+- **Retrieved.** 7 December 2026, about 19:55 UTC. Each entry records its own retrieval time and the portal's `rows_updated_at`.
+- **Fields.** URL, publisher, title, description, the role the dataset plays in the project, and the pinned snapshot that uses it.
+- **Publisher.** Every entry is published by "Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C.". No Banco de la República source is cited, because its IBR dataset returned HTTP 403 (see the handoff).
+- **Use.** A citation passes the attribution check only if it quotes its source's pinned title or description verbatim. The metadata may change on the portal; the registry fixes what was there on the retrieval date.
+
+[Lesson 11](learning/11-spanish-assistant.md#5-attribution-every-citation-resolves-to-a-dated-public-passage) describes the check.

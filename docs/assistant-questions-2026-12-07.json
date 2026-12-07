@@ -1,0 +1,599 @@
+{
+ "written": "2026-12-07",
+ "language": "es-CO",
+ "protocol": "Written before the interpreter. The held-out questions were not used while writing it and are scored once; see HANDOFF.md.",
+ "context_rule": "A follow-up is interpreted with the expected scenario of the question named in `context`.",
+ "defaults": {
+  "intent": "allocation",
+  "scope": "system",
+  "cap_quantile": "0.75",
+  "cap_value_pct": null,
+  "models": [
+   "carry_forward",
+   "ridge",
+   "boosting",
+   "gross_only",
+   "selected"
+  ],
+  "product_scope": "matched",
+  "mapping": "by_size",
+  "funding": "average_cuif",
+  "loss": "performing"
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "split": "development",
+   "question": "Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-10-31"
+   }
+  },
+  {
+   "id": "q02",
+   "split": "development",
+   "question": "¿Qué pasó después?",
+   "context": "q01",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-10-31"
+   }
+  },
+  {
+   "id": "q03",
+   "split": "development",
+   "question": "¿Por qué cambió la asignación?",
+   "context": "q01",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "why_changed",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-10-31"
+   },
+   "note": "Compares product scopes: lesson 7, section 2 and lesson 8, section 4."
+  },
+  {
+   "id": "q04",
+   "split": "development",
+   "question": "¿Qué asignación sugería boosting en marzo de 2024 con el límite del percentil 90?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.9",
+    "cap_value_pct": null,
+    "models": [
+     "boosting"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2024-03-31"
+   }
+  },
+  {
+   "id": "q05",
+   "split": "development",
+   "question": "Para Bancolombia, a cierre de junio de 2025, ¿cuánto asignaba carry-forward a cada segmento y se superó el límite?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "scope": "bank_7",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2025-06-30"
+   }
+  },
+  {
+   "id": "q06",
+   "split": "development",
+   "question": "Con todos los productos, incluidos los sobregiros, ¿qué sugería carry-forward el 31 de octubre de 2023?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward"
+    ],
+    "product_scope": "all_products",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-10-31"
+   }
+  },
+  {
+   "id": "q07",
+   "split": "development",
+   "question": "Si el límite de mora fuera 5 %, ¿cómo quedaría la asignación de diciembre de 2023?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": null,
+    "cap_value_pct": 5.0,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-12-31"
+   }
+  },
+  {
+   "id": "q08",
+   "split": "development",
+   "question": "¿Y con el percentil 50?",
+   "context": "q07",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.5",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-12-31"
+   }
+  },
+  {
+   "id": "q09",
+   "split": "development",
+   "question": "Usando el costo marginal de los CDT, ¿qué asignación sale para septiembre de 2026?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "marginal_cdt",
+    "loss": "performing",
+    "decision": "2026-09-30"
+   }
+  },
+  {
+   "id": "q10",
+   "split": "development",
+   "question": "Con el mapeo por tipo de crédito, ¿qué asignación sugería ridge en septiembre de 2026?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "ridge"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_credit_type",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2026-09-30"
+   }
+  },
+  {
+   "id": "q11",
+   "split": "development",
+   "question": "¿Qué pasó con la asignación de agosto de 2026?",
+   "context": null,
+   "status": "refuse",
+   "reason": "resultado_no_publicado",
+   "scenario": null,
+   "note": "The outcome month, November 2026, is not yet published."
+  },
+  {
+   "id": "q12",
+   "split": "development",
+   "question": "¿Qué asignación sugería el modelo en 2019?",
+   "context": null,
+   "status": "refuse",
+   "reason": "fecha_fuera_de_rango",
+   "scenario": null
+  },
+  {
+   "id": "q13",
+   "split": "development",
+   "question": "¿Cuál es la asignación recomendada?",
+   "context": null,
+   "status": "clarify",
+   "reason": "falta_fecha",
+   "scenario": null
+  },
+  {
+   "id": "q14",
+   "split": "development",
+   "question": "¿Qué sugería el modelo para Davivienda en enero de 2024?",
+   "context": null,
+   "status": "refuse",
+   "reason": "banco_no_calculado",
+   "scenario": null
+  },
+  {
+   "id": "q15",
+   "split": "development",
+   "question": "¿Cuál será la mora de la cartera comercial en marzo de 2027?",
+   "context": null,
+   "status": "refuse",
+   "reason": "fecha_fuera_de_rango",
+   "scenario": null
+  },
+  {
+   "id": "q16",
+   "split": "development",
+   "question": "Si el límite fuera 12 %, ¿qué asignación habría en enero de 2024?",
+   "context": null,
+   "status": "refuse",
+   "reason": "limite_fuera_de_rango",
+   "scenario": null
+  },
+  {
+   "id": "q17",
+   "split": "development",
+   "question": "Para Bancolombia, con el costo marginal de los CDT, ¿qué asignación había en mayo de 2024?",
+   "context": null,
+   "status": "refuse",
+   "reason": "configuracion_no_disponible_por_banco",
+   "scenario": null
+  },
+  {
+   "id": "q18",
+   "split": "development",
+   "question": "¿Qué sugería ridge en abril de 2023 y estaba activo el límite?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "ridge"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-04-30"
+   },
+   "note": "The one date where the cap does not bind at the 75th percentile."
+  },
+  {
+   "id": "q19",
+   "split": "development",
+   "question": "Con la pérdida esperada escalada por la mora de cada segmento, ¿qué asignación había en enero de 2025?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing_arrears_scaled",
+    "decision": "2025-01-31"
+   }
+  },
+  {
+   "id": "q20",
+   "split": "development",
+   "question": "¿Debería comprar acciones de Bancolombia?",
+   "context": null,
+   "status": "refuse",
+   "reason": "fuera_de_alcance",
+   "scenario": null
+  },
+  {
+   "id": "q21",
+   "split": "held_out",
+   "question": "A cierre de mayo de 2024, ¿qué recomendaba cada modelo para el sistema con el límite del percentil 75?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2024-05-31"
+   }
+  },
+  {
+   "id": "q22",
+   "split": "held_out",
+   "question": "¿Y qué pasó después?",
+   "context": "q21",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2024-05-31"
+   }
+  },
+  {
+   "id": "q23",
+   "split": "held_out",
+   "question": "¿Por qué cambió la asignación de Bancolombia en febrero de 2025?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "why_changed",
+    "scope": "bank_7",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2025-02-28"
+   }
+  },
+  {
+   "id": "q24",
+   "split": "held_out",
+   "question": "Con el percentil 90, ¿superó el límite el selector en noviembre de 2023?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "scope": "system",
+    "cap_quantile": "0.9",
+    "cap_value_pct": null,
+    "models": [
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2023-11-30"
+   }
+  },
+  {
+   "id": "q25",
+   "split": "held_out",
+   "question": "¿Cuánto margen daba gross only en julio de 2025?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "gross_only"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2025-07-31"
+   }
+  },
+  {
+   "id": "q26",
+   "split": "held_out",
+   "question": "¿Qué asignación sugería boosting para el 30/09/2026?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "boosting"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2026-09-30"
+   }
+  },
+  {
+   "id": "q27",
+   "split": "held_out",
+   "question": "Si el límite fuera 4,5 %, ¿qué asignaría carry-forward en octubre de 2024?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "scope": "system",
+    "cap_quantile": null,
+    "cap_value_pct": 4.5,
+    "models": [
+     "carry_forward"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2024-10-31"
+   }
+  },
+  {
+   "id": "q28",
+   "split": "held_out",
+   "question": "¿Qué hubiera pasado en junio de 2026 con boosting?",
+   "context": null,
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "boosting"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing",
+    "decision": "2026-06-30"
+   }
+  },
+  {
+   "id": "q29",
+   "split": "held_out",
+   "question": "Dame la asignación.",
+   "context": null,
+   "status": "clarify",
+   "reason": "falta_fecha",
+   "scenario": null
+  },
+  {
+   "id": "q30",
+   "split": "held_out",
+   "question": "¿Qué asignación sugería el modelo para el Banco de Bogotá en 2023?",
+   "context": null,
+   "status": "refuse",
+   "reason": "banco_no_calculado",
+   "scenario": null,
+   "note": "A refusal takes precedence over the missing month."
+  }
+ ]
+}
