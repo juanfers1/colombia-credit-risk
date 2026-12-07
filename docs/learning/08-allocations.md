@@ -32,12 +32,12 @@ A sixth plan, **perfect foresight**, uses the realized ratio as its forecast. No
 **From bank forecasts to a segment forecast.** The models forecast each bank–segment pair $i$. The segment forecast weights them by gross balance at the origin, $G_{i,d-3}$:
 
 $$
-\hat r_s=\frac{\sum_{i\in I_s} G_{i,d-3}\,\hat r_i}{\sum_{i\in I_s} G_{i,d-3}} .
+\hat r_s=\frac{\sum_{i\in P_s} G_{i,d-3}\,\hat r_i}{\sum_{i\in P_s} G_{i,d-3}} .
 $$
 
-Since $\hat r_i = 100\,\hat A_i/G_{i,d-3}$ for a forecast of overdue pesos $\hat A_i$ against an unchanged denominator, this is the segment ratio of forecast overdue pesos. It is the same exposure weighting used to score the forecasts in lessons 2–6. $I_s$ holds the pairs scored at that origin: those observed at both $d-3$ and $d+3$.
+Since $\hat r_i = 100\,\hat A_i/G_{i,d-3}$ for a forecast of overdue pesos $\hat A_i$ against an unchanged denominator, this is the segment ratio of forecast overdue pesos. It is the same exposure weighting used to score the forecasts in lessons 2–6. $P_s$ holds every pair in segment $s$ with a valid report at $d-3$, which is all that is known at the decision. The outcome is measured on $I_s\subseteq P_s$, the pairs that also report at $d+3$. (Before lesson 9 the forecast also used only $I_s$, which let a later report decide which banks were forecast. The change moved forecasts on 16 of 45 dates by at most 0.00045 pp and changed no breach.)
 
-**Dates.** The calibration has 48 decisions, October 2022 to September 2026. The outcome at $d+3$ is published for 45 of them, through the decision of 30 June 2026, whose target month is September 2026. The last three wait for October–December 2026 data.
+**Dates.** The calibration has 48 decisions, October 2022 to September 2026. The outcome at $d+3$ is published for 45 of them, through the decision of 30 June 2026, whose target month is September 2026. The plans for the last three are recorded (`pending_plans`) and wait for October–December 2026 data.
 
 ## 2. Scoring a plan
 
@@ -228,7 +228,7 @@ The pattern repeats for one bank: the learned models breach less, earn slightly 
 - **Margin.** No forecast improved modeled margin over carry-forward, except gross only, which earned more by breaching more. The only way to earn more than perfect foresight is to break the cap.
 - **Breaches.** Ridge, boosting and the selector reduced breaches and excess arrears at every cap, for the system and for Bancolombia. Each effect is small, around two standard errors at most, and part of it depends on book growth.
 - **Mechanism.** The models are less biased downward than carry-forward in a period of rising arrears. That is a property of 2022–2026, not a guarantee. If arrears fall, a model that predicts increases would give up margin without avoiding breaches.
-- **A cheaper rival.** Carry-forward plus a fixed buffer, set from data public at the decision, would also lower its forecasts' downward bias. Whether the learned models beat such a buffer has not been tested.
+- **A cheaper rival.** Carry-forward plus a buffer set from its own past errors, public at the decision, also lowers the downward bias. [Lesson 9](09-buffered-benchmark.md) tests it: a buffer at the median of those errors matches boosting's breaches and margin.
 
 **Limits.**
 
@@ -239,4 +239,4 @@ The pattern repeats for one bank: the learned models breach less, earn slightly 
 - Forecasts use the revised panel; lesson 6 showed that first-release values make every model somewhat worse.
 - The plan is rebalanced each month without transaction costs.
 
-Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-2026-12-07.json` to regenerate the report offline (about four minutes; it refits the dated forecasts at every decision).
+Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-2026-12-07.json` to regenerate the report offline (about five minutes; it refits the dated forecasts at every decision).
