@@ -1,0 +1,244 @@
+"""Claim-level checks and the scorer for recorded language-model runs.
+
+The runs here are built from the rule-based pipeline and then altered: they test the
+scoring logic only and produce no reported result. Recorded model runs are scored
+by the tests that read them from docs/ once they exist."""
+
+import copy
+import json
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from scripts import assistant_eval as ae
+from scripts import claims as cl
+from scripts import explain as ex
+from scripts import interpret as it
+from scripts import llm_eval as le
+from scripts import llm_record as lr
+from scripts import scenario as sc
+
+QUESTIONS = json.loads(ae.QUESTIONS.read_text())["questions"]
+BY_ID = {q["id"]: q for q in QUESTIONS}
+INPUTS = sc.Inputs()
+SOURCES = json.loads(ex.SOURCES.read_text())
+
+
+def claim(model, segment, field, value, decimals, version="matched"):
+    return {"version": version, "model": model, "segment": segment, "field": field, "value": value,
+            "decimals": decimals}
+
+
+def rule_based_run():
+    """A run file whose outputs are the rule-based pipeline's, in the recorded format."""
+    outputs = []
+    for q in QUESTIONS:
+        context = BY_ID[q["context"]]["scenario"] if q["context"] else None
+        a = it.interpret(q["question"], INPUTS, context)
+        o = {"id": q["id"], "interpretation": {"status": a["status"], "reason": a["reason"], "scenario": a["scenario"]},
+             "phrasing": None}
+        if a["status"] == "ok":
+            e = ex.explain(sc.run(a["scenario"], INPUTS))
+            o["phrasing"] = {"text": e["text"], "claims": e["claims"], "citations": e["citations"]}
+        outputs.append(o)
+    return {"provider": "none", "model": "rule-based", "recorded_utc": "2026-12-08T00:00:00Z", "outputs": outputs}
+
+
+class ClaimTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = sc.run(BY_ID["q01"]["scenario"], INPUTS)     # 31 October 2023, cap p75
+
+    def test_a_number_right_for_another_key_is_rejected(self):
+        # Lesson 11's text check accepts this sentence, because 89 is boosting's empresarial share.
+        self.assertEqual(ae.unsupported_numbers("Boosting: 11 % corporativo y 89 % pymes.", self.result), [])
+        problems = cl.claim_problems([claim("boosting", "19", "shares_pct", 11, 0),
+                                      claim("boosting", "21", "shares_pct", 89, 0)], self.result)
+        self.assertEqual(problems, ["claim 1: boosting/21/shares_pct is 0, not 89"])
+
+    def test_values_are_compared_at_the_precision_shown(self):
+        self.assertEqual(cl.claim_problems([claim("ridge", None, "shadow_price_pp_per_pp", 0.0036, 4)], self.result), [])
+        self.assertEqual(cl.claim_problems([claim("ridge", None, "shadow_price_pp_per_pp", 0.0035, 4)], self.result),
+                         ["claim 0: ridge/-/shadow_price_pp_per_pp is 0.0036, not 0.0035"])
+        self.assertEqual(cl.claim_problems([claim(None, "21", "margins_pp", 2.071, 3)], self.result), [])
+        self.assertEqual(cl.claim_problems([claim(None, None, "cap_pct", 4.91, 2)], self.result), [])
+
+    def test_keys_that_do_not_exist_are_rejected(self):
+        problems = cl.claim_problems([
+            claim("lstm", None, "margin_pp", 2.058, 3),
+            claim("ridge", None, "margin", 2.058, 3),
+            claim("ridge", None, "shares_pct", 96.6, 1),
+            claim("ridge", "22", "shares_pct", 0, 1),
+            claim("ridge", None, "margin_pp", 2.058, 3, version="all_products"),
+            {"model": "ridge", "value": 1}], self.result)
+        self.assertEqual(problems, ["claim 0: no plan for model 'lstm'",
+                                    "claim 1: 'margin' is not a field of a plan",
+                                    "claim 2: 'shares_pct' needs segment",
+                                    "claim 3: no segment '22' in 'shares_pct'",
+                                    "claim 4: no version 'all_products'",
+                                    "claim 5: needs exactly the keys version, model, segment, field, value, decimals"])
+
+    def test_booleans_must_match_exactly(self):
+        self.assertEqual(cl.claim_problems([claim("boosting", None, "cap_binds", True, 0)], self.result), [])
+        self.assertEqual(cl.claim_problems([claim("boosting", None, "cap_binds", False, 0)], self.result),
+                         ["claim 0: cap_binds is True, not False"])
+
+    def test_every_number_in_the_text_needs_a_claim(self):
+        claims = [claim("boosting", "19", "shares_pct", 11.0, 1), claim("boosting", "20", "shares_pct", 89.0, 1)]
+        text = "Decisión del 31 de octubre de 2023, percentil 75. Boosting: 11 % corporativo y 89 % empresarial; 2,034 pp."
+        self.assertEqual(cl.text_without_claims(text, claims, self.result["scenario"]), ["2,034"])
+
+    def test_lesson_check(self):
+        claims = [claim("ridge", None, "margin_pp", 2.058, 3), claim("boosting", None, "margin_pp", 2.058, 3),
+                  claim("ridge", None, "shadow_price_pp_per_pp", 0.004, 3)]
+        self.assertEqual(cl.claim_problems(claims, self.result), ["claim 1: boosting/-/margin_pp is 2.034, not 2.058"])
+        text = "Ridge: margen de 2,06 pp; boosting: 2,034 pp."
+        self.assertEqual(ae.unsupported_numbers(text, self.result), [])
+        self.assertEqual(cl.text_without_claims(text, claims, self.result["scenario"]), ["2,034"])
+        self.assertEqual(round(0.05 ** (1 / 10), 3), 0.741)
+        self.assertEqual(round(0.05 ** (1 / 20), 3), 0.861)
+
+    def test_rule_based_answers_state_only_correct_claims(self):
+        count = 0
+        for q in QUESTIONS:
+            if q["status"] != "ok":
+                continue
+            result = sc.run(q["scenario"], INPUTS)
+            e = ex.explain(result)
+            count += len(e["claims"])
+            self.assertEqual(cl.claim_problems(e["claims"], result), [], q["id"])
+            self.assertEqual(cl.text_without_claims(e["text"], e["claims"], result["scenario"]), [], q["id"])
+        self.assertEqual(count, 349)
+
+
+class RunScoringTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.recorded = rule_based_run()
+
+    def score(self, run):
+        return {r["id"]: r for r in le.evaluate(run, QUESTIONS, INPUTS, SOURCES)}
+
+    def test_a_run_equal_to_the_rule_based_pipeline_scores_the_same(self):
+        llm = le.summarize(le.evaluate(self.recorded, QUESTIONS, INPUTS, SOURCES))
+        base = le.summarize(le.rule_based(QUESTIONS, INPUTS, SOURCES))
+        self.assertEqual(llm, base)
+        self.assertEqual(llm["held_out"], {"questions": 10, "interpretation_correct": 10, "answered": 8, "phrased": 8,
+                                           "faithful": 8, "claims_correct": 8, "text_covered_by_claims": 8,
+                                           "attributed": 8})
+
+    def test_an_invalid_choice_becomes_the_pipelines_refusal(self):
+        run = copy.deepcopy(self.recorded)
+        o = next(o for o in run["outputs"] if o["id"] == "q01")
+        o["interpretation"]["scenario"]["cap_value_pct"] = 9.0
+        o["interpretation"]["scenario"]["cap_quantile"] = None
+        row = self.score(run)["q01"]
+        self.assertEqual((row["status"], row["reason"], row["interpretation_correct"]),
+                         ("refuse", "limite_fuera_de_rango", False))
+
+    def test_omitted_fields_take_defaults_and_a_missing_date_needs_clarifying(self):
+        run = copy.deepcopy(self.recorded)
+        o = next(o for o in run["outputs"] if o["id"] == "q01")
+        o["interpretation"]["scenario"] = {"decision": "2023-10-31"}
+        self.assertTrue(self.score(run)["q01"]["interpretation_correct"])
+        o["interpretation"]["scenario"] = {}
+        self.assertEqual(self.score(run)["q01"]["status"], "clarify")
+        o["interpretation"] = {"status": "maybe"}
+        self.assertEqual(self.score(run)["q01"]["status"], "malformed")
+
+    def test_a_wrong_claim_fails_even_when_the_text_passes(self):
+        run = copy.deepcopy(self.recorded)
+        o = next(o for o in run["outputs"] if o["id"] == "q01")
+        c = next(c for c in o["phrasing"]["claims"] if c["model"] == "boosting" and c["field"] == "margin_pp")
+        c["model"] = "ridge"                                     # 2.034 is boosting's margin, not ridge's
+        row = self.score(run)["q01"]
+        self.assertEqual(row["unsupported_numbers"], [])
+        self.assertEqual(len(row["claim_problems"]), 1)
+
+    def test_a_number_without_a_claim_and_a_missing_phrasing_are_reported(self):
+        run = copy.deepcopy(self.recorded)
+        o = next(o for o in run["outputs"] if o["id"] == "q01")
+        o["phrasing"]["text"] += " El margen promedio fue 2,050 pp."
+        row = self.score(run)["q01"]
+        self.assertEqual((row["unsupported_numbers"], row["numbers_without_claims"]), (["2,050"], ["2,050"]))
+        o["phrasing"] = None
+        self.assertTrue(self.score(run)["q01"]["phrasing_missing"])
+
+
+class RecorderTests(unittest.TestCase):
+    def test_json_is_read_after_reasoning_and_prose(self):
+        self.assertEqual(lr.parse_json('<think>maybe {"a": 1}</think>Claro: {"status": "ok", "x": "}"} fin'),
+                         {"status": "ok", "x": "}"})
+        self.assertEqual(lr.parse_json('```json\n{"a": {"b": [1, 2]}}\n```'), {"a": {"b": [1, 2]}})
+        self.assertIsNone(lr.parse_json("no puedo responder"))
+        self.assertIsNone(lr.parse_json('{"a": '))
+
+    def test_prompts_name_every_choice_and_code(self):
+        prompt = lr.interpreter_prompt(INPUTS)
+        for value in (*sc.MODELS, *sc.EXTRA_MODELS, *lr.REFUSALS, *lr.CLARIFICATIONS, "2022-10-31", "2026-09-30",
+                      "2026-06-30", "3.817188", "5.507286", "by_credit_type", "marginal_cdt", "all_allowance"):
+            self.assertIn(value, prompt)
+        phraser = lr.phraser_prompt()
+        for key in ex.PASSAGES:
+            self.assertIn(key, phraser)
+        for field in (*cl.PLAN_FIELDS, *cl.VERSION_FIELDS):
+            if field not in ("cap_binds", "breach", "feasible"):
+                self.assertIn(field, phraser)
+
+    def test_a_recorded_run_is_scored_like_the_pipeline_it_records(self):
+        # A stand-in model that answers with the rule-based pipeline's output, wrapped in prose.
+        answers = {o["id"]: o for o in rule_based_run()["outputs"]}
+        order = iter(QUESTIONS)
+        state = {}
+
+        def complete(system, user):
+            if system.startswith("You map"):
+                state["q"] = next(order)
+                return "<think>...</think>" + json.dumps(answers[state["q"]["id"]]["interpretation"]), "stand-in"
+            return "Respuesta: " + json.dumps(answers[state["q"]["id"]]["phrasing"]), "stand-in"
+
+        prompts, outputs = lr.record(QUESTIONS, complete, INPUTS)
+        self.assertEqual(set(prompts), {"interpreter", "phraser"})
+        run = {"provider": "local", "model": "stand-in", "recorded_utc": "2026-12-08T00:00:00Z", "outputs": outputs}
+        self.assertEqual(le.summarize(le.evaluate(run, QUESTIONS, INPUTS, SOURCES)),
+                         le.summarize(le.rule_based(QUESTIONS, INPUTS, SOURCES)))
+        self.assertEqual(sum(o["phrasing"] is not None for o in outputs), 20)
+
+    def test_only_a_local_server_is_called_and_its_key_is_not_recorded(self):
+        with self.assertRaisesRegex(ValueError, "not a local server"):
+            lr.Server("https://api.example.com/v1", "m")
+        seen = {}
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                seen["path"], seen["auth"] = self.path, self.headers.get("Authorization")
+                seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                reply = json.dumps({"model": "served", "choices": [{"message": {"content": "{}"}}]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(reply)
+
+            def log_message(self, *args):
+                pass
+
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            server = lr.Server(f"http://127.0.0.1:{httpd.server_port}/v1", "m")
+            self.assertEqual(server("sys", "user"), ("{}", "served"))
+            self.assertIsNone(seen["auth"])
+            keyed = lr.Server(f"http://127.0.0.1:{httpd.server_port}/v1", "m", api_key="local-test-key")
+            keyed("sys", "user")
+            self.assertEqual(seen["auth"], "Bearer local-test-key")
+            self.assertNotIn("local-test-key", json.dumps(keyed.settings))
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+        self.assertEqual(seen["path"], "/v1/chat/completions")
+        self.assertEqual((seen["body"]["temperature"], seen["body"]["seed"]), (0.0, 0))
+        self.assertEqual([m["role"] for m in seen["body"]["messages"]], ["system", "user"])
+
+
+if __name__ == "__main__":
+    unittest.main()
