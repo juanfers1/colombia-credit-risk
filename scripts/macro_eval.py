@@ -77,15 +77,22 @@ def run_config(args):
     fits = []
     with_macro, carry, penalties, fallbacks, short, _ = ridge.evaluate_config(
         rows, PRIMARY, lag, panel, use_system=True, macro=macro.feature_function(extract), fits=fits)
-    system, carry_again, system_penalties, *_ = ridge.evaluate_config(rows, PRIMARY, lag, panel, use_system=True)
+    system_fits = []
+    system, carry_again, system_penalties, *_ = ridge.evaluate_config(rows, PRIMARY, lag, panel, use_system=True,
+                                                                      fits=system_fits)
     for d in carry:
         keys = [(p["bank_code"], p["segment"], p["origin_month_end"]) for p in carry[d]]
         if keys != [(p["bank_code"], p["segment"], p["origin_month_end"]) for p in carry_again[d]]:
             raise ValueError(f"Different pairs on {ridge.month_end(d)}")
+    # Diagnostic: refit ridge_system on the window dates with the penalties ridge_macro chose there.
+    window_dates = list(range(WINDOW[0], WINDOW[1] + 1))
+    chosen = {d: p for d, p, _ in fits if d in window_dates}
+    forced, *_ = ridge.evaluate_config(rows, PRIMARY, lag, panel, use_system=True, decisions=window_dates,
+                                       forced_penalties=chosen)
     return {"ridge_macro": with_macro, "ridge_system": system, "carry_forward": carry}, {
         "fallback_pairs": fallbacks, "dates_with_too_little_history": short,
         "penalties": {"ridge_macro": penalty_counts(penalties), "ridge_system": penalty_counts(system_penalties)},
-        "fits": fits}
+        "fits": fits, "system_fits": system_fits, "forced": forced}
 
 
 def penalty_counts(penalties):
@@ -120,6 +127,29 @@ def window(models):
             round(sum(e["macro_minus_system_pp2"] for e in dates), DIGITS) + 0.0}
 
 
+def penalty_diagnostic(models, fits, system_fits, forced):
+    """How much of ridge_macro's gain over ridge_system on the window dates ridge_system recovers
+    when refit, with its own features, at the penalties ridge_macro chose on those dates."""
+    def name(p):
+        return "carry_forward" if math.isinf(p) else p
+    macro_p = {d: p for d, p, _ in fits}
+    system_p = {d: p for d, p, _ in system_fits}
+    dates, gain, recovered = [], 0.0, 0.0
+    for d in range(WINDOW[0], WINDOW[1] + 1):
+        system, macro_mse = exposure_mse(models["ridge_system"][d]), exposure_mse(models["ridge_macro"][d])
+        refit = exposure_mse(forced[d])
+        gain += system - macro_mse
+        recovered += system - refit
+        dates.append({"decision_date": ridge.month_end(d).isoformat(),
+                      "ridge_system_penalty": name(system_p[d]), "ridge_macro_penalty": name(macro_p[d]),
+                      "ridge_system_at_macro_penalty_mse_pp2": round(refit, DIGITS)})
+    return {"note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no "
+                    "forecaster tuning ridge_system alone would have chosen",
+            "dates": dates, "macro_gain_over_system_pp2": round(gain, DIGITS),
+            "recovered_by_penalty_alone_pp2": round(recovered, DIGITS),
+            "share_recovered": round(recovered / gain, DIGITS) if gain else None}
+
+
 def outside(by_date):
     return {d: pairs for d, pairs in by_date.items() if not WINDOW[0] <= d <= WINDOW[1]}
 
@@ -139,8 +169,9 @@ def evaluate(rows, workers=None):
             comparisons.append({**common, "model": first, "against": second,
                                 "all_dates": paired(models[first], models[second]),
                                 "outside_window": paired(outside(models[first]), outside(models[second]))})
-        windows.append({**common, **window(models)})
-        fits = diagnostic.pop("fits")
+        fits, system_fits, forced = (diagnostic.pop(k) for k in ("fits", "system_fits", "forced"))
+        windows.append({**common, **window(models),
+                        "penalty_diagnostic": penalty_diagnostic(models, fits, system_fits, forced)})
         last = fits[-1] if fits else None
         diagnostics.append({**common, **diagnostic, "coefficient_signs": signs(fits),
                             "last_fit": None if last is None else {

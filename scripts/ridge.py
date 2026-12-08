@@ -270,7 +270,7 @@ def choose_and_fit(moments_by_month, train_months, horizon):
 
 
 def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, unscored=False,
-                    macro=None, fits=None):
+                    macro=None, fits=None, forced_penalties=None):
     """Ridge and carry-forward pairs by decision date for one configuration.
 
     With use_system, the two system-wide changes are added to the features.
@@ -278,6 +278,8 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
     `unscored` also forecasts origins whose target is not yet observed (see baseline.scored_pairs).
     `macro` (from macro.feature_function) appends the two macroeconomic features, and a
     `fits` list receives (date, penalty, coefficients) for every fitted date.
+    `forced_penalties` ({date: penalty}) replaces the tuned penalty on those dates and refits with it
+    on the same training months: a diagnostic, not a forecast anyone could have made.
     """
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
@@ -295,6 +297,11 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
         train, _ = split(table, d, lag)
         train_months = {month_index(r["month_end"]) for r in train}
         penalty, beta, a = choose_and_fit(moments_by_month, train_months, horizon)
+        if forced_penalties is not None and d in forced_penalties and beta is not None:
+            penalty = forced_penalties[d]
+            all_m = total(moments_by_month, sorted(m for m in train_months if m in moments_by_month))
+            a = standardizer(all_m)
+            beta = fit(all_m, a, penalty)
         if beta is None:
             short_history += 1
         else:

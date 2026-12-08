@@ -895,7 +895,51 @@
           "macro_minus_system_pp2": -0.060851
         }
       ],
-      "summed_macro_minus_system_pp2": -1.016674
+      "summed_macro_minus_system_pp2": -1.016674,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.581353
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.674803
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.498071
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.874778
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.050862
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.581745
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.016674,
+        "recovered_by_penalty_alone_pp2": 0.942256,
+        "share_recovered": 0.926802
+      }
     },
     {
       "target": "forecast_3m",
@@ -999,7 +1043,51 @@
           "macro_minus_system_pp2": -0.069038
         }
       ],
-      "summed_macro_minus_system_pp2": -0.985104
+      "summed_macro_minus_system_pp2": -0.985104,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.559201
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.672939
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.482611
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.874116
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.999106
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.503461
+          }
+        ],
+        "macro_gain_over_system_pp2": 0.985103,
+        "recovered_by_penalty_alone_pp2": 0.909861,
+        "share_recovered": 0.92362
+      }
     },
     {
       "target": "forecast_3m",
@@ -1103,7 +1191,51 @@
           "macro_minus_system_pp2": -0.29398
         }
       ],
-      "summed_macro_minus_system_pp2": -1.913617
+      "summed_macro_minus_system_pp2": -1.913617,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.561139
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.623199
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.742936
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.605112
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.153161
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.90102
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.913617,
+        "recovered_by_penalty_alone_pp2": 1.778513,
+        "share_recovered": 0.929399
+      }
     },
     {
       "target": "forecast_3m",
@@ -1207,7 +1339,51 @@
           "macro_minus_system_pp2": -0.291625
         }
       ],
-      "summed_macro_minus_system_pp2": -1.84516
+      "summed_macro_minus_system_pp2": -1.84516,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.536774
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.603715
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.731436
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.604292
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.088914
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.843749
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.845162,
+        "recovered_by_penalty_alone_pp2": 1.708703,
+        "share_recovered": 0.926045
+      }
     },
     {
       "target": "forecast_3m",
@@ -1311,7 +1487,51 @@
           "macro_minus_system_pp2": -0.347843
         }
       ],
-      "summed_macro_minus_system_pp2": -2.304295
+      "summed_macro_minus_system_pp2": -2.304295,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.333097
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.672398
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.71691
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.647675
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.88855
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.99697
+          }
+        ],
+        "macro_gain_over_system_pp2": 2.304295,
+        "recovered_by_penalty_alone_pp2": 2.235192,
+        "share_recovered": 0.970011
+      }
     },
     {
       "target": "forecast_3m",
@@ -1415,7 +1635,51 @@
           "macro_minus_system_pp2": -0.345139
         }
       ],
-      "summed_macro_minus_system_pp2": -2.204717
+      "summed_macro_minus_system_pp2": -2.204717,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.308864
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.649509
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.70379
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.644175
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.80741
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.925628
+          }
+        ],
+        "macro_gain_over_system_pp2": 2.204716,
+        "recovered_by_penalty_alone_pp2": 2.134579,
+        "share_recovered": 0.968188
+      }
     }
   ],
   "diagnostics": [

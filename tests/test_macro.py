@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import struct
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -170,6 +171,64 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PrintedGrowthTests(unittest.TestCase):
+    def test_reads_the_seasonally_adjusted_growth_with_its_sign(self):
+        text = ("Para la serie desestacionalizada, el indicador se ubic\u00f3 en 150,2 con un aumento "
+                "de 4,3 % frente a septiembre de 2013. La serie original creci\u00f3 5,0 %.")
+        self.assertEqual(macro_fetch.growth_in_text(text), 4.3)
+        self.assertEqual(macro_fetch.growth_in_text("serie desestacionalizada, con una ca\u00edda de 15,7 %"), -15.7)
+        self.assertEqual(macro_fetch.growth_in_text("serie desestacionalizada, un\ncrecimiento de\n3,1 %"), 3.1)
+
+    def test_ignores_the_unadjusted_series(self):
+        self.assertIsNone(macro_fetch.growth_in_text("La serie original present\u00f3 un crecimiento de 5,0 %."))
+
+
+class PolicyRateFileTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = json.loads(MANIFEST.read_text())
+
+    def test_committed_file_matches_the_manifest_and_the_extract(self):
+        data = macro_fetch.policy_file(self.manifest)
+        self.assertEqual(hashlib.sha256(data).hexdigest(), self.manifest["policy_rate"]["sha256"])
+        changes = macro_fetch.rate_changes(macro_fetch.policy_rates(data.decode("utf-8")))
+        self.assertEqual(json.loads(json.dumps(changes)), macro.load()["policy_rate"]["changes"])
+
+    def test_build_reads_the_policy_rate_with_an_empty_cache(self):
+        # Replay must not need the ignored download cache for the BIS input. The first cache
+        # access stops the build: reaching it means the policy rate was already read and checked.
+        class Reached(Exception):
+            pass
+
+        def no_cache(url, cache=None):
+            raise Reached(url)
+
+        original = macro_fetch.cached
+        macro_fetch.cached = no_cache
+        try:
+            with tempfile.TemporaryDirectory() as empty:
+                with self.assertRaises(Reached):
+                    macro_fetch.build(self.manifest, cache=Path(empty) / "ise-archive")
+        finally:
+            macro_fetch.cached = original
+
+    def test_tampered_copy_is_refused(self):
+        with tempfile.TemporaryDirectory() as root:
+            data = macro_fetch.policy_file(self.manifest)
+            data = data[:-2] + bytes([data[-2] ^ 1]) + data[-1:]        # one bit of the last value
+            path = Path(root) / self.manifest["policy_rate"]["file"]
+            path.parent.mkdir(parents=True)
+            macro_fetch.write_policy_file(data, path)
+            with self.assertRaisesRegex(ValueError, "differs from the manifest"):
+                macro_fetch.policy_file(self.manifest, root=Path(root))
+
+    def test_compression_is_reproducible(self):
+        data = macro_fetch.policy_file(self.manifest)
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "bis.csv.gz"
+            macro_fetch.write_policy_file(data, path)
+            self.assertEqual(path.read_bytes(), (ROOT / self.manifest["policy_rate"]["file"]).read_bytes())
+
+
 SNAPSHOT = ROOT / "data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz"
 REPORT = ROOT / "docs/macro-predictors-2026-12-07.json"
 ALLOCATION = ROOT / "docs/macro-allocation-2026-12-07.json"
@@ -198,9 +257,15 @@ class RecordedExtractTests(unittest.TestCase):
             macro.ise_growth(september, date(2022, 10, 31))
 
     def test_every_release_is_dated_and_consistent(self):
-        self.assertEqual(len(self.extract["ise"]), 148)
+        self.assertEqual(len(self.extract["ise"]), 150)
+        printed = [r for r in self.extract["ise"] if "index_last_13_months" not in r]
+        self.assertEqual([r["reference_month"] for r in printed], ["2014-09", "2015-06"])
         for r in self.extract["ise"]:
             self.assertTrue(macro_fetch.plausible(date.fromisoformat(r["release_date"]), r["reference_month"]))
+            if r in printed:
+                self.assertEqual(r["growth_precision"], "one decimal, as printed")
+                self.assertEqual(r["annual_growth_pct"], round(r["annual_growth_pct"], 1))
+                continue
             self.assertEqual(r["latest_month_in_workbook"], r["reference_month"])
             index = r["index_last_13_months"]
             self.assertAlmostEqual(macro_fetch.annual_growth(index, r["reference_month"]), r["annual_growth_pct"])
@@ -213,8 +278,30 @@ class RecordedExtractTests(unittest.TestCase):
         names = {f["url"].rsplit("/", 1)[1] for e in manifest["releases"].values() for k in e.values() for f in k}
         self.assertEqual(len(names), 396)
         for r in self.extract["ise"]:
-            self.assertIn(r["workbook"], names)
+            self.assertIn(r.get("workbook") or r["growth_from"], names)
             self.assertIn(r["release_date_from"], names)
+
+    def test_releases_without_a_workbook_keep_their_printed_values(self):
+        september, june = self.by_month["2014-09"], self.by_month["2015-06"]
+        self.assertEqual((september["annual_growth_pct"], september["release_date"]), (4.3, "2014-12-15"))
+        self.assertEqual(september["growth_from"], "CP_ISE_sep2014.pdf")
+        self.assertEqual((june["annual_growth_pct"], june["release_date"]), (3.1, "2015-09-10"))
+        self.assertEqual(june["growth_from"], "bol_ISE_jun2015.pdf")
+        f = macro.feature_function(self.extract)
+        self.assertEqual(round(f(date(2014, 12, 14))[1], 4), 4.2167)    # August 2014 until the day before
+        self.assertEqual(f(date(2014, 12, 15))[1], 4.3)
+        self.assertEqual(round(f(date(2015, 9, 9))[1], 4), 3.3333)      # May 2015 until the day before
+        self.assertEqual(f(date(2015, 9, 10))[1], 3.1)
+        self.assertEqual(f(date(2015, 9, 30))[1], 3.1)                  # not May's 3.33
+
+    @unittest.skipUnless(CACHE.exists(), "ISE archive not cached")
+    def test_printed_growth_and_dates_read_from_the_cached_releases(self):
+        for name, growth, day in (("CP_ISE_sep2014.pdf", 4.3, "2014-12-15"),
+                                  ("CP_ISE_jun2015.pdf", 3.1, "2015-09-10"),
+                                  ("bol_ISE_jun2015.pdf", 3.1, "2015-09-10")):
+            data = (CACHE / name).read_bytes()
+            self.assertEqual(macro_fetch.printed_growth(data), growth)
+            self.assertEqual(macro_fetch.release_date(data).isoformat(), day)
 
     @unittest.skipUnless(CACHE.exists(), "ISE archive not cached")
     def test_cached_releases_reproduce_their_records(self):
@@ -252,6 +339,30 @@ class RecordedReportTests(unittest.TestCase):
         report["snapshot_sha256"] = SNAPSHOT.name.removesuffix(".json.gz")
         self.assertEqual(json.loads(json.dumps(report)), json.loads(REPORT.read_text()))
         self.assertTrue(report["improves"])
+        # Lesson 12, section 7: the penalty refit at lag 3, full panel.
+        window = next(w for w in report["window_2021_2022"] if w["lag_months"] == 3 and w["panel"] == "full")
+        diagnostic = window["penalty_diagnostic"]
+        self.assertEqual([d["ridge_system_penalty"] for d in diagnostic["dates"]], [0.0001] * 6)
+        self.assertEqual([d["ridge_macro_penalty"] for d in diagnostic["dates"]], [100.0] * 4 + [10.0] * 2)
+        self.assertEqual((diagnostic["macro_gain_over_system_pp2"], diagnostic["recovered_by_penalty_alone_pp2"]),
+                         (1.913617, 1.778513))
+        self.assertEqual(round(diagnostic["share_recovered"], 3), 0.929)
+        system = {d["decision_date"]: d["ridge_system"]["exposure_mse_pp2"] for d in window["dates"]}
+        refit = {d["decision_date"]: d["ridge_system_at_macro_penalty_mse_pp2"] for d in diagnostic["dates"]}
+        self.assertAlmostEqual(sum(system[k] - refit[k] for k in refit), 1.778513, places=5)
+        self.assertEqual(round(system["2021-12-31"] - refit["2021-12-31"], 4), 0.3633)   # the check, part (e)
+
+    def test_forcing_the_tuned_penalty_changes_nothing(self):
+        # The diagnostic's refit is the ordinary fit with only the penalty replaced.
+        from scripts import macro_eval, ridge
+        dates = list(range(macro_eval.WINDOW[0], macro_eval.WINDOW[1] + 1))
+        fits = []
+        tuned, *_ = ridge.evaluate_config(self.rows, "forecast_3m", 3, "full", use_system=True,
+                                          decisions=dates, fits=fits)
+        forced, *_ = ridge.evaluate_config(self.rows, "forecast_3m", 3, "full", use_system=True, decisions=dates,
+                                           forced_penalties={d: p for d, p, _ in fits})
+        self.assertEqual(len(fits), 6)
+        self.assertEqual(tuned, forced)
 
     def test_allocation_report_regenerates(self):
         from scripts import macro_eval

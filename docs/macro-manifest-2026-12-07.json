@@ -6,7 +6,8 @@
  },
  "policy_rate": {
   "url": "https://stats.bis.org/api/v1/data/WS_CBPOL/D.CO?format=csv&startPeriod=2014-01-01",
-  "sha256": "d82048d0a7a59b14ed97594747199dad6c1091bd4655e3e6da3dae1f0be8cb7b"
+  "sha256": "d82048d0a7a59b14ed97594747199dad6c1091bd4655e3e6da3dae1f0be8cb7b",
+  "file": "data/reference/bis-ws-cbpol-d-co-2026-12-07.csv.gz"
  },
  "releases": {
   "2014-04": {

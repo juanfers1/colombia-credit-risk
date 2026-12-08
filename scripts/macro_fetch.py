@@ -15,7 +15,8 @@ Usage:
         data/reference/macro-2026-12-07.json.gz
 
 Downloads are cached in data/raw/ise-archive. With an existing manifest, every file
-is checked against its pinned SHA-256 and the extract is rebuilt from the cache.
+is checked against its pinned SHA-256 and the extract is rebuilt from the cache. The BIS
+policy-rate CSV is committed (gzip) under data/reference and replayed from there.
 See docs/learning/12-macro-predictors.md.
 """
 
@@ -44,6 +45,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/raw/ise-archive"
+POLICY_FILE = "data/reference/bis-ws-cbpol-d-co-{day}.csv.gz"   # committed: the BIS query has no end date
 DANE = "https://www.dane.gov.co"
 ISE_PAGES = {
     "current": DANE + "/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise",
@@ -359,7 +361,49 @@ def plausible(day, month):
     return end <= day <= date.fromordinal(end.toordinal() + MAX_DELAY_DAYS)
 
 
+PRINTED_GROWTH = re.compile(
+    r"desestacionalizad\w*[^%]{0,160}?(crecimiento|aumento|incremento|ca[ií]da|disminuci[oó]n|decrecimiento)"
+    r"\s*de\s*(\d+(?:,\d+)?)\s*%", re.I)
+
+
+def printed_growth(pdf):
+    """The seasonally adjusted annual growth a bulletin or press release states in words, in percent.
+
+    Used only for a release with no workbook. The value keeps the printed precision
+    (one decimal), and a fall ('caída', 'disminución') is negative. Returns None if not found.
+    """
+    return growth_in_text(pdf_text(pdf))
+
+
+def growth_in_text(text):
+    """The first 'desestacionalizada ... crecimiento de X,X %' in `text`, signed; None if absent."""
+    m = PRINTED_GROWTH.search(re.sub(r"\s+", " ", text))
+    if not m:
+        return None
+    value = float(m.group(2).replace(",", "."))
+    return -value if m.group(1).lower().startswith(("ca", "dis", "decre")) else value
+
+
 # ---------------------------------------------------------------- policy rate
+
+def write_policy_file(data, path):
+    """Commit the BIS CSV compressed, with no name and a fixed timestamp so the bytes are reproducible."""
+    with open(path, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as out:
+        out.write(data)
+
+
+def policy_file(manifest, root=ROOT):
+    """The pinned BIS CSV from the committed copy, refused if its digest differs from the manifest.
+
+    The query URL has no end date, so a new download would add days and change the digest;
+    replay therefore reads the copy committed beside the extract, never the download cache.
+    """
+    with gzip.open(root / manifest["policy_rate"]["file"], "rb") as f:
+        data = f.read()
+    if sha(data) != manifest["policy_rate"]["sha256"]:
+        raise ValueError("The committed BIS policy-rate file differs from the manifest")
+    return data
+
 
 def policy_rates(text):
     """Daily policy rate in force, percent per year, from the BIS CSV: {YYYY-MM-DD: rate}."""
@@ -394,18 +438,16 @@ def build(manifest=None, cache=CACHE):
         releases = inventory(pages)
         bis_url = BIS.format(start=POLICY_START)
         bis = download(bis_url)
-        (cache / "bis-ws-cbpol-d-co.csv").parent.mkdir(parents=True, exist_ok=True)
-        (cache / "bis-ws-cbpol-d-co.csv").write_bytes(bis)
+        policy_path = POLICY_FILE.format(day=retrieved[:10])
+        write_policy_file(bis, ROOT / policy_path)
         manifest = {"retrieved_utc": retrieved, "pages": ISE_PAGES,
-                    "policy_rate": {"url": bis_url, "sha256": sha(bis)}, "releases": {}}
+                    "policy_rate": {"url": bis_url, "sha256": sha(bis), "file": policy_path}, "releases": {}}
         pinned = False
     else:
         releases = {m: {k: [f["url"] for f in e.get(k, [])] for k in ("anexo", "boletin", "comunicado")}
                     for m, e in manifest["releases"].items()}
-        bis = (cache / "bis-ws-cbpol-d-co.csv").read_bytes()
+        bis = policy_file(manifest)
         pinned = True
-    if pinned and sha(bis) != manifest["policy_rate"]["sha256"]:
-        raise ValueError("The cached BIS policy-rate file differs from the manifest")
     daily = policy_rates(bis.decode("utf-8"))
     extract = {"policy_rate": {"source": "BIS WS_CBPOL D.CO (Banco de la República)",
                                "unit": "percent per year", "first_day": next(iter(daily)),
@@ -442,15 +484,25 @@ def build(manifest=None, cache=CACHE):
                 record["workbook_date"] = footnote.isoformat()
             break
         if series is None:
-            problems.append({"reference_month": month, "problem": "no adjusted total index in any workbook"})
-            continue
-        latest = max(series)
-        record["latest_month_in_workbook"] = latest
-        if latest != month:
-            problems.append({"reference_month": month, "problem": f"workbook ends at {latest}"})
-        record["annual_growth_pct"] = annual_growth(series, month)
-        latest_series = series
-        record["index_last_13_months"] = {m: series[m] for m in sorted(series)[-13:]}
+            # No workbook: take the growth the bulletin or press release prints, at its one decimal.
+            printed = next(((value, f["url"].rsplit("/", 1)[1])
+                            for k in ("boletin", "comunicado") for f in files[k]
+                            for value in [printed_growth(cached(f["url"], cache))] if value is not None), None)
+            if printed is None:
+                problems.append({"reference_month": month, "problem": "no adjusted total index in any workbook"})
+                continue
+            record["annual_growth_pct"], record["growth_from"] = printed
+            record["growth_precision"] = "one decimal, as printed"
+            problems.append({"reference_month": month,
+                             "problem": f"no workbook; growth as printed in {record['growth_from']}"})
+        else:
+            latest = max(series)
+            record["latest_month_in_workbook"] = latest
+            if latest != month:
+                problems.append({"reference_month": month, "problem": f"workbook ends at {latest}"})
+            record["annual_growth_pct"] = annual_growth(series, month)
+            latest_series = series
+            record["index_last_13_months"] = {m: series[m] for m in sorted(series)[-13:]}
         candidates = []
         for k in ("boletin", "comunicado"):
             for f in files[k]:
