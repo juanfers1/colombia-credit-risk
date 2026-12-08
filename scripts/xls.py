@@ -9,6 +9,7 @@ References: [MS-CFB] Compound File Binary File Format, sections 2.2-2.6, and
 [MS-XLS] Excel Binary File Format, sections 2.4 (records) and 2.5 (structures).
 """
 
+import hashlib
 import struct
 
 SIGNATURE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
@@ -118,6 +119,77 @@ class _Segments:
         return "".join(out)
 
 
+# ---------------------------------------------------------------- write-protected workbooks
+#
+# A workbook saved with "protect workbook" but no password to open is RC4-encrypted with
+# Excel's fixed default password, and Excel opens it without asking anything. The key
+# derivation is [MS-OFFCRYPTO] 2.3.6.2 (RC4 encryption, version 1.1); which records and
+# fields stay in clear text is [MS-XLS] 2.2.10.
+
+DEFAULT_PASSWORD = "VelvetSweatshop"
+CLEAR_RECORDS = {0x0809, 0x002F, 0x0194, 0x0195, 0x00E1, 0x0196, 0x0138}  # BOF, FilePass, UsrExcl,
+#                                     FileLock, InterfaceHdr, RRDInfo, RRDHead
+BLOCK = 1024
+
+
+def _rc4(key, length):
+    s = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + s[i] + key[i % len(key)]) % 256
+        s[i], s[j] = s[j], s[i]
+    out, i, j = bytearray(length), 0, 0
+    for k in range(length):
+        i = (i + 1) % 256
+        j = (j + s[i]) % 256
+        s[i], s[j] = s[j], s[i]
+        out[k] = s[(s[i] + s[j]) % 256]
+    return bytes(out)
+
+
+def _block_key(password, salt, block):
+    h0 = hashlib.md5(password.encode("utf-16-le")).digest()[:5]
+    h1 = hashlib.md5((h0 + salt) * 16).digest()[:5]
+    return hashlib.md5(h1 + struct.pack("<I", block)).digest()
+
+
+def decrypt(stream, password=DEFAULT_PASSWORD):
+    """Return the Workbook stream in clear text. A stream without a FilePass record is returned as is.
+
+    The key stream restarts every 1024 bytes of stream offset with a new block key, and
+    record headers consume key stream without being encrypted. Raises ValueError for any
+    scheme but RC4 version 1.1, or if the password fails the file's own verifier.
+    """
+    items = list(records(stream))
+    filepass = next((body for _, kind, body in items if kind == 0x002F), None)
+    if filepass is None:
+        return stream
+    kind, major, minor = struct.unpack_from("<HHH", filepass)
+    if (kind, major, minor) != (1, 1, 1):
+        raise ValueError(f"Unsupported workbook encryption {kind}.{major}.{minor}")
+    salt, verifier, verifier_hash = filepass[6:22], filepass[22:38], filepass[38:54]
+    check = bytes(a ^ b for a, b in zip(verifier + verifier_hash, _rc4(_block_key(password, salt, 0), 32)))
+    if hashlib.md5(check[:16]).digest() != check[16:]:
+        raise ValueError("The workbook is protected by a password other than Excel's default")
+    keys = {}
+
+    def key_byte(pos):
+        block = pos // BLOCK
+        if block not in keys:
+            keys.clear()
+            keys[block] = _rc4(_block_key(password, salt, block), BLOCK)
+        return keys[block][pos % BLOCK]
+
+    out = bytearray(stream)
+    for pos, kind, body in items:
+        if kind in CLEAR_RECORDS:
+            continue
+        start = pos + 4 + (4 if kind == 0x0085 else 0)        # BoundSheet8.lbPlyPos stays clear
+        for p in range(start, pos + 4 + len(body)):
+            out[p] ^= key_byte(p)
+    return bytes(out)
+
+
 def _unicode_string(reader, length_format="<H"):
     """XLUnicodeRichExtendedString, the form used in the shared string table."""
     count, = reader.unpack(length_format)
@@ -145,6 +217,7 @@ def read_xls(data):
     stream = streams.get("Workbook") or streams.get("Book")
     if stream is None:
         raise ValueError("No Workbook stream")
+    stream = decrypt(stream)
     sheets, strings = [], []
     items = list(records(stream))
     for i, (_, kind, body) in enumerate(items):

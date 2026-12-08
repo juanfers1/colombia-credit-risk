@@ -29,6 +29,7 @@ FEATURES = ("ratio_pp", "change_1m_pp", "change_3m_pp", "change_6m_pp", "ratio_3
 HISTORY = (0, 1, 3, 6, 12)                  # report months each feature row looks back
 SYSTEM_FEATURES = ("system_change_1m_pp", "system_change_3m_pp")
 SYSTEM_HISTORY = (1, 3)
+MACRO_SIZE = 2                              # macro.FEATURES, appended after the system features
 PENALTIES = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, math.inf)   # inf = carry-forward
 VALIDATION_MONTHS = 12
 MIN_FIT_MONTHS = 12
@@ -67,12 +68,14 @@ def system_changes(table):
     return out
 
 
-def features(index, bank, segment_code, month, as_of, system=None):
+def features(index, bank, segment_code, month, as_of, system=None, macro=None):
     """Feature vector for one bank-segment at one report month, using only rows public by `as_of`.
 
     Raises ValueError if any row it needs was not yet public. Returns None if the
     history is incomplete, in which case the caller falls back to carry-forward.
     With `system` from system_changes, the two system-wide changes are appended.
+    With `macro` from macro.feature_function, its values at the month-end the origin
+    report became public are appended after them.
     """
     rows = {}
     for back in HISTORY:
@@ -96,14 +99,16 @@ def features(index, bank, segment_code, month, as_of, system=None):
          100 * float(rows[0]["ratio_3m_plus"]),
          math.log(gross(0) / gross(3)), math.log(gross(0) / gross(12)), math.log(gross(0)),
          float(segment == "empresarial"), float(segment == "pymes")]
-    if system is None:
-        return x
-    entry = system.get(month)
-    if entry is None:
-        return None
-    if entry[1] > as_of:
-        raise ValueError(f"System change for {month_end(month)} is not public on {as_of}")
-    return x + entry[0]
+    if system is not None:
+        entry = system.get(month)
+        if entry is None:
+            return None
+        if entry[1] > as_of:
+            raise ValueError(f"System change for {month_end(month)} is not public on {as_of}")
+        x = x + entry[0]
+    if macro is not None:
+        x = x + macro(rows[0]["available_on"])
+    return x
 
 
 def solve(matrix, vector):
@@ -216,7 +221,7 @@ def predict(beta, a, x):
     return sum(beta[i] * sum(a[i][k] * z[k] for k in range(len(z))) for i in range(len(beta)))
 
 
-def training_pairs(table, horizon, panel, system=None):
+def training_pairs(table, horizon, panel, system=None, macro=None):
     """Labelled pairs with complete features, grouped by origin month. Features are dated at the origin."""
     index = {(r["bank_code"], r["segment_code"], month_index(r["month_end"])): r for r in table}
     by_month = defaultdict(list)
@@ -226,7 +231,7 @@ def training_pairs(table, horizon, panel, system=None):
         if panel == "balanced" and not r["balanced_panel"]:
             continue
         month = month_index(r["month_end"])
-        x = features(index, r["bank_code"], r["segment_code"], month, r["available_on"], system)
+        x = features(index, r["bank_code"], r["segment_code"], month, r["available_on"], system, macro)
         if x is None:
             continue
         y = 100 * (float(r["target_ratio_residual"]) - float(r["ratio_residual"]))
@@ -264,20 +269,26 @@ def choose_and_fit(moments_by_month, train_months, horizon):
     return best, fit(all_m, a, best), a
 
 
-def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, unscored=False):
+def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, unscored=False,
+                    macro=None, fits=None, forced_penalties=None):
     """Ridge and carry-forward pairs by decision date for one configuration.
 
     With use_system, the two system-wide changes are added to the features.
     `decisions` restricts the dates (default: every decision month); each date is fit independently.
     `unscored` also forecasts origins whose target is not yet observed (see baseline.scored_pairs).
+    `macro` (from macro.feature_function) appends the two macroeconomic features, and a
+    `fits` list receives (date, penalty, coefficients) for every fitted date.
+    `forced_penalties` ({date: penalty}) replaces the tuned penalty on those dates and refits with it
+    on the same training months: a diagnostic, not a forecast anyone could have made.
     """
     horizon = lag + TARGETS[target]
     table, _ = build(rows, lag, horizon)
     system = system_changes(table) if use_system else None
-    index, pairs_by_month = training_pairs(table, horizon, panel, system)
+    index, pairs_by_month = training_pairs(table, horizon, panel, system, macro)
     moments_by_month = {}
     for month, pairs in pairs_by_month.items():
-        m = Moments(len(FEATURES) + 1 + (len(SYSTEM_FEATURES) if use_system else 0))
+        m = Moments(len(FEATURES) + 1 + (len(SYSTEM_FEATURES) if use_system else 0)
+                    + (MACRO_SIZE if macro is not None else 0))
         m.add_month(pairs)
         moments_by_month[month] = m
     ridge_by_date, carry_by_date, penalties, fallbacks, short_history = {}, {}, [], 0, 0
@@ -286,6 +297,11 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
         train, _ = split(table, d, lag)
         train_months = {month_index(r["month_end"]) for r in train}
         penalty, beta, a = choose_and_fit(moments_by_month, train_months, horizon)
+        if forced_penalties is not None and d in forced_penalties and beta is not None:
+            penalty = forced_penalties[d]
+            all_m = total(moments_by_month, sorted(m for m in train_months if m in moments_by_month))
+            a = standardizer(all_m)
+            beta = fit(all_m, a, penalty)
         if beta is None:
             short_history += 1
         else:
@@ -295,7 +311,7 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
         ridge = []
         for p in carry:
             x = features(index, p["bank_code"], SEGMENT_CODES[p["segment"]],
-                         month_index(p["origin_month_end"]), as_of, system)
+                         month_index(p["origin_month_end"]), as_of, system, macro)
             change = 0.0
             if x is None:
                 fallbacks += 1
@@ -308,6 +324,8 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
         ridge_by_date[d], carry_by_date[d] = ridge, carry
         if beta is not None:
             last = (d, penalty, beta)
+            if fits is not None:
+                fits.append((d, penalty, beta))
     return ridge_by_date, carry_by_date, penalties, fallbacks, short_history, last
 
 

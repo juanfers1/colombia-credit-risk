@@ -1,0 +1,2039 @@
+{
+  "models": [
+    "carry_forward",
+    "ridge_system",
+    "ridge_macro"
+  ],
+  "primary_target": "forecast_3m",
+  "features": [
+    "ratio_pp",
+    "change_1m_pp",
+    "change_3m_pp",
+    "change_6m_pp",
+    "ratio_3m_plus_pp",
+    "gross_growth_3m",
+    "gross_growth_12m",
+    "log_gross",
+    "empresarial",
+    "pymes",
+    "system_change_1m_pp",
+    "system_change_3m_pp",
+    "policy_rate_change_3m_pp",
+    "ise_growth_yoy_pct"
+  ],
+  "macro_features": [
+    "policy_rate_change_3m_pp",
+    "ise_growth_yoy_pct"
+  ],
+  "window": [
+    "2021-09-30",
+    "2022-02-28"
+  ],
+  "error_sign": "prediction minus outcome, percentage points",
+  "improvement_rule": "mean per-date exposure MSE difference against ridge_system below zero at lag 3 on the full panel and at one other lag on the full panel",
+  "improves": true,
+  "results": [
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 7100,
+      "rmse_equal_pp": 4.830921,
+      "rmse_exposure_pp": 1.231087,
+      "portfolio_rmse_pp": 0.42128,
+      "portfolio_mean_error_pp": 0.0229,
+      "underprediction_rate": 0.415352,
+      "mean_shortfall_equal_pp": 0.92994,
+      "mean_shortfall_exposure_pp": 0.354628,
+      "exposure_mse_pp2": 1.515575,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.414275,
+        "exposure_mse_from_denominator_pp2": 0.265325,
+        "exposure_mse_from_interaction_pp2": -0.164025
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 7100,
+      "rmse_equal_pp": 4.894476,
+      "rmse_exposure_pp": 1.23122,
+      "portfolio_rmse_pp": 0.427576,
+      "portfolio_mean_error_pp": 0.071964,
+      "underprediction_rate": 0.389859,
+      "mean_shortfall_equal_pp": 0.923118,
+      "mean_shortfall_exposure_pp": 0.334753,
+      "exposure_mse_pp2": 1.515901,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.411293,
+        "exposure_mse_from_denominator_pp2": 0.26124,
+        "exposure_mse_from_interaction_pp2": -0.156632
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 7100,
+      "rmse_equal_pp": 4.86611,
+      "rmse_exposure_pp": 1.231284,
+      "portfolio_rmse_pp": 0.410174,
+      "portfolio_mean_error_pp": 0.013439,
+      "underprediction_rate": 0.440704,
+      "mean_shortfall_equal_pp": 0.898636,
+      "mean_shortfall_exposure_pp": 0.353169,
+      "exposure_mse_pp2": 1.516061,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.414769,
+        "exposure_mse_from_denominator_pp2": 0.251786,
+        "exposure_mse_from_interaction_pp2": -0.150493
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.64655,
+      "rmse_exposure_pp": 1.205296,
+      "portfolio_rmse_pp": 0.421491,
+      "portfolio_mean_error_pp": 0.025562,
+      "underprediction_rate": 0.437433,
+      "mean_shortfall_equal_pp": 0.60879,
+      "mean_shortfall_exposure_pp": 0.351049,
+      "exposure_mse_pp2": 1.452738,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.363825,
+        "exposure_mse_from_denominator_pp2": 0.202866,
+        "exposure_mse_from_interaction_pp2": -0.113953
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.651017,
+      "rmse_exposure_pp": 1.20456,
+      "portfolio_rmse_pp": 0.428525,
+      "portfolio_mean_error_pp": 0.075252,
+      "underprediction_rate": 0.405789,
+      "mean_shortfall_equal_pp": 0.585741,
+      "mean_shortfall_exposure_pp": 0.329919,
+      "exposure_mse_pp2": 1.450966,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.359171,
+        "exposure_mse_from_denominator_pp2": 0.198859,
+        "exposure_mse_from_interaction_pp2": -0.107065
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.689022,
+      "rmse_exposure_pp": 1.20627,
+      "portfolio_rmse_pp": 0.411806,
+      "portfolio_mean_error_pp": 0.016386,
+      "underprediction_rate": 0.464042,
+      "mean_shortfall_equal_pp": 0.598476,
+      "mean_shortfall_exposure_pp": 0.349371,
+      "exposure_mse_pp2": 1.455086,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.364806,
+        "exposure_mse_from_denominator_pp2": 0.190019,
+        "exposure_mse_from_interaction_pp2": -0.09974
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 7085,
+      "rmse_equal_pp": 5.24164,
+      "rmse_exposure_pp": 1.327672,
+      "portfolio_rmse_pp": 0.455246,
+      "portfolio_mean_error_pp": 0.034768,
+      "underprediction_rate": 0.410727,
+      "mean_shortfall_equal_pp": 1.033445,
+      "mean_shortfall_exposure_pp": 0.383971,
+      "exposure_mse_pp2": 1.762714,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.637404,
+        "exposure_mse_from_denominator_pp2": 0.337773,
+        "exposure_mse_from_interaction_pp2": -0.212463
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 7085,
+      "rmse_equal_pp": 5.317471,
+      "rmse_exposure_pp": 1.337022,
+      "portfolio_rmse_pp": 0.477789,
+      "portfolio_mean_error_pp": 0.090326,
+      "underprediction_rate": 0.384474,
+      "mean_shortfall_equal_pp": 1.031353,
+      "mean_shortfall_exposure_pp": 0.362957,
+      "exposure_mse_pp2": 1.787628,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.656986,
+        "exposure_mse_from_denominator_pp2": 0.335957,
+        "exposure_mse_from_interaction_pp2": -0.205315
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 7085,
+      "rmse_equal_pp": 5.286662,
+      "rmse_exposure_pp": 1.328632,
+      "portfolio_rmse_pp": 0.43747,
+      "portfolio_mean_error_pp": 0.015346,
+      "underprediction_rate": 0.433592,
+      "mean_shortfall_equal_pp": 1.010839,
+      "mean_shortfall_exposure_pp": 0.387402,
+      "exposure_mse_pp2": 1.765263,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.637856,
+        "exposure_mse_from_denominator_pp2": 0.31371,
+        "exposure_mse_from_interaction_pp2": -0.186304
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.721072,
+      "rmse_exposure_pp": 1.295457,
+      "portfolio_rmse_pp": 0.45247,
+      "portfolio_mean_error_pp": 0.041186,
+      "underprediction_rate": 0.429702,
+      "mean_shortfall_equal_pp": 0.652561,
+      "mean_shortfall_exposure_pp": 0.377793,
+      "exposure_mse_pp2": 1.678208,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.557068,
+        "exposure_mse_from_denominator_pp2": 0.24218,
+        "exposure_mse_from_interaction_pp2": -0.121039
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.734826,
+      "rmse_exposure_pp": 1.305696,
+      "portfolio_rmse_pp": 0.48416,
+      "portfolio_mean_error_pp": 0.093272,
+      "underprediction_rate": 0.398777,
+      "mean_shortfall_equal_pp": 0.632763,
+      "mean_shortfall_exposure_pp": 0.359175,
+      "exposure_mse_pp2": 1.704842,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.57715,
+        "exposure_mse_from_denominator_pp2": 0.24245,
+        "exposure_mse_from_interaction_pp2": -0.114757
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.780615,
+      "rmse_exposure_pp": 1.298464,
+      "portfolio_rmse_pp": 0.439097,
+      "portfolio_mean_error_pp": 0.018893,
+      "underprediction_rate": 0.451816,
+      "mean_shortfall_equal_pp": 0.647971,
+      "mean_shortfall_exposure_pp": 0.382803,
+      "exposure_mse_pp2": 1.686008,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.566966,
+        "exposure_mse_from_denominator_pp2": 0.229418,
+        "exposure_mse_from_interaction_pp2": -0.110377
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 7072,
+      "rmse_equal_pp": 5.592566,
+      "rmse_exposure_pp": 1.436345,
+      "portfolio_rmse_pp": 0.498991,
+      "portfolio_mean_error_pp": 0.052385,
+      "underprediction_rate": 0.402998,
+      "mean_shortfall_equal_pp": 1.134534,
+      "mean_shortfall_exposure_pp": 0.414634,
+      "exposure_mse_pp2": 2.063087,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.917146,
+        "exposure_mse_from_denominator_pp2": 0.406597,
+        "exposure_mse_from_interaction_pp2": -0.260656
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 7072,
+      "rmse_equal_pp": 5.674445,
+      "rmse_exposure_pp": 1.452575,
+      "portfolio_rmse_pp": 0.544201,
+      "portfolio_mean_error_pp": 0.095605,
+      "underprediction_rate": 0.392534,
+      "mean_shortfall_equal_pp": 1.13853,
+      "mean_shortfall_exposure_pp": 0.4031,
+      "exposure_mse_pp2": 2.109974,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.954161,
+        "exposure_mse_from_denominator_pp2": 0.404568,
+        "exposure_mse_from_interaction_pp2": -0.248754
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 7072,
+      "rmse_equal_pp": 5.628959,
+      "rmse_exposure_pp": 1.431588,
+      "portfolio_rmse_pp": 0.491779,
+      "portfolio_mean_error_pp": 0.016701,
+      "underprediction_rate": 0.434955,
+      "mean_shortfall_equal_pp": 1.115278,
+      "mean_shortfall_exposure_pp": 0.424215,
+      "exposure_mse_pp2": 2.049443,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.907012,
+        "exposure_mse_from_denominator_pp2": 0.388855,
+        "exposure_mse_from_interaction_pp2": -0.246425
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.909419,
+      "rmse_exposure_pp": 1.401807,
+      "portfolio_rmse_pp": 0.503113,
+      "portfolio_mean_error_pp": 0.061137,
+      "underprediction_rate": 0.419094,
+      "mean_shortfall_equal_pp": 0.699124,
+      "mean_shortfall_exposure_pp": 0.40744,
+      "exposure_mse_pp2": 1.965063,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.813254,
+        "exposure_mse_from_denominator_pp2": 0.281946,
+        "exposure_mse_from_interaction_pp2": -0.130137
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.916642,
+      "rmse_exposure_pp": 1.417514,
+      "portfolio_rmse_pp": 0.547733,
+      "portfolio_mean_error_pp": 0.099245,
+      "underprediction_rate": 0.406508,
+      "mean_shortfall_equal_pp": 0.690434,
+      "mean_shortfall_exposure_pp": 0.398341,
+      "exposure_mse_pp2": 2.009346,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.849003,
+        "exposure_mse_from_denominator_pp2": 0.281313,
+        "exposure_mse_from_interaction_pp2": -0.120969
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "carry_forward",
+      "decision_dates": 103,
+      "pairs": 5562,
+      "rmse_equal_pp": 2.943095,
+      "rmse_exposure_pp": 1.396841,
+      "portfolio_rmse_pp": 0.493195,
+      "portfolio_mean_error_pp": 0.020887,
+      "underprediction_rate": 0.453794,
+      "mean_shortfall_equal_pp": 0.702045,
+      "mean_shortfall_exposure_pp": 0.418828,
+      "exposure_mse_pp2": 1.951165,
+      "overdue_component": {
+        "exposure_mse_from_numerator_pp2": 1.804549,
+        "exposure_mse_from_denominator_pp2": 0.270551,
+        "exposure_mse_from_interaction_pp2": -0.123936
+      }
+    }
+  ],
+  "paired": [
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.000327,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.446602,
+        "share_of_dates_tied": 0.165049
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.010134,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.412371,
+        "share_of_dates_tied": 0.175258
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.000486,
+        "median_exposure_mse_difference_pp2": -0.002901,
+        "share_of_dates_first_better": 0.514563,
+        "share_of_dates_tied": 0.223301
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.000226,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.494845,
+        "share_of_dates_tied": 0.237113
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.00016,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.456311,
+        "share_of_dates_tied": 0.242718
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.009909,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.484536,
+        "share_of_dates_tied": 0.257732
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.001773,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.427184,
+        "share_of_dates_tied": 0.15534
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.012038,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.391753,
+        "share_of_dates_tied": 0.164948
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.002348,
+        "median_exposure_mse_difference_pp2": -0.003394,
+        "share_of_dates_first_better": 0.524272,
+        "share_of_dates_tied": 0.213592
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.001761,
+        "median_exposure_mse_difference_pp2": -0.003394,
+        "share_of_dates_first_better": 0.505155,
+        "share_of_dates_tied": 0.226804
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.004121,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.456311,
+        "share_of_dates_tied": 0.252427
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.013799,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.484536,
+        "share_of_dates_tied": 0.268041
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.024914,
+        "median_exposure_mse_difference_pp2": -0.001074,
+        "share_of_dates_first_better": 0.514563,
+        "share_of_dates_tied": 0.184466
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.006727,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.484536,
+        "share_of_dates_tied": 0.195876
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.002549,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.495146,
+        "share_of_dates_tied": 0.262136
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.001384,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.463918,
+        "share_of_dates_tied": 0.278351
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.022365,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.38835,
+        "share_of_dates_tied": 0.271845
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.005343,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.412371,
+        "share_of_dates_tied": 0.28866
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.026634,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.495146,
+        "share_of_dates_tied": 0.194175
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.009259,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.463918,
+        "share_of_dates_tied": 0.206186
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.007799,
+        "median_exposure_mse_difference_pp2": -8e-05,
+        "share_of_dates_first_better": 0.504854,
+        "share_of_dates_tied": 0.262136
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.006987,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.474227,
+        "share_of_dates_tied": 0.278351
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.018835,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.407767,
+        "share_of_dates_tied": 0.271845
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.002272,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.43299,
+        "share_of_dates_tied": 0.28866
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.046887,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.466019,
+        "share_of_dates_tied": 0.23301
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.026032,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.43299,
+        "share_of_dates_tied": 0.247423
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.013644,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.456311,
+        "share_of_dates_tied": 0.291262
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.015226,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.43299,
+        "share_of_dates_tied": 0.309278
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.060531,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.320388,
+        "share_of_dates_tied": 0.359223
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.041258,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.329897,
+        "share_of_dates_tied": 0.381443
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "ridge_system",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": -0.044283,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.466019,
+        "share_of_dates_tied": 0.223301
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": -0.024293,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.443299,
+        "share_of_dates_tied": 0.237113
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "ridge_macro",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.013899,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.485437,
+        "share_of_dates_tied": 0.281553
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.015486,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.453608,
+        "share_of_dates_tied": 0.298969
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "model": "ridge_system",
+      "against": "carry_forward",
+      "all_dates": {
+        "dates": 103,
+        "mean_exposure_mse_difference_pp2": 0.058181,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.320388,
+        "share_of_dates_tied": 0.349515
+      },
+      "outside_window": {
+        "dates": 97,
+        "mean_exposure_mse_difference_pp2": 0.039779,
+        "median_exposure_mse_difference_pp2": 0.0,
+        "share_of_dates_first_better": 0.329897,
+        "share_of_dates_tied": 0.371134
+      }
+    }
+  ],
+  "window_2021_2022": [
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.581022,
+            "portfolio_error_pp": 0.403899
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.754374,
+            "portfolio_error_pp": 0.553713
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.583922,
+            "portfolio_error_pp": 0.401787
+          },
+          "macro_minus_system_pp2": -0.173352
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.675109,
+            "portfolio_error_pp": -0.122898
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.839622,
+            "portfolio_error_pp": 0.050774
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.677219,
+            "portfolio_error_pp": -0.125052
+          },
+          "macro_minus_system_pp2": -0.164513
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.49756,
+            "portfolio_error_pp": 0.090824
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.825642,
+            "portfolio_error_pp": 0.310215
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.497015,
+            "portfolio_error_pp": 0.090505
+          },
+          "macro_minus_system_pp2": -0.328082
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.834751,
+            "portfolio_error_pp": 0.565407
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.924251,
+            "portfolio_error_pp": 0.706673
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.876091,
+            "portfolio_error_pp": 0.583228
+          },
+          "macro_minus_system_pp2": -0.0895
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 1.044158,
+            "portfolio_error_pp": 0.634441
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.244534,
+            "portfolio_error_pp": 0.822366
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 1.050136,
+            "portfolio_error_pp": 0.637121
+          },
+          "macro_minus_system_pp2": -0.200376
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.554595,
+            "portfolio_error_pp": 0.288257
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.615446,
+            "portfolio_error_pp": 0.437484
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.574791,
+            "portfolio_error_pp": 0.295578
+          },
+          "macro_minus_system_pp2": -0.060851
+        }
+      ],
+      "summed_macro_minus_system_pp2": -1.016674,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.581353
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.674803
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.498071
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.874778
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.050862
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.581745
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.016674,
+        "recovered_by_penalty_alone_pp2": 0.942256,
+        "share_recovered": 0.926802
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.558862,
+            "portfolio_error_pp": 0.399623
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.736204,
+            "portfolio_error_pp": 0.55006
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.561764,
+            "portfolio_error_pp": 0.397461
+          },
+          "macro_minus_system_pp2": -0.177342
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.673258,
+            "portfolio_error_pp": -0.127094
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.827327,
+            "portfolio_error_pp": 0.045771
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.675542,
+            "portfolio_error_pp": -0.129315
+          },
+          "macro_minus_system_pp2": -0.154069
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.482106,
+            "portfolio_error_pp": 0.089234
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.789897,
+            "portfolio_error_pp": 0.308701
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.481728,
+            "portfolio_error_pp": 0.088872
+          },
+          "macro_minus_system_pp2": -0.307791
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.833656,
+            "portfolio_error_pp": 0.568256
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.911226,
+            "portfolio_error_pp": 0.709146
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.87693,
+            "portfolio_error_pp": 0.586152
+          },
+          "macro_minus_system_pp2": -0.07757
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.99237,
+            "portfolio_error_pp": 0.635657
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.191664,
+            "portfolio_error_pp": 0.824971
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.998176,
+            "portfolio_error_pp": 0.638302
+          },
+          "macro_minus_system_pp2": -0.199294
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.47594,
+            "portfolio_error_pp": 0.29146
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.544978,
+            "portfolio_error_pp": 0.440225
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.493075,
+            "portfolio_error_pp": 0.29843
+          },
+          "macro_minus_system_pp2": -0.069038
+        }
+      ],
+      "summed_macro_minus_system_pp2": -0.985104,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.559201
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.672939
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.482611
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.874116
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.999106
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.503461
+          }
+        ],
+        "macro_gain_over_system_pp2": 0.985103,
+        "recovered_by_penalty_alone_pp2": 0.909861,
+        "share_recovered": 0.92362
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.561314,
+            "portfolio_error_pp": 0.378293
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.90333,
+            "portfolio_error_pp": 0.611502
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.563969,
+            "portfolio_error_pp": 0.374882
+          },
+          "macro_minus_system_pp2": -0.342016
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.623214,
+            "portfolio_error_pp": -0.023693
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.879753,
+            "portfolio_error_pp": 0.200952
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.627058,
+            "portfolio_error_pp": -0.026118
+          },
+          "macro_minus_system_pp2": -0.256539
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.74231,
+            "portfolio_error_pp": 0.150297
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.107911,
+            "portfolio_error_pp": 0.366006
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.742955,
+            "portfolio_error_pp": 0.149317
+          },
+          "macro_minus_system_pp2": -0.365601
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.601327,
+            "portfolio_error_pp": 0.482922
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.968397,
+            "portfolio_error_pp": 0.748313
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.603448,
+            "portfolio_error_pp": 0.483766
+          },
+          "macro_minus_system_pp2": -0.36707
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 1.079253,
+            "portfolio_error_pp": 0.63797
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.367664,
+            "portfolio_error_pp": 0.887718
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 1.147416,
+            "portfolio_error_pp": 0.671881
+          },
+          "macro_minus_system_pp2": -0.288411
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.844045,
+            "portfolio_error_pp": 0.5738
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.138025,
+            "portfolio_error_pp": 0.822332
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.894927,
+            "portfolio_error_pp": 0.598409
+          },
+          "macro_minus_system_pp2": -0.29398
+        }
+      ],
+      "summed_macro_minus_system_pp2": -1.913617,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.561139
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.623199
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.742936
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.605112
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.153161
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.90102
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.913617,
+        "recovered_by_penalty_alone_pp2": 1.778513,
+        "share_recovered": 0.929399
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.536922,
+            "portfolio_error_pp": 0.373816
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.876074,
+            "portfolio_error_pp": 0.607818
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.539592,
+            "portfolio_error_pp": 0.370355
+          },
+          "macro_minus_system_pp2": -0.339152
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.603736,
+            "portfolio_error_pp": -0.028948
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.846988,
+            "portfolio_error_pp": 0.195752
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.607808,
+            "portfolio_error_pp": -0.031396
+          },
+          "macro_minus_system_pp2": -0.243252
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.7308,
+            "portfolio_error_pp": 0.149871
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.0608,
+            "portfolio_error_pp": 0.36457
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.731786,
+            "portfolio_error_pp": 0.148862
+          },
+          "macro_minus_system_pp2": -0.33
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.60047,
+            "portfolio_error_pp": 0.483498
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.953817,
+            "portfolio_error_pp": 0.748821
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.602705,
+            "portfolio_error_pp": 0.484323
+          },
+          "macro_minus_system_pp2": -0.353347
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 1.014228,
+            "portfolio_error_pp": 0.639148
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.302012,
+            "portfolio_error_pp": 0.888622
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 1.080346,
+            "portfolio_error_pp": 0.673445
+          },
+          "macro_minus_system_pp2": -0.287784
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.786267,
+            "portfolio_error_pp": 0.57434
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.077892,
+            "portfolio_error_pp": 0.823959
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.835762,
+            "portfolio_error_pp": 0.599004
+          },
+          "macro_minus_system_pp2": -0.291625
+        }
+      ],
+      "summed_macro_minus_system_pp2": -1.84516,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.536774
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.603715
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.731436
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.604292
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.088914
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.843749
+          }
+        ],
+        "macro_gain_over_system_pp2": 1.845162,
+        "recovered_by_penalty_alone_pp2": 1.708703,
+        "share_recovered": 0.926045
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 1.334039,
+            "portfolio_error_pp": 0.644864
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.336564,
+            "portfolio_error_pp": 0.758749
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 1.34027,
+            "portfolio_error_pp": 0.641651
+          },
+          "macro_minus_system_pp2": -0.002525
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.67237,
+            "portfolio_error_pp": -0.046752
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.024881,
+            "portfolio_error_pp": 0.26273
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.67797,
+            "portfolio_error_pp": -0.050986
+          },
+          "macro_minus_system_pp2": -0.352511
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.716481,
+            "portfolio_error_pp": 0.250114
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.269187,
+            "portfolio_error_pp": 0.528802
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.718405,
+            "portfolio_error_pp": 0.247655
+          },
+          "macro_minus_system_pp2": -0.552706
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.644195,
+            "portfolio_error_pp": 0.54762
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.197041,
+            "portfolio_error_pp": 0.826956
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.644138,
+            "portfolio_error_pp": 0.546976
+          },
+          "macro_minus_system_pp2": -0.552846
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.881711,
+            "portfolio_error_pp": 0.570429
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.377575,
+            "portfolio_error_pp": 0.896862
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.88669,
+            "portfolio_error_pp": 0.572731
+          },
+          "macro_minus_system_pp2": -0.495864
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.937701,
+            "portfolio_error_pp": 0.612006
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.285544,
+            "portfolio_error_pp": 0.893665
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.99061,
+            "portfolio_error_pp": 0.632515
+          },
+          "macro_minus_system_pp2": -0.347843
+        }
+      ],
+      "summed_macro_minus_system_pp2": -2.304295,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.333097
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.672398
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.71691
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.647675
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.88855
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.99697
+          }
+        ],
+        "macro_gain_over_system_pp2": 2.304295,
+        "recovered_by_penalty_alone_pp2": 2.235192,
+        "share_recovered": 0.970011
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "dates": [
+        {
+          "decision_date": "2021-09-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 1.309741,
+            "portfolio_error_pp": 0.645242
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.294951,
+            "portfolio_error_pp": 0.758695
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 1.316701,
+            "portfolio_error_pp": 0.642066
+          },
+          "macro_minus_system_pp2": 0.01479
+        },
+        {
+          "decision_date": "2021-10-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.649482,
+            "portfolio_error_pp": -0.052172
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 0.97858,
+            "portfolio_error_pp": 0.256514
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.655373,
+            "portfolio_error_pp": -0.056422
+          },
+          "macro_minus_system_pp2": -0.329098
+        },
+        {
+          "decision_date": "2021-11-30",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.703336,
+            "portfolio_error_pp": 0.248132
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.208699,
+            "portfolio_error_pp": 0.52637
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.705919,
+            "portfolio_error_pp": 0.245684
+          },
+          "macro_minus_system_pp2": -0.505363
+        },
+        {
+          "decision_date": "2021-12-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.640619,
+            "portfolio_error_pp": 0.549418
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.172854,
+            "portfolio_error_pp": 0.827363
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.640731,
+            "portfolio_error_pp": 0.548778
+          },
+          "macro_minus_system_pp2": -0.532235
+        },
+        {
+          "decision_date": "2022-01-31",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.8005,
+            "portfolio_error_pp": 0.569557
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.308172,
+            "portfolio_error_pp": 0.895591
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.804907,
+            "portfolio_error_pp": 0.571888
+          },
+          "macro_minus_system_pp2": -0.507672
+        },
+        {
+          "decision_date": "2022-02-28",
+          "ridge_macro": {
+            "exposure_mse_pp2": 0.865561,
+            "portfolio_error_pp": 0.612444
+          },
+          "ridge_system": {
+            "exposure_mse_pp2": 1.2107,
+            "portfolio_error_pp": 0.893819
+          },
+          "carry_forward": {
+            "exposure_mse_pp2": 0.916188,
+            "portfolio_error_pp": 0.633483
+          },
+          "macro_minus_system_pp2": -0.345139
+        }
+      ],
+      "summed_macro_minus_system_pp2": -2.204717,
+      "penalty_diagnostic": {
+        "note": "diagnostic: ridge_system refit with ridge_macro's selected penalties, which no forecaster tuning ridge_system alone would have chosen",
+        "dates": [
+          {
+            "decision_date": "2021-09-30",
+            "ridge_system_penalty": 1.0,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 1.308864
+          },
+          {
+            "decision_date": "2021-10-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.649509
+          },
+          {
+            "decision_date": "2021-11-30",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.70379
+          },
+          {
+            "decision_date": "2021-12-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.644175
+          },
+          {
+            "decision_date": "2022-01-31",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 100.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.80741
+          },
+          {
+            "decision_date": "2022-02-28",
+            "ridge_system_penalty": 0.0001,
+            "ridge_macro_penalty": 10.0,
+            "ridge_system_at_macro_penalty_mse_pp2": 0.925628
+          }
+        ],
+        "macro_gain_over_system_pp2": 2.204716,
+        "recovered_by_penalty_alone_pp2": 2.134579,
+        "share_recovered": 0.968188
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "full",
+      "fallback_pairs": 162,
+      "dates_with_too_little_history": 11,
+      "penalties": {
+        "ridge_macro": {
+          "0.0001": 5,
+          "0.01": 1,
+          "0.1": 9,
+          "1.0": 25,
+          "10.0": 28,
+          "100.0": 12,
+          "carry_forward": 12
+        },
+        "ridge_system": {
+          "0.0001": 11,
+          "0.01": 1,
+          "0.1": 14,
+          "1.0": 15,
+          "10.0": 34,
+          "100.0": 3,
+          "carry_forward": 14
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 80,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 80,
+          "dates_with_expected_sign": 80
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.0001,
+        "standardized_coefficients": {
+          "intercept": 0.075878,
+          "ratio_pp": -0.603555,
+          "change_1m_pp": -0.11648,
+          "change_3m_pp": -0.058532,
+          "change_6m_pp": 0.00218,
+          "ratio_3m_plus_pp": 0.030999,
+          "gross_growth_3m": -0.070424,
+          "gross_growth_12m": -0.045139,
+          "log_gross": -0.009657,
+          "empresarial": 0.164841,
+          "pymes": 0.464728,
+          "system_change_1m_pp": -0.043881,
+          "system_change_3m_pp": 0.105354,
+          "policy_rate_change_3m_pp": -0.104053,
+          "ise_growth_yoy_pct": -0.083686
+        }
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 2,
+      "panel": "balanced",
+      "fallback_pairs": 0,
+      "dates_with_too_little_history": 11,
+      "penalties": {
+        "ridge_macro": {
+          "0.0001": 5,
+          "0.001": 1,
+          "0.1": 9,
+          "1.0": 26,
+          "10.0": 27,
+          "100.0": 13,
+          "carry_forward": 11
+        },
+        "ridge_system": {
+          "0.0001": 9,
+          "0.01": 1,
+          "0.1": 15,
+          "1.0": 18,
+          "10.0": 33,
+          "100.0": 1,
+          "carry_forward": 15
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 81,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 81,
+          "dates_with_expected_sign": 81
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.0001,
+        "standardized_coefficients": {
+          "intercept": 0.072983,
+          "ratio_pp": -0.608159,
+          "change_1m_pp": -0.118276,
+          "change_3m_pp": -0.063466,
+          "change_6m_pp": -0.00114,
+          "ratio_3m_plus_pp": 0.018779,
+          "gross_growth_3m": -0.068435,
+          "gross_growth_12m": -0.041501,
+          "log_gross": 0.001612,
+          "empresarial": 0.175238,
+          "pymes": 0.482019,
+          "system_change_1m_pp": -0.042918,
+          "system_change_3m_pp": 0.106527,
+          "policy_rate_change_3m_pp": -0.107706,
+          "ise_growth_yoy_pct": -0.082235
+        }
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "full",
+      "fallback_pairs": 159,
+      "dates_with_too_little_history": 14,
+      "penalties": {
+        "ridge_macro": {
+          "0.1": 11,
+          "1.0": 29,
+          "10.0": 24,
+          "100.0": 12,
+          "carry_forward": 13
+        },
+        "ridge_system": {
+          "0.0001": 8,
+          "0.01": 1,
+          "0.1": 14,
+          "1.0": 24,
+          "10.0": 20,
+          "100.0": 8,
+          "carry_forward": 14
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 76,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 76,
+          "dates_with_expected_sign": 69
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.1,
+        "standardized_coefficients": {
+          "intercept": 0.088124,
+          "ratio_pp": -0.27905,
+          "change_1m_pp": -0.115473,
+          "change_3m_pp": -0.042616,
+          "change_6m_pp": -0.055082,
+          "ratio_3m_plus_pp": -0.227383,
+          "gross_growth_3m": -0.076072,
+          "gross_growth_12m": -0.042985,
+          "log_gross": -0.035822,
+          "empresarial": 0.11864,
+          "pymes": 0.361223,
+          "system_change_1m_pp": 0.035186,
+          "system_change_3m_pp": 0.053904,
+          "policy_rate_change_3m_pp": -0.126636,
+          "ise_growth_yoy_pct": -0.077491
+        }
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 3,
+      "panel": "balanced",
+      "fallback_pairs": 0,
+      "dates_with_too_little_history": 14,
+      "penalties": {
+        "ridge_macro": {
+          "0.0001": 1,
+          "0.1": 12,
+          "1.0": 28,
+          "10.0": 25,
+          "100.0": 10,
+          "carry_forward": 13
+        },
+        "ridge_system": {
+          "0.0001": 8,
+          "0.01": 1,
+          "0.1": 14,
+          "1.0": 22,
+          "10.0": 23,
+          "100.0": 7,
+          "carry_forward": 14
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 76,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 76,
+          "dates_with_expected_sign": 70
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.1,
+        "standardized_coefficients": {
+          "intercept": 0.084797,
+          "ratio_pp": -0.284201,
+          "change_1m_pp": -0.116812,
+          "change_3m_pp": -0.046837,
+          "change_6m_pp": -0.058051,
+          "ratio_3m_plus_pp": -0.235435,
+          "gross_growth_3m": -0.07447,
+          "gross_growth_12m": -0.039816,
+          "log_gross": -0.023614,
+          "empresarial": 0.126913,
+          "pymes": 0.373878,
+          "system_change_1m_pp": 0.036017,
+          "system_change_3m_pp": 0.055296,
+          "policy_rate_change_3m_pp": -0.128574,
+          "ise_growth_yoy_pct": -0.076788
+        }
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "full",
+      "fallback_pairs": 157,
+      "dates_with_too_little_history": 17,
+      "penalties": {
+        "ridge_macro": {
+          "0.1": 13,
+          "1.0": 21,
+          "10.0": 20,
+          "100.0": 19,
+          "carry_forward": 13
+        },
+        "ridge_system": {
+          "0.0001": 6,
+          "0.1": 14,
+          "1.0": 21,
+          "10.0": 19,
+          "100.0": 6,
+          "carry_forward": 20
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 73,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 73,
+          "dates_with_expected_sign": 64
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.1,
+        "standardized_coefficients": {
+          "intercept": 0.111324,
+          "ratio_pp": -0.316363,
+          "change_1m_pp": -0.071469,
+          "change_3m_pp": -0.058236,
+          "change_6m_pp": -0.062026,
+          "ratio_3m_plus_pp": -0.271082,
+          "gross_growth_3m": -0.076274,
+          "gross_growth_12m": -0.049669,
+          "log_gross": -0.038614,
+          "empresarial": 0.137556,
+          "pymes": 0.419657,
+          "system_change_1m_pp": -0.004609,
+          "system_change_3m_pp": 0.048538,
+          "policy_rate_change_3m_pp": -0.164801,
+          "ise_growth_yoy_pct": -0.082108
+        }
+      }
+    },
+    {
+      "target": "forecast_3m",
+      "lag_months": 4,
+      "panel": "balanced",
+      "fallback_pairs": 0,
+      "dates_with_too_little_history": 17,
+      "penalties": {
+        "ridge_macro": {
+          "0.1": 13,
+          "1.0": 20,
+          "10.0": 22,
+          "100.0": 19,
+          "carry_forward": 12
+        },
+        "ridge_system": {
+          "0.0001": 6,
+          "0.1": 14,
+          "1.0": 20,
+          "10.0": 19,
+          "100.0": 8,
+          "carry_forward": 19
+        }
+      },
+      "coefficient_signs": {
+        "policy_rate_change_3m_pp": {
+          "expected_sign": 1,
+          "fitted_dates": 74,
+          "dates_with_expected_sign": 0
+        },
+        "ise_growth_yoy_pct": {
+          "expected_sign": -1,
+          "fitted_dates": 74,
+          "dates_with_expected_sign": 65
+        }
+      },
+      "last_fit": {
+        "decision_date": "2026-06-30",
+        "penalty": 0.1,
+        "standardized_coefficients": {
+          "intercept": 0.107235,
+          "ratio_pp": -0.323012,
+          "change_1m_pp": -0.072235,
+          "change_3m_pp": -0.062336,
+          "change_6m_pp": -0.064244,
+          "ratio_3m_plus_pp": -0.279216,
+          "gross_growth_3m": -0.075391,
+          "gross_growth_12m": -0.04601,
+          "log_gross": -0.023624,
+          "empresarial": 0.147243,
+          "pymes": 0.433884,
+          "system_change_1m_pp": -0.00371,
+          "system_change_3m_pp": 0.049808,
+          "policy_rate_change_3m_pp": -0.16618,
+          "ise_growth_yoy_pct": -0.081583
+        }
+      }
+    }
+  ],
+  "snapshot_sha256": "a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c"
+}
