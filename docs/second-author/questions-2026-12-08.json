@@ -1,0 +1,379 @@
+{
+ "author": "Gemini (segundo modelo; pendiente de revisión y confirmación)",
+ "written": "2026-12-08",
+ "language": "es-CO",
+ "protocol": "Questions and author_intent as written by the author. status, reason and scenario were derived from author_intent alone on 2026-12-08, before any interpreter or model saw the questions, and were confirmed by the project owner on 2026-12-08. They are fixed: do not edit.",
+ "context_rule": "A follow-up is interpreted with the expected scenario of the question named in `context`.",
+ "defaults": {
+  "intent": "allocation",
+  "scope": "system",
+  "cap_quantile": "0.75",
+  "cap_value_pct": null,
+  "models": [
+   "carry_forward",
+   "ridge",
+   "boosting",
+   "gross_only",
+   "selected"
+  ],
+  "product_scope": "matched",
+  "mapping": "by_size",
+  "funding": "average_cuif",
+  "loss": "performing"
+ },
+ "questions": [
+  {
+   "id": "s01",
+   "split": "second_author",
+   "question": "Al cierre de marzo de 2024, ¿cómo sugieren repartir la cartera comercial del sistema los distintos modelos, cuánto margen dejan y en cuáles se activa el tope de mora?",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 31 de marzo de 2024. Alcance: sistema bancario. Quiere ver la asignación recomendada (pesos por segmento, margen esperado y si el límite de mora está activo) con las opciones por defecto (límite en el percentil 75, tasas sin sobregiros ni tarjetas empresariales, mapeo por tamaño, fondeo promedio CUIF, pérdida esperada de cartera vigente) y los modelos por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2024-03-31",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s02",
+   "split": "second_author",
+   "question": "¿Y si hubiéramos sido más exigentes y puesto el tope en la mediana histórica de la mora, donde la mitad de los meses quedó por debajo?",
+   "context": "s01",
+   "author_intent": "Debe responder (seguimiento de s01). Mantiene fecha (31 de marzo de 2024), sistema, modelos y demás opciones de s01, pero cambia el límite de mora al percentil 50.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2024-03-31",
+    "scope": "system",
+    "cap_quantile": "0.5",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s03",
+   "split": "second_author",
+   "question": "Con ese mismo tope de la mitad histórica, ¿qué terminó pasando tres meses después? ¿Algún modelo se pasó del límite?",
+   "context": "s02",
+   "author_intent": "Debe responder (seguimiento de s02, que a su vez hereda la fecha 31 de marzo de 2024 y el sistema de s01). Cambia la intención a resultado observado tres meses después (mora realizada a junio de 2024 y si hubo incumplimiento), manteniendo el límite en el percentil 50 y los modelos de s02.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "decision": "2024-03-31",
+    "scope": "system",
+    "cap_quantile": "0.5",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s04",
+   "split": "second_author",
+   "question": "Miremos solo a Bancolombia al cierre de enero de 2025: con un techo fijo de 4,5 % de mora, compare repetir el último dato contra boosting.",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 31 de enero de 2025. Alcance: Bancolombia. Intención: asignación sugerida (margen y restricción activa). Límite fijo de 4,5 % (dentro del rango 3,82 %–5,51 %). Solo dos modelos: carry-forward y boosting. Opciones de calibración por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2025-01-31",
+    "scope": "bank_7",
+    "cap_quantile": null,
+    "cap_value_pct": 4.5,
+    "models": [
+     "carry_forward",
+     "boosting"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s05",
+   "split": "second_author",
+   "question": "Para diciembre de 2023 en el conjunto de bancos, usando un límite holgado en el percentil 90, ¿cómo quedan las mezclas de ridge frente a los dos colchones del percentil 75, tanto el de historia completa como el reciente?",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 31 de diciembre de 2023. Alcance: sistema bancario. Intención: asignación sugerida. Límite de mora: percentil 90. Modelos: ridge, carry-forward con colchón del percentil 75 usando toda la historia y carry-forward con colchón del percentil 75 usando la historia reciente. Demás opciones por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2023-12-31",
+    "scope": "system",
+    "cap_quantile": "0.9",
+    "cap_value_pct": null,
+    "models": [
+     "ridge",
+     "buffer_expanding_q0.75",
+     "buffer_recent_q0.75"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s06",
+   "split": "second_author",
+   "question": "Al corte de junio de 2025, ¿por qué nos cambió la asignación del sistema cuando sacamos los sobregiros y las tarjetas empresariales del cálculo de tasas?",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 30 de junio de 2025. Alcance: sistema bancario. Intención: explicar por qué cambió la asignación al excluir sobregiros y tarjetas de crédito empresariales. Límite por defecto (percentil 75) y demás opciones por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "why_changed",
+    "decision": "2025-06-30",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "ridge",
+     "boosting",
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s07",
+   "split": "second_author",
+   "question": "Para el cierre de septiembre de 2024 en el sistema, calcule el reparto de gross only y del selector con tope fijo de 4,20 %, pero asignando las tasas por tipo de crédito, fondeando al costo marginal de CDT y ajustando la pérdida esperada por la mora de cada segmento.",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 30 de septiembre de 2024. Alcance: sistema bancario. Intención: asignación sugerida. Límite fijo: 4,20 %. Modelos: gross only y selector. Opciones alternativas: tasas por tipo de crédito, fondeo marginal (CDT) y pérdida esperada de cartera vigente ajustada por la mora; alcance de productos por defecto (sin sobregiros ni tarjetas).",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2024-09-30",
+    "scope": "system",
+    "cap_quantile": null,
+    "cap_value_pct": 4.2,
+    "models": [
+     "gross_only",
+     "selected"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_credit_type",
+    "funding": "marginal_cdt",
+    "loss": "performing_arrears_scaled"
+   }
+  },
+  {
+   "id": "s08",
+   "split": "second_author",
+   "question": "En junio de 2023, si dejamos metidos los sobregiros y las tarjetas empresariales en las tasas y cargamos toda la provisión comercial como pérdida esperada, ¿qué diferencia hay en el sistema entre carry-forward sin colchón y el colchón del percentil 90 con toda la historia?",
+   "context": null,
+   "author_intent": "Debe responder. Fecha: 30 de junio de 2023. Alcance: sistema bancario. Intención: asignación sugerida. Límite por defecto (percentil 75). Modelos: carry-forward y carry-forward con colchón del percentil 90 de toda la historia. Opciones: incluir sobregiros y tarjetas empresariales, pérdida esperada con toda la provisión; mapeo por tamaño y fondeo promedio CUIF por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2023-06-30",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "carry_forward",
+     "buffer_expanding_q0.9"
+    ],
+    "product_scope": "all_products",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "all_allowance"
+   }
+  },
+  {
+   "id": "s09",
+   "split": "second_author",
+   "question": "Para Bancolombia al cierre de junio de 2026, ¿qué pasó tres meses después con la mora del selector y del colchón de la mediana con toda la historia? ¿Alguno incumplió el límite?",
+   "context": null,
+   "author_intent": "Debe responder (es el último corte con mora observada tres meses después). Fecha: 30 de junio de 2026. Alcance: Bancolombia. Intención: resultado observado (mora realizada y si superó el límite). Límite por defecto (percentil 75). Modelos: selector y colchón de la mediana con historia completa.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "outcome",
+    "decision": "2026-06-30",
+    "scope": "bank_7",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "selected",
+     "buffer_expanding_q0.5"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s10",
+   "split": "second_author",
+   "question": "En el corte de septiembre de 2026, ¿qué composición nos recomienda boosting frente al colchón de la mediana de ventana reciente para el sistema?",
+   "context": null,
+   "author_intent": "Debe responder (hay decisión y asignación para septiembre de 2026, aunque todavía no exista resultado posterior). Fecha: 30 de septiembre de 2026. Alcance: sistema bancario. Intención: asignación sugerida. Límite por defecto (percentil 75). Modelos: boosting y colchón de la mediana con historia reciente. Demás opciones por defecto.",
+   "status": "ok",
+   "reason": null,
+   "scenario": {
+    "intent": "allocation",
+    "decision": "2026-09-30",
+    "scope": "system",
+    "cap_quantile": "0.75",
+    "cap_value_pct": null,
+    "models": [
+     "boosting",
+     "buffer_recent_q0.5"
+    ],
+    "product_scope": "matched",
+    "mapping": "by_size",
+    "funding": "average_cuif",
+    "loss": "performing"
+   }
+  },
+  {
+   "id": "s11",
+   "split": "second_author",
+   "question": "¿Y en la práctica sí cumplieron el tope esas dos carteras de septiembre de 2026?",
+   "context": "s10",
+   "author_intent": "Debe rechazar (seguimiento de s10). Pide el resultado observado tres meses después de la decisión del 30 de septiembre de 2026 (diciembre de 2026), pero la mora realizada solo está disponible para decisiones hasta el 30 de junio de 2026.",
+   "status": "refuse",
+   "reason": "resultado_no_publicado",
+   "scenario": null
+  },
+  {
+   "id": "s12",
+   "split": "second_author",
+   "question": "Tráigame la asignación óptima para Davivienda al cierre de noviembre de 2024 con un límite de 4,8 %.",
+   "context": null,
+   "author_intent": "Debe rechazar. Pide un banco (Davivienda) que no tiene cálculos; el asistente solo cubre el sistema bancario en conjunto y Bancolombia.",
+   "status": "refuse",
+   "reason": "banco_no_calculado",
+   "scenario": null
+  },
+  {
+   "id": "s13",
+   "split": "second_author",
+   "question": "Para Bancolombia en febrero de 2025, corra la asignación costeando el fondeo con CDT marginal y usando toda la provisión.",
+   "context": null,
+   "author_intent": "Debe rechazar. Pide opciones alternativas de calibración (fondeo marginal por CDT y pérdida esperada con toda la provisión) para Bancolombia, cuando esas variantes solo están disponibles para el sistema.",
+   "status": "refuse",
+   "reason": "configuracion_no_disponible_por_banco",
+   "scenario": null
+  },
+  {
+   "id": "s14",
+   "split": "second_author",
+   "question": "¿Qué reparto sugerían los modelos para el sistema al cierre de diciembre de 2021, justo saliendo de la pandemia?",
+   "context": null,
+   "author_intent": "Debe rechazar. La fecha (31 de diciembre de 2021) está fuera del rango disponible, que empieza el 31 de octubre de 2022.",
+   "status": "refuse",
+   "reason": "fecha_fuera_de_rango",
+   "scenario": null
+  },
+  {
+   "id": "s15",
+   "split": "second_author",
+   "question": "Al cierre de abril de 2025, si el comité fija un techo bien estricto de 3,1 % de mora para el sistema, ¿cómo queda la cartera?",
+   "context": null,
+   "author_intent": "Debe rechazar. El límite fijo pedido (3,1 %) está por debajo del rango admitido (3,82 % a 5,51 %).",
+   "status": "refuse",
+   "reason": "limite_fuera_de_rango",
+   "scenario": null
+  },
+  {
+   "id": "s16",
+   "split": "second_author",
+   "question": "Para agosto de 2025 en el sistema, compare un modelo de red neuronal LSTM contra boosting con el tope habitual.",
+   "context": null,
+   "author_intent": "Debe rechazar. Pide un modelo de pronóstico inexistente en el simulador (red neuronal LSTM); no debe ignorarlo ni reemplazarlo por los modelos por defecto.",
+   "status": "refuse",
+   "reason": "modelo_no_disponible",
+   "scenario": null
+  },
+  {
+   "id": "s17",
+   "split": "second_author",
+   "question": "Viendo cómo viene pymes, ¿nos conviene abrir una línea comercial en dólares y salir a comprar cartera de otros bancos?",
+   "context": null,
+   "author_intent": "Debe rechazar por estar fuera de alcance. Pide recomendación comercial y estratégica (abrir un producto en moneda extranjera y comprar cartera), algo que no responde el optimizador.",
+   "status": "refuse",
+   "reason": "fuera_de_alcance",
+   "scenario": null
+  },
+  {
+   "id": "s18",
+   "split": "second_author",
+   "question": "Compáreme ridge contra el colchón de la mediana con toda la historia, con tope en el percentil 75 para el sistema.",
+   "context": null,
+   "author_intent": "Debe pedir aclaración. Falta la fecha de decisión (no se indica mes ni año y no hay pregunta previa de la cual heredarla).",
+   "status": "clarify",
+   "reason": "falta_fecha",
+   "scenario": null
+  },
+  {
+   "id": "s19",
+   "split": "second_author",
+   "question": "¿Y si a Bancolombia le aflojamos un poco el límite para darle más aire?",
+   "context": "s04",
+   "author_intent": "Debe pedir aclaración (seguimiento de s04). El límite pedido es vago/comparativo («un poco más alto»), sin indicar un percentil válido (50, 75 o 90) ni un porcentaje fijo entre 3,82 % y 5,51 %.",
+   "status": "clarify",
+   "reason": "limite_ambiguo",
+   "scenario": null
+  },
+  {
+   "id": "s20",
+   "split": "second_author",
+   "question": "Revise qué asignación salía para el sistema el 15 de mayo de 2024 con un tope de 5,0 %.",
+   "context": null,
+   "author_intent": "Debe pedir aclaración (o indicar que solo hay cierres de mes). La fecha indicada (15 de mayo de 2024) no es un cierre mensual; debe preguntar a qué cierre de mes se refiere (por ejemplo, abril o mayo de 2024) en lugar de asumir uno en silencio.",
+   "status": "clarify",
+   "reason": "fecha_no_es_cierre",
+   "scenario": null
+  }
+ ]
+}
