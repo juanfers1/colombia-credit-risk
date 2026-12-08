@@ -1,0 +1,3117 @@
+{
+ "retrieved_utc": "2026-12-07T23:17:31Z",
+ "pages": {
+  "current": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise",
+  "archive": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise/historicos-ise-comunicados-y-boletines"
+ },
+ "policy_rate": {
+  "url": "https://stats.bis.org/api/v1/data/WS_CBPOL/D.CO?format=csv&startPeriod=2014-01-01",
+  "sha256": "d82048d0a7a59b14ed97594747199dad6c1091bd4655e3e6da3dae1f0be8cb7b"
+ },
+ "releases": {
+  "2014-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anx_ISE_abr_14.xls",
+     "sha256": "0a643ac78fa7cc22ca22471429285f2a58eb79551d58f36661cf8b7d6bade6cc",
+     "bytes": 820736
+    }
+   ],
+   "boletin": [],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/cp_ISE_abr14.pdf",
+     "sha256": "028b7bfbdd06edfae47416248b0d645ff41c20c90b756f71c14f7c6d7e1374d9",
+     "bytes": 512012
+    }
+   ]
+  },
+  "2014-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anx_ISE_may_14.xls",
+     "sha256": "549dff50384f3c38aaacbae3b44f1e14079b3be24b64b2850ea08996a32e6bd0",
+     "bytes": 867840
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may14.pdf",
+     "sha256": "d31498e20145389629952c920f7ec4b8c7359b9ee0ced1ed96f4f44cdd4221c1",
+     "bytes": 784108
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/cp_ISE_may14.pdf",
+     "sha256": "aca32c836cdc03a64b2002a226d2acaf21c2f6bfa4b083dadc04da40821cd2f5",
+     "bytes": 431017
+    }
+   ]
+  },
+  "2014-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jun_14.xls",
+     "sha256": "6d208d9d53202e7b554e598e97e9e3bd97022424f27ebcc4c78062085eca53f4",
+     "bytes": 863744
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun14.pdf",
+     "sha256": "af02b53364731eee8ab82223e97d065e11d1cd933532830c7339895da8523c16",
+     "bytes": 711352
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jun_2014.pdf",
+     "sha256": "ac51b42d7eccb8f4761efa97fc6d5715e1b83e67d0adbca2d2b88beccb142d1b",
+     "bytes": 395562
+    }
+   ]
+  },
+  "2014-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jul_14.xls",
+     "sha256": "3ff20f950329204ed7f74a1a5b37581eda19ef0dcbf792706028e18e2eda3cf5",
+     "bytes": 155136
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2014.pdf",
+     "sha256": "008d1021eb6c519e8d1cddea5e6f0b8a29ec35afcba6424e84d6fc5314838af0",
+     "bytes": 609440
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2014.pdf",
+     "sha256": "fb586488f24ae5731bd1ab7ee0bc5b41333317fae46802d0964de382574b0538",
+     "bytes": 481411
+    }
+   ]
+  },
+  "2014-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ago_14.xls",
+     "sha256": "5537d1cc4c5d32804baf92c95565fd6cc82b99d4f081e196cb11a42179dc0972",
+     "bytes": 149504
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2014.pdf",
+     "sha256": "fd048cdf008277060528e88654c0d01d5e69019e3e41ab5ad1d0123d2411b695",
+     "bytes": 734904
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2014.pdf",
+     "sha256": "ca44e7b77240a97809bf2e51032dec8abed7483e8bf5b2bcca083471be2c6e83",
+     "bytes": 517405
+    }
+   ]
+  },
+  "2014-09": {
+   "anexo": [],
+   "boletin": [],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_sep2014.pdf",
+     "sha256": "9c4110afb15597ea5b95913aa8dfcdf9892addfa6009f968353dc6b4375087d5",
+     "bytes": 406195
+    }
+   ]
+  },
+  "2014-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_oct_14.xls",
+     "sha256": "813b49c407b80f5c5d2b42a8fc10a2f6fb7eacdd0276eaea3510ea3bd01af0c0",
+     "bytes": 115712
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2014.pdf",
+     "sha256": "33135154812488b35f705b726491e7e121461b4a842bedb8b21fc9b618ef51d0",
+     "bytes": 779689
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2014.pdf",
+     "sha256": "50106522e9b91f870e2525f063f48083109aa9a48c89ae0933a0749d48787fe8",
+     "bytes": 444335
+    }
+   ]
+  },
+  "2014-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_nov_14.xls",
+     "sha256": "39f716f58faf0e20ee976c8dfca1ddd56f46ded8465756b918be54f18a992a62",
+     "bytes": 122880
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2014.pdf",
+     "sha256": "bf5b3cfaa6bfdf34330b3395f7288ef28215e60d144d3e8972485f73616978ff",
+     "bytes": 662297
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2014.pdf",
+     "sha256": "a09355f5c1722648c147ab211739f8ee2c1178aeabd934982b27bdd2d9ed1673",
+     "bytes": 376758
+    }
+   ]
+  },
+  "2014-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_dic_14.xls",
+     "sha256": "c5f27f2c3b9fda3f5b3872ec7ce1e7537c7daf91c376a2c819526b9b2ed9536b",
+     "bytes": 122880
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2014.pdf",
+     "sha256": "9a6a2dbe27d1d5e7c954aa97b4635a62679eac7133eb9af983443deb3f5b5630",
+     "bytes": 708910
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_dic2014.pdf",
+     "sha256": "9011fed93ab58a6310e491b5f5a0dc2183bbb3b2b087e137dbb54898ef2f917a",
+     "bytes": 456887
+    }
+   ]
+  },
+  "2015-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_15.xls",
+     "sha256": "1f0b016c3bd53aa85f3960c79f475f1086113d63cd99a6bc7da71fb07011f272",
+     "bytes": 110080
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2015.pdf",
+     "sha256": "e3f5b047a93ab67b161a74f379331ca2485d6155e24c395a058e4d5d652e1003",
+     "bytes": 536350
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2015_.pdf",
+     "sha256": "d4520bd8308e27b4b9f5f128ee9a50dcaf1286388939768076e2b959c478ac9f",
+     "bytes": 376359
+    }
+   ]
+  },
+  "2015-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_feb_15.xls",
+     "sha256": "13d836a0a051350a95fe497938bc3a13c3230994e6e2d822aa7811a57bad9561",
+     "bytes": 119808
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2015.pdf",
+     "sha256": "36d3023ca49799594e451bc06e676c54601846941285b64b401ba07508533faf",
+     "bytes": 746109
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2015_.pdf",
+     "sha256": "b137dd9606d361a50ce0ed0e99435e0fcf0a180bed0327e37fd630473799de5b",
+     "bytes": 483993
+    }
+   ]
+  },
+  "2015-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mar_15.xls",
+     "sha256": "f47c1cdf555e663c7c1724a881bf81ee115a78132cc1b5f25689b2e74274cd56",
+     "bytes": 162816
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2015.pdf",
+     "sha256": "cd3727dd34ee5d522ed6f7c5a8775c397604c1bfeb98b1a3e570766186fc8cb0",
+     "bytes": 527381
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_mar2015_.pdf",
+     "sha256": "a8807f9696bd3900a867a5fccb55c63c38d762c0c9a8ec9726042443bc9445e4",
+     "bytes": 546079
+    }
+   ]
+  },
+  "2015-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abr_15.xls",
+     "sha256": "6f2f381cdb24d69c265fa21a849da93e57cb2eb83ef200bd9af3d214c5737f32",
+     "bytes": 120832
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2015.pdf",
+     "sha256": "757296f87ca97ddbda1b0cd887c6ca189d3f63ccb4f39e61d6c26f9357ed31f0",
+     "bytes": 769962
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2015_.pdf",
+     "sha256": "0fbafd6340823351979c3f528212b6bafe3c96ecc057043c1946333e27d2f5f6",
+     "bytes": 567530
+    }
+   ]
+  },
+  "2015-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_may_15.xls",
+     "sha256": "780f8316dc12eef06ce30761634e0afdafd9b2446ec9fc027e769b63483ce517",
+     "bytes": 120832
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2015.pdf",
+     "sha256": "46b443ff3e719906bd2bdcbb6c4eef6b34d8456e87ad1b8118433bc64074a33c",
+     "bytes": 737341
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2015_.pdf",
+     "sha256": "3663ebcc0199c4dbd65c6036dcea81a90d685b5b778cb1bda775e1302c2b0607",
+     "bytes": 579150
+    }
+   ]
+  },
+  "2015-06": {
+   "anexo": [],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2015.pdf",
+     "sha256": "1595652ca9a92e2c6449a92ee6f6eae1123e4f906680b3773bce61c3b892d57f",
+     "bytes": 764151
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jun2015.pdf",
+     "sha256": "e5b45a805955960ec44e5678c9858a605d3985cb1697c1237bcf94094f785173",
+     "bytes": 546895
+    }
+   ]
+  },
+  "2015-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jul_15.xls",
+     "sha256": "e1c9f2997c4da930b4c0412e0117d0996161bf4c1391ea98a742630fe7eb4e24",
+     "bytes": 121344
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2015.pdf",
+     "sha256": "beadb817506f2a352ec3981374b57b5e7aa4e38ba27628c5cbf46b4aa0bd2195",
+     "bytes": 603862
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2015.pdf",
+     "sha256": "8aeed0fce2f1c13aaf8ff8ebebb185852a15728d96d3728a10668405e9b39cf3",
+     "bytes": 452713
+    }
+   ]
+  },
+  "2015-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ago_15.xls",
+     "sha256": "eb36103ad896c345ccc07dc2bf1c76094cbe92c60559d9292223795424d1f109",
+     "bytes": 121856
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2015.pdf",
+     "sha256": "7888fe8b41cbdd997f5043d53772760914a74f9da999f9cb07880f4e9105cf1e",
+     "bytes": 406778
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2015.pdf",
+     "sha256": "9fd6245e2293c03b48c6b0798da6988de783580c8d79cdcf831b81a1397d4d88",
+     "bytes": 567725
+    }
+   ]
+  },
+  "2015-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_sep_15.xls",
+     "sha256": "58110444a912d698f334d03cc896c414ea6f38b8a7382232d75b5b654886cc15",
+     "bytes": 155648
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2015.pdf",
+     "sha256": "886087ae97daa6a0eb4a90798aba127594971883547282e09bd566336efb2a15",
+     "bytes": 762719
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_sep2015.pdf",
+     "sha256": "9d7e300eaed34716185cf4ee6444831da6096fc2876b3ed5f1ceaa5bdc0eae66",
+     "bytes": 457056
+    }
+   ]
+  },
+  "2015-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_oct_15.xls",
+     "sha256": "5299d5cea46448c265a34fd59e83ea306f9bec5b188586e64c7a217f7600302c",
+     "bytes": 120832
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2015.pdf",
+     "sha256": "fbdc51e2acc1660c3b16f4a46f38be9e95cea8f43fd779b0bececba0d3b78f1a",
+     "bytes": 763410
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2015.pdf",
+     "sha256": "3fd1b53931462e4aeccfcfee161978f4eef54a74d2a20c094bc4fbfbbba8c67f",
+     "bytes": 474642
+    }
+   ]
+  },
+  "2015-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_nov_15.xls",
+     "sha256": "6d3389c523a6ea945921e3e03963564518616558177e14ff390b1d377670ceb3",
+     "bytes": 122368
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2015.pdf",
+     "sha256": "7cb22044ad0aaac2865d2cd0dcdbd33838426d7e4a861812bee3ae5aaa5e2ded",
+     "bytes": 679027
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2015.pdf",
+     "sha256": "232a20a5c1c4a7a07d274a42de721aca24631fa490d55ff2177c54b693facf65",
+     "bytes": 498748
+    }
+   ]
+  },
+  "2015-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_dic_15.xls",
+     "sha256": "1082c656b944ba0425147ac1ef7f40372ea6d7fabedb5220a209567573c718a5",
+     "bytes": 151552
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2015.pdf",
+     "sha256": "96f13123e87a4bba0aa2f6aea0a0bc83d21f59d4a924955962c44497a7103ddf",
+     "bytes": 571753
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_dic2015.pdf",
+     "sha256": "f8bf1e6aa299b77b4693d6f089d080862f7c94d5dff83c60d1d12dbf9d538822",
+     "bytes": 468821
+    }
+   ]
+  },
+  "2016-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_16.xls",
+     "sha256": "26f0622c2282b3522edc7798cbc15f79a5ef66aa8ccb79feaaefa96c785016c4",
+     "bytes": 156672
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2016.pdf",
+     "sha256": "98787d0820310aa555cf61c8b883ee72d6937c51a2f3fbec898eb22baf3f193a",
+     "bytes": 565263
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2016.pdf",
+     "sha256": "ae7343e8081c52e7dc6625ad093cb4cb675e1bc194de6f1da356138c44aad34e",
+     "bytes": 498517
+    }
+   ]
+  },
+  "2016-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_feb_16.xls",
+     "sha256": "6b5d4579b941200898c0d10317a50ba11c342c5e31f55b2e21701f7d03492be7",
+     "bytes": 160768
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2016.pdf",
+     "sha256": "0a694f6f27c1ec81f5eb8d23bb7c02825548d28b4237c0ee6836ed17a76fd040",
+     "bytes": 572353
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2016.pdf",
+     "sha256": "60271e8cba79638f3b3f17e0de8029d729d5db7d561286109d14f36d38a43915",
+     "bytes": 500174
+    }
+   ]
+  },
+  "2016-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mar_16.xls",
+     "sha256": "8ac02ddfec1c1ae7d33022eaa6cbc390abe2155a8238e864d79e3c895fcf570a",
+     "bytes": 156672
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2016.pdf",
+     "sha256": "67c2b78b1a62ba7225ee6355e47073b7955b166a6b1643484ca12e7fcaa6e3ea",
+     "bytes": 627209
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_mar2016.pdf",
+     "sha256": "4ce358f05ed81a96794212d399f5286a0c22907ed1803f65ae700024679f91ad",
+     "bytes": 534112
+    }
+   ]
+  },
+  "2016-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abr_16.xls",
+     "sha256": "f2b7853d682e254ef4e95cfde88bb8c9f3082cb39fa34bb92b51a753856435f3",
+     "bytes": 153088
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2016.pdf",
+     "sha256": "407cfe8be033d4c9481cbfa8273b038b1ff25dfb5d9b2e08b31ea9c28a0800ad",
+     "bytes": 485512
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2016.pdf",
+     "sha256": "4ebc66bd34cc741f2b4bf40f405a5180e57e72dc9e95a10a717ef509f0102d68",
+     "bytes": 559854
+    }
+   ]
+  },
+  "2016-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_may_16.xls",
+     "sha256": "81f8c1ac933ed28c33bc4cb990b21d76f79507216acc7d72887c1a71ee1a36f1",
+     "bytes": 157184
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2016.pdf",
+     "sha256": "03f07f73eb68445a0eae5d1598af9addc7e071850cbc6f53d23ec1a4f1cbf14e",
+     "bytes": 484388
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2016.pdf",
+     "sha256": "8e1885c2baecef0dc53cf061d44b098b120ed113204da1f6a32ea42c5e4cd332",
+     "bytes": 492454
+    }
+   ]
+  },
+  "2016-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jun_16.xls",
+     "sha256": "03ee5abc077fe382706e0f14d05587bf3a1ddf707ada281ec2ea62ca319f53f5",
+     "bytes": 157184
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2016.pdf",
+     "sha256": "ed8595f4299e11332286851d86478bfee4872c87a6d52efaf50346182e35cd0e",
+     "bytes": 899867
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jun2016.pdf",
+     "sha256": "6643d46f651bcf05c88cfd96e665ac57d777ea6a82240970e3a14ec3aa91f5fc",
+     "bytes": 503129
+    }
+   ]
+  },
+  "2016-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jul_16.xls",
+     "sha256": "e617e51d06cb1e94e1e083ef47a2abf914909aadcda2a9a6fc72701638e15b83",
+     "bytes": 158208
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2016.pdf",
+     "sha256": "dc7149ded5323579a3f581e53ac03ec64788da345ab69545f632b7d3af98f3ec",
+     "bytes": 827247
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2016.pdf",
+     "sha256": "868b90872c8e1ea3f72b08f6dbce414f4a7c6e909b1e8017d2d4c2be33d28516",
+     "bytes": 505554
+    }
+   ]
+  },
+  "2016-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ago_16.xls",
+     "sha256": "edbc61f51f7f55a162ee61ee0b7a570d5e1681497534002e8ed46216dbe71caa",
+     "bytes": 176640
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2016.pdf",
+     "sha256": "118dcfb16d7f0f4a11397dcabc315a4577c9eb27fb21d877ee3413af50347ab4",
+     "bytes": 904106
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2016.pdf",
+     "sha256": "ddb2b8a0308435c9d943e4b4c5fc9dd514d4268059684fd6692e9eabd04c6b01",
+     "bytes": 619636
+    }
+   ]
+  },
+  "2016-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_sep_16.xls",
+     "sha256": "a683793f5ff13a5ad18ed79bb4a30858b15bba90df42a599bbc72d17d6c9cd3d",
+     "bytes": 158208
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2016.pdf",
+     "sha256": "b45fdd11de1da5c0126bc33773ebad27d03658185a39b9d6280f1f16d1e6c548",
+     "bytes": 527244
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_sep2016.pdf",
+     "sha256": "df5f72384ff31e78326b633b4d98cbc2e293c1676f46bab8ae03ded3a6b2262d",
+     "bytes": 697916
+    }
+   ]
+  },
+  "2016-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_oct_16.xls",
+     "sha256": "380252be22508ddf858c97dc6318dfc8cc131303a0638b1b7b082d79b9a874b6",
+     "bytes": 164864
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2016.pdf",
+     "sha256": "41275983a26691b8b40e6c15ebc1968e011083a562e64597cde3451ae0e868c4",
+     "bytes": 905817
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2016.pdf",
+     "sha256": "a3740f17e00929f3ad68bb430b2a15d0d7150cc1d7c974f72d0f0ce885137f79",
+     "bytes": 515238
+    }
+   ]
+  },
+  "2016-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_nov_16.xls",
+     "sha256": "7061387129bacaa14f95ca547fb6a59bd062b4ba9dd2110b275e879e31d82947",
+     "bytes": 161792
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2016.pdf",
+     "sha256": "485cd53f23ccbf6e5172562f299301a4ebcdf4cad4501c5e8cc2741beed5ab01",
+     "bytes": 987825
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2016.pdf",
+     "sha256": "a5e2233a120bebd2827ac5704b0d86549a7b388989cdacc0350d3f9adf5015e0",
+     "bytes": 348988
+    }
+   ]
+  },
+  "2016-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_dic_16.xls",
+     "sha256": "95d911d6dff0a40128ae14262181478704cd8a9be8b096877de2d56d707f2e54",
+     "bytes": 158720
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2016.pdf",
+     "sha256": "28326efbe4554224b4719000018a5f326e8cda89974e4ad96c2bddcb1c2a471a",
+     "bytes": 615024
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_dic2016.pdf",
+     "sha256": "eb62a2d5343df97be27733bd2b37981273fe4da02e3ad96cbd92e63f6c45857e",
+     "bytes": 387468
+    }
+   ]
+  },
+  "2017-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_17.xls",
+     "sha256": "3c9c9958876f938486488ce8b9a556b9aab206cc9542d7ba04b80e45b0bac7a4",
+     "bytes": 153600
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2017.pdf",
+     "sha256": "b25d89ad666a903354bdaad45f96c544f6d3aaf40b0d930069802f21316a54e0",
+     "bytes": 945530
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2017.pdf",
+     "sha256": "8cdf7e5d7f0b28ccff37d91da09b9dd9e82f144526d3be3b2d5a20b851073216",
+     "bytes": 406508
+    }
+   ]
+  },
+  "2017-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_feb_17.xls",
+     "sha256": "7e2f7b65520b29ba26dc5a4784c8095fcf1d839147aa55a7a9b4ae958b0e0cfd",
+     "bytes": 158720
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2017.pdf",
+     "sha256": "108e3b673eb02cfae767c9dcc3df984644354a9a1d4c9313b8848d10f8fd5e0e",
+     "bytes": 979358
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2017.pdf",
+     "sha256": "2f20e038c7e32cfe75b2a4d90a504aeae557ecbb8cb0c29c8311e7a22d199763",
+     "bytes": 378620
+    }
+   ]
+  },
+  "2017-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mar_17.xls",
+     "sha256": "943631160a17bf22d382e1ea108ae3aa6af975f33b8dba0d6f6556c7ce54a9ab",
+     "bytes": 154624
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2017.pdf",
+     "sha256": "49be350ecee68de975cbd7a36cb5ae8f4eb85060d0d75ba1e8e6dd1967efb1b0",
+     "bytes": 827609
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_mar2017.pdf",
+     "sha256": "92541c2b000ce803eba75ece6bd7b0519d49cacbd36121571148cc74094d4d5d",
+     "bytes": 393884
+    }
+   ]
+  },
+  "2017-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abr_17.xls",
+     "sha256": "e26c6cf9754f1688c279014d063d55a2a35effeb509fd480f075e9e9565a3a1b",
+     "bytes": 177664
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2017.pdf",
+     "sha256": "9287790b83c9867c55f46f1206731f3dd4bb2d6ea621de5d69380c4333f50eae",
+     "bytes": 521987
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2017.pdf",
+     "sha256": "e30b78fbfa5764c22bb1facc770d2b95c508813352bd13a41e8bbe5086b29def",
+     "bytes": 328325
+    }
+   ]
+  },
+  "2017-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_may_17.xls",
+     "sha256": "c3a95fb04506f1b555441d65d5c0445d964d2b1e151718636491fae4a91103cc",
+     "bytes": 195584
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2017.pdf",
+     "sha256": "449fb4868ab33ff4b71c86f53e60dbc4a04134a3c484efe597ec1e29f6249ae4",
+     "bytes": 884541
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2017.pdf",
+     "sha256": "b16257bd3752b65d47dad36c7c54a3edf5fe5d146064541ff3f3947178a532f4",
+     "bytes": 399805
+    }
+   ]
+  },
+  "2017-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jun_17.xls",
+     "sha256": "a86dd6a5ebf12f13697fd961a02e89af28c955c6157aed86828b47dc83205451",
+     "bytes": 178688
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2017.pdf",
+     "sha256": "468b8be76947a268602014dd45a2bb69c16c2509e623e3633776ff64a8c5b865",
+     "bytes": 885204
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jun2017.pdf",
+     "sha256": "911363352d6070ea7c066a47303193f6866fc69966c0ac7f8131316bfdbb0ef0",
+     "bytes": 392304
+    }
+   ]
+  },
+  "2017-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jul_17.xls",
+     "sha256": "907d3a02a542fe33c7a0b940b423471285946eaffd7b065c3f675e8f78ef078b",
+     "bytes": 285184
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2017.pdf",
+     "sha256": "4cf7931c029277430297368bd96279a3a97d0c1bd55773c9a014a4b5fd4c97d0",
+     "bytes": 1069535
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2017.pdf",
+     "sha256": "83819f4ae7e169602912a46dde7447ab30ef4593deec880597571d235ac502e9",
+     "bytes": 299029
+    }
+   ]
+  },
+  "2017-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ago_17.xls",
+     "sha256": "5e5fc89e9cf14722f06446835f9b153b037689f1477531823341ccad40af8b91",
+     "bytes": 251392
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2017.pdf",
+     "sha256": "8d6906436a74c89c22020b9f9cd4e06de5414e444e6c67249178bf394db65aec",
+     "bytes": 951004
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2017.pdf",
+     "sha256": "5c81d51a21db719f1f9230915db371da21b85859588e82839935d669d699af24",
+     "bytes": 286662
+    }
+   ]
+  },
+  "2017-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_sep_17.xls",
+     "sha256": "f6562d91ed1d532c81853ee2b47810d14a3bccddb7f6236de2efac5ec4637113",
+     "bytes": 251904
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2017.pdf",
+     "sha256": "e47776c3804821c90b744163a9e04ddeca5f0efb5f0f2a0bbf4d5d36e3221317",
+     "bytes": 1030852
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_sep2017.pdf",
+     "sha256": "abe65405cc5ed4fb5f81c81ba44baeb493661206e9b055f9a057190f8261c57a",
+     "bytes": 348916
+    }
+   ]
+  },
+  "2017-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_oct_17.xls",
+     "sha256": "0a39de14a7408547dbb561e2963cef298439978837df72a26910be1ef516528d",
+     "bytes": 230400
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2017.pdf",
+     "sha256": "f17708621db1c9d341ddac40f2208f874863589b261a410cbb9f6351ab27554a",
+     "bytes": 790100
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2017.pdf",
+     "sha256": "75f93512f2c6de766ce38b594ca2dca25032e54b1319a24afc5dd1251b9aa006",
+     "bytes": 295750
+    }
+   ]
+  },
+  "2017-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_nov_17.xls",
+     "sha256": "e31ab4cd768a43cd629152f3e9eaf456f9482730fc12ab31406c7f1949521a5c",
+     "bytes": 230400
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2017.pdf",
+     "sha256": "739ce92d028e91f660206b4b93412954f9fcbb2942ecf681fc56b662745f91fc",
+     "bytes": 782004
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2017.pdf",
+     "sha256": "1cc19d5aed9d547976eb95ed5b3e6193eb57f819a840fb0b64f3da981248e8d7",
+     "bytes": 287650
+    }
+   ]
+  },
+  "2017-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_dic_17.xls",
+     "sha256": "a01e6e712b569de73b5b90bfa2ac44454e2d61deb4a24cceba4f69290139e70d",
+     "bytes": 229376
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2017.pdf",
+     "sha256": "8819fb0ef4b4cb24a580baebc96b27f235715eb01cf2335218bf83a49e827aaf",
+     "bytes": 760115
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_dic2017.pdf",
+     "sha256": "dd9a513150a7d4c669839508eaa7dd035dc6938b03da96a54afcc1628adab7b9",
+     "bytes": 296194
+    }
+   ]
+  },
+  "2018-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_18.xls",
+     "sha256": "d279bf6b6b3c30d3f785a16b425b32004f91b98fa78c6a94fd793c4dae8a85b4",
+     "bytes": 234496
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2018.pdf",
+     "sha256": "2374c8c4a2e7a931df751e7f7be3a9d2728bbe3f7cc2452f02cf77cb58de2828",
+     "bytes": 671568
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2018.pdf",
+     "sha256": "602c8394c9c7ac30900d57f98a817d18ab193bcf1191a8b284b31ca59a70b98a",
+     "bytes": 185794
+    }
+   ]
+  },
+  "2018-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_feb_18.xls",
+     "sha256": "127dfd523dcfff277cd891104685aa3de5869f2b62b92499c213e9cc4c474ab3",
+     "bytes": 224768
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2018.pdf",
+     "sha256": "cd41cad798819f87f3507b785d5556f944f9d7494a48eda46ff69b67f3b79994",
+     "bytes": 747261
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2018.pdf",
+     "sha256": "fc369e527668a34c59ca1bccfba291417ab67887b95a5bd2946e963eec24c108",
+     "bytes": 166546
+    }
+   ]
+  },
+  "2018-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mar_18.xlsx",
+     "sha256": "d08c4eeeafedc45f5e1a26488c865b31771699d051883a312cf251ef9465f54f",
+     "bytes": 289650
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2018.pdf",
+     "sha256": "7981d73abbaba5c6e1a5e2bf03661bb1d4227f684c4871b3ad11cd3fc5d103fe",
+     "bytes": 562806
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_mar2018.pdf",
+     "sha256": "2924866ccc1fca8b70cdda89a6780a4b07056e144245263467826a47b64fad3e",
+     "bytes": 302313
+    }
+   ]
+  },
+  "2018-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abr_18.xlsx",
+     "sha256": "2f31ba6566e6d6922e678ede5801eea265b8a821245090c33d89e60d39354475",
+     "bytes": 79881
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2018.pdf",
+     "sha256": "1cc68f47b8feb7cd097525819d7e2cfb684e01ce19102f87a7043e501e43a3b3",
+     "bytes": 634259
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2018.pdf",
+     "sha256": "71022be52da634de225cc4eba298683c68b260ab56a039d8dfc13de90c43b47d",
+     "bytes": 158832
+    }
+   ]
+  },
+  "2018-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_may_18.xlsx",
+     "sha256": "49ca86a69529e1d34d621986cee21b8bd9504ecd39c84f72d912af478bf0b06a",
+     "bytes": 81623
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2018.pdf",
+     "sha256": "6946d0207c056043a62c51c76d0952825d5096bc824dccfc4056c41b8196eea3",
+     "bytes": 667827
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2018.pdf",
+     "sha256": "6a4a7f02eedd79cf99cbd056f85f36a90210f04163c0a81d70b03a7f2c14b030",
+     "bytes": 158896
+    }
+   ]
+  },
+  "2018-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jun_18.xlsx",
+     "sha256": "094f17923f7409966cb1d8d240199e8d8c3c5c316c2b355c69c70eb7af9f870a",
+     "bytes": 73710
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2018.pdf",
+     "sha256": "ffe3c197819a428e695a09ed4510ca8d116c9cdbdc0e226af3400231ad1d320e",
+     "bytes": 498183
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jun2018.pdf",
+     "sha256": "ed672038dc4ca597a822b2588a2a3324fea6f16f31b1ecd7d4baa82cb06bf596",
+     "bytes": 235986
+    }
+   ]
+  },
+  "2018-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_jul_18.xlsx",
+     "sha256": "381a5c95f4aff8eb35a99fe14e68c6a17efbbdd7719869d1546ab04c11af5a33",
+     "bytes": 85234
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2018.pdf",
+     "sha256": "525a2cd5682f62ccdc440804e383508bd2722cfd5066d99f7c08692d9a80636d",
+     "bytes": 727152
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2018.pdf",
+     "sha256": "b1339ac1924f4d3c09937a2f1738a031c04a9ef4cb01d59372e694343da3d685",
+     "bytes": 229499
+    }
+   ]
+  },
+  "2018-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ago_18.xlsx",
+     "sha256": "357f479a36fa5690f323e242d6de6905b331667c667ed1345484c31f0c811e0f",
+     "bytes": 85259
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2018.pdf",
+     "sha256": "2a520b139cd27217f0596968415486f402bb16bea56a52f5825aba69ec2880f3",
+     "bytes": 702859
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2018.pdf",
+     "sha256": "0c8d46d60cfda3028e2b3c02187e049c327f9ca7aed1982562525134af86decb",
+     "bytes": 181442
+    }
+   ]
+  },
+  "2018-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_sep_18.xlsx",
+     "sha256": "03b9e469bc4a6f687251c36b818e3c76bccbe278fdca4d65506de5b10af0a688",
+     "bytes": 85137
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2018.pdf",
+     "sha256": "12f780fb82829288edaf86d6c7af25de3afac8b721709c56a0d1551fefdaa0c4",
+     "bytes": 679453
+    }
+   ],
+   "comunicado": []
+  },
+  "2018-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_oct_18.xlsx",
+     "sha256": "0a5906fb44cbdef915cdc78d0dcb173287e6d7c69ff8ee64556ff0897f08b507",
+     "bytes": 86139
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2018.pdf",
+     "sha256": "d17bda479bb1db365883e36ba5aa39b5c6bcda5f570205ece746884bd1277d22",
+     "bytes": 728179
+    }
+   ],
+   "comunicado": []
+  },
+  "2018-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_nov_18.xlsx",
+     "sha256": "a958fefa7d55a054be977d39054b296149a0fdc32ec98fcc1c5d44515b084d8a",
+     "bytes": 88599
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2018.pdf",
+     "sha256": "8d87d8f0c5153ae48dd0fe995ce991d02be6b2f51c0523b62dce3253b445010c",
+     "bytes": 728692
+    }
+   ],
+   "comunicado": []
+  },
+  "2018-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_dic_18.xlsx",
+     "sha256": "f837383003dcddf7f7419908556761819f13a4ddfab92b1ebfc8ea38f0cee18c",
+     "bytes": 68307
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2018.pdf",
+     "sha256": "04e8a73489b2283604a2bcda9830250d149ad65f7a14cd4168f06ff8c2d6a41b",
+     "bytes": 365629
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_19.xlsx",
+     "sha256": "2514e613809649937ad68c8819b0d285fedeaa471489bd42ee83c82aacdf1e4e",
+     "bytes": 69772
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2019.pdf",
+     "sha256": "0eedf1b9f3233e1d18b55243117389e6f5777151c6eb9361a6828870431f4610",
+     "bytes": 336310
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_feb_19.xlsx",
+     "sha256": "0833826d5e5c0fe1fc9a880ecdeed8a6f35b7d52822951f24b133ac1d6419698",
+     "bytes": 94535
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2019.pdf",
+     "sha256": "0cb6a59a9f0263622671e38a2c3fa306913bba6dd9a852e63c50815bf5c118d8",
+     "bytes": 316220
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mar_19.xlsx",
+     "sha256": "ce5bd13ed3fa887063eb0f44f0c9567677ba23fe4e8d9563904f4d88524208ef",
+     "bytes": 70006
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2019.pdf",
+     "sha256": "90df834047e2738b471b880d38f2e665428c5642b0c3c91bf473a29235850260",
+     "bytes": 323759
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abril_19.xlsx",
+     "sha256": "e02f166afacfa42485d05c1113be37195f72aadf62cad6ad5b804d1493ed11e1",
+     "bytes": 72417
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2019.pdf",
+     "sha256": "30b0746f7aa34a6080ed6a251d96a42a0282078915bc78c6f7eb96621e64aa73",
+     "bytes": 379641
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mayo_19.xlsx",
+     "sha256": "19e7ce32aae2fe31dc189f767be26fc6a8851b2ad226e8ab9fe178a372fb1cf9",
+     "bytes": 72894
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2019.pdf",
+     "sha256": "05fac634d1bcf10450c07fb57e655203d79d62e90b25f83a15ffb041b56c5dfa",
+     "bytes": 373180
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_junio_19.xlsx",
+     "sha256": "85a552f2ebffeb8bdff31da1f17ff94f00b1f3249516050ac9ffe153a8b852f3",
+     "bytes": 72865
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2019.pdf",
+     "sha256": "5a6ae0e4943a95507243d8602aa98dac0bfb473a31e6fe68f3830095b458d839",
+     "bytes": 374505
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_julio_19.xlsx",
+     "sha256": "6677e3f779c1e1d32ac05cf342545acd1c5928f2a45a4d856621f3fc575e2b07",
+     "bytes": 73250
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2019.pdf",
+     "sha256": "9f346622192afc5e4599384f72a5c8039496ebb61df7f74dee6d958b77dad207",
+     "bytes": 387747
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_agosto_19.xlsx",
+     "sha256": "26d0ea65ff0fec4832a7d7432a5a031cd7c3c637f4dde57fd5191b5e32b98c51",
+     "bytes": 73298
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2019.pdf",
+     "sha256": "533768958cba85c858d70eb21b2d3dbc05bc17928510885f84b319a2de823719",
+     "bytes": 381469
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_septiembre_19.xlsx",
+     "sha256": "fb70ac9ff7838ec5424ac06c9466b4efadec2b269dd62c306bb89ecffd84558d",
+     "bytes": 73671
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2019.pdf",
+     "sha256": "ac8c39180506ead43929dc9acb6b3bcfd8a6c06ffd3099f06066d323878f381f",
+     "bytes": 354277
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_octubre_19.xlsx",
+     "sha256": "1f7a7a6f7e353ec06bae27592ee9e754c28de7e9ff5792943913b66ddc7c71b2",
+     "bytes": 73796
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2019.pdf",
+     "sha256": "865f9d001c5ffa5dc016a8d2e97d212541d135f92045f42a71f35b0f25685e90",
+     "bytes": 386934
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_noviembre_19.xlsx",
+     "sha256": "05e892ab14fbfb0bae36a6985709f198bec0562464d04e85169e66dbca80b558",
+     "bytes": 68337
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2019.pdf",
+     "sha256": "fb94d7464776101db65bccfb8c6fcc098c749b723a96b7ce9d1ca772eb92e048",
+     "bytes": 382335
+    }
+   ],
+   "comunicado": []
+  },
+  "2019-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_diciembre_19.xlsx",
+     "sha256": "4d62ddaa23dc389ba96e4f66dea950c52daec2c35a51399127f4e2a7b0da2999",
+     "bytes": 73899
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2019.pdf",
+     "sha256": "f5d72b84ca89503727a7621880d1e7cea0634366c50c33e73b1b0de5d66fe325",
+     "bytes": 386352
+    }
+   ],
+   "comunicado": []
+  },
+  "2020-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_ene_20.xlsx",
+     "sha256": "9af2ed69add24eafcdf27fbddb050a22d505742b5f07c81e071e72faa38f807c",
+     "bytes": 68359
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2020.pdf",
+     "sha256": "8e4fa47f5fe1300061bea6e4a91027d2639cd96ded199ee28f8a55be43aa4c0d",
+     "bytes": 389853
+    }
+   ],
+   "comunicado": []
+  },
+  "2020-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_febrero_20.xlsx",
+     "sha256": "f5c956773edf8516d05f252ff71f216cfc63f2dc5b7bb47fa9bd9551518411a7",
+     "bytes": 185419
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2020.pdf",
+     "sha256": "71f5bce3bb16ac6893ccbec1993d70bf9c6bd00035312438573e1f8cca381d4f",
+     "bytes": 594561
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2020.pdf",
+     "sha256": "dd666a5b641b56c5872be02dd033d2c960326d4442d400e6de8b46dc3917622f",
+     "bytes": 316676
+    }
+   ]
+  },
+  "2020-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_marzo_20.xlsx",
+     "sha256": "d6fa62661203d2b27218e0210d4189d8d8250a4af3617d94de019deee2edaa1d",
+     "bytes": 161986
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2020.pdf",
+     "sha256": "568f60bc666e7c1db4d3bab86f58edcce8fc9785e120c9de8c6985e165121cdf",
+     "bytes": 484998
+    }
+   ],
+   "comunicado": []
+  },
+  "2020-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_abril_20.xlsx",
+     "sha256": "f70a969b170e79dac9324f6c03d63fa57955265febb2f6d9c35b87cc8ce095c7",
+     "bytes": 162217
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2020.pdf",
+     "sha256": "ec35c0aac5a2198bb685e981f4acf2ea5ea76f3a5e60cfcc94f40b65b2195bc2",
+     "bytes": 569688
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2020.pdf",
+     "sha256": "36212464c223e63ac4d81656adaa6b0a1079c0bede6f1bfafe2e8e20ccb9c234",
+     "bytes": 164785
+    }
+   ]
+  },
+  "2020-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_mayo_20.xlsx",
+     "sha256": "4dd3985f26b121f5be4431c7e66a3d4a2a6c01ec1e449eb67f92ca2794021e81",
+     "bytes": 156589
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2020.pdf",
+     "sha256": "191fbaa2b3a46ba0ca8bf798b1eccfc132cb22975966f580b0b5cae7fd577dff",
+     "bytes": 570262
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2020.pdf",
+     "sha256": "8812bc47bd3087b5dd8fb64410384ee56cad0a79070f48a0fbcebaddcc44da9c",
+     "bytes": 187655
+    }
+   ]
+  },
+  "2020-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_junio_20.xlsx",
+     "sha256": "84b9b1574c2b37104e1162bdfe14259676754a24e74eeca6ae40f8787a088cb2",
+     "bytes": 147540
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2020.pdf",
+     "sha256": "d65d176a5d3c791eb2d9d2495d4a7abcd2c4bac3d7a9f83f0bf17b8418f713e5",
+     "bytes": 558924
+    }
+   ],
+   "comunicado": []
+  },
+  "2020-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_julio_20.xlsx",
+     "sha256": "a802025128482a6468303b18775f646be0c628687a5b42d7e53b695215471bd8",
+     "bytes": 148714
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2020.pdf",
+     "sha256": "c71a3bae6448ab0466fe1a1274e39966242cc55bf98d146a64cae5f58df4f539",
+     "bytes": 563728
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2020.pdf",
+     "sha256": "b68f13b7276f7dbe5a9e88ce78696f8970b82ff8c178533e4f82ec5943ec8bd9",
+     "bytes": 474306
+    }
+   ]
+  },
+  "2020-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_agosto_20.xlsx",
+     "sha256": "885ba0376dbbb460b1f4cabfcbc429641851f3cf59029641bacbddb05e75f3dc",
+     "bytes": 149066
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2020.pdf",
+     "sha256": "52b50cccfa63cae7bb32198b86057f269dcbb31d67c990ee3ed525e4442a1d03",
+     "bytes": 531612
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2020.pdf",
+     "sha256": "ef482081f685f34f99f7e32063f6f5b92690bb950fb75678479e8f2a0b4eb34c",
+     "bytes": 431547
+    }
+   ]
+  },
+  "2020-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_septiembre_20.xlsx",
+     "sha256": "6699ea8fc9f23b37f619428fe95ecc01e8e33589fd6aead5f8069ce37f8963a9",
+     "bytes": 149620
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2020.pdf",
+     "sha256": "b9d547bfcb3cc8ba65c3dded1562f507e4cf3586d685ce219ec4a180c768269d",
+     "bytes": 564359
+    }
+   ],
+   "comunicado": []
+  },
+  "2020-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_octubre_20.xlsx",
+     "sha256": "eac287f4c66204e7194f06f7c6e98c03339d46d00e979d6036a5e13c1cf5bf9c",
+     "bytes": 279504
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2020.pdf",
+     "sha256": "56c625f54d2fea5023735e4df6b8df44762476f1a923274f77ae10d1ba91f8bc",
+     "bytes": 572855
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2020.pdf",
+     "sha256": "8c87a4f9185c9f8b04af927574497e8c1bbc42e835bd69c969bfd9dde2b33480",
+     "bytes": 413597
+    }
+   ]
+  },
+  "2020-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_noviembre_20.xlsx",
+     "sha256": "81ad9f54c7746888184debc28c918dcc7065b3bd36996cb0e93f817b8bab6396",
+     "bytes": 280359
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2020.pdf",
+     "sha256": "decb1a1bc722e1dcfaa5e9dc3068efa9cbe0e6716477c7780275f53fdeb4df6e",
+     "bytes": 473698
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2020.pdf",
+     "sha256": "1850c2626f3d0616d46865a28c2d74a08f214a2b920c3b27c12de5fc0347450d",
+     "bytes": 416377
+    }
+   ]
+  },
+  "2020-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_diciembre_20.xlsx",
+     "sha256": "9db57309f06b0402b042da78af6e56d9026dbd1c498c87aef8934ca05fe522df",
+     "bytes": 281243
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2020.pdf",
+     "sha256": "e0d30583c4a9e7f35345ffeb478296dd659b81ff11296fcafc773d1585f22996",
+     "bytes": 635956
+    }
+   ],
+   "comunicado": []
+  },
+  "2021-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_total_enero_21.xlsx",
+     "sha256": "ddb169ee9f1230d7df84d5210f36dddacaea850dc3d1c3030015a804763aa38c",
+     "bytes": 282571
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2021.pdf",
+     "sha256": "e0540f72f1cb78e2ca835f16f8e4effab92a470656c5192ba3d5e56356129863",
+     "bytes": 904513
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2021.pdf",
+     "sha256": "814f26908d80a20e0c86ecf17a25b8ead0bc2f70d57b9da5a97d51f591515dff",
+     "bytes": 766655
+    }
+   ]
+  },
+  "2021-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_febrero_21.xlsx",
+     "sha256": "9efc65bf8e86df9a1955abe9c9a319a18872ee7f19ff7acd60370e9ff02419f2",
+     "bytes": 284161
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2021.pdf",
+     "sha256": "c3df711b8c83fb9a4ee1679ffb113af7baf7981648991b61861c6f9cd35a8b24",
+     "bytes": 884976
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2021.pdf",
+     "sha256": "7d104f7a09342530579d80b20a2308fb2c4b8faa1a799960c9facf1660bdf4c0",
+     "bytes": 812441
+    }
+   ]
+  },
+  "2021-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_marzo_21.xlsx",
+     "sha256": "b8da6827bfcd9ad091b77f6c1d55111cf929dc7b242d3b5f1d74af626bb165c7",
+     "bytes": 279320
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2021.pdf",
+     "sha256": "c3f2e1194106b10e3e0618ecd8e5aabb0eff0be167386676dd98d38543e925da",
+     "bytes": 959159
+    }
+   ],
+   "comunicado": []
+  },
+  "2021-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_abril_21.xlsx",
+     "sha256": "bb0435263ee0b02b15b635beb940ded385dbfc70f5c2aa47fd17fd20f29a6718",
+     "bytes": 280247
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2021.pdf",
+     "sha256": "e8f02160efcc005451c32aa828d4cd185d363d3a99421f956a78a7a3de0abecd",
+     "bytes": 897731
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2021.pdf",
+     "sha256": "093e9427cd8e6830917984bd1a0d2ff12844f855bc4959aca4c8b9bda246dd41",
+     "bytes": 805700
+    }
+   ]
+  },
+  "2021-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_mayo_21.xlsx",
+     "sha256": "6f29f3e0fc8483ad1c05181ff30457c2f259b1c101ab950c69fe1f36f65cba6d",
+     "bytes": 281645
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2021.pdf",
+     "sha256": "343f0c0ecac35095cdea4ba8528db088525099fa7f478423498dcc77674e0dee",
+     "bytes": 423474
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_mayo2021.pdf",
+     "sha256": "9016922500bf807792e9da03a018ebfdc5295d267f60efa4cadc5745249ded8f",
+     "bytes": 499822
+    }
+   ]
+  },
+  "2021-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_jun_21.xlsx",
+     "sha256": "d0efd5c45874a588929e81441f63015f46e89f80a9134646e2d8e3a7a85d5ca2",
+     "bytes": 282759
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2021.pdf",
+     "sha256": "18a703fff6110ac9cbfcb391c3c92939f83b313ccdff790f4732e76517489429",
+     "bytes": 876457
+    }
+   ],
+   "comunicado": []
+  },
+  "2021-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_jul_21.xlsx",
+     "sha256": "8a6d821e3d2640b51d9e729100deb5c84ba40e650a32700b78e95fdf794b398a",
+     "bytes": 283796
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2021.pdf",
+     "sha256": "6a2dec803df10cade1882bc0d86aa170c181e013fd64bc1559a32d7f1e32f6b2",
+     "bytes": 892506
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2021.pdf",
+     "sha256": "f0e5fad0f09b2ef1dd0919b31c06cbfb9248066eeeb991843600676ad15a997b",
+     "bytes": 563841
+    }
+   ]
+  },
+  "2021-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_ago_21.xlsx",
+     "sha256": "11dd2a2cb2e4388884cd8ee16baf3d3e52869dd4a4507f0d46076ab8493fa386",
+     "bytes": 284771
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2021.pdf",
+     "sha256": "74cdaacbde7d6f764a2ee6bcfbc8e0167f4fbc736c5699c21a0f30d609d4aaa7",
+     "bytes": 899336
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2021.pdf",
+     "sha256": "0de7b3a569d5c89c63b407dca7fae32c82ea5ed120b42aa16de5a7fd9b7a6e05",
+     "bytes": 552904
+    }
+   ]
+  },
+  "2021-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_sep_21.xlsx",
+     "sha256": "8c653faa402028f9820df1dae275d3b2e313e672039e51a17704572c26f3f23c",
+     "bytes": 286478
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2021.pdf",
+     "sha256": "da63621ca862343dcbd0e183ca65bc97e8c272cee4ebaf7572e18b0b19b7504c",
+     "bytes": 326586
+    }
+   ],
+   "comunicado": []
+  },
+  "2021-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_oct_2021.xlsx",
+     "sha256": "aec4c61732d886657e859ae6dfe8de57182fd50bcde350e9aad1bf5a172da0dc",
+     "bytes": 287536
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2021.pdf",
+     "sha256": "bee2da28410ec5d5ae4ac83020ca81949814d0de786c3e41aa9c86677d6b68d6",
+     "bytes": 813082
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2021.pdf",
+     "sha256": "99d6b4ba68c2f04afffc1595a875608837c2aabe9596bb6cf40861e352369287",
+     "bytes": 519408
+    }
+   ]
+  },
+  "2021-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_nov_2021.xlsx",
+     "sha256": "06e0d443a56428cf99118c97de0c2ff329cc77d787d4b931f4d34d3a6adf1839",
+     "bytes": 288721
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2021.pdf",
+     "sha256": "d5bb47d7af85e6f5377ee22ca199801c1f2959dc857bbdc5d658eb3d3c760cac",
+     "bytes": 338190
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2021.pdf",
+     "sha256": "90b8af0a493314c9df5d955c99591cb6a7a232aef2a12d526aa5674dde57f8d1",
+     "bytes": 404824
+    }
+   ]
+  },
+  "2021-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_dic_2021.xlsx",
+     "sha256": "1dd89ab770d7eb8565f47bfe21684dfa950f520094984dd55c5c07af0ce5b723",
+     "bytes": 289260
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2021.pdf",
+     "sha256": "d9859f678fc1a8b2ac345b3ca7e84257a54490838331db054b0ddd710b8eb643",
+     "bytes": 354538
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_dic2021.pdf",
+     "sha256": "e424dd69d17e429b2b61f79e133ee438894d18a940019b65a688458cce216dc9",
+     "bytes": 494172
+    }
+   ]
+  },
+  "2022-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_ene_2022.xlsx",
+     "sha256": "a261478d98c1669f42ce099f3f653fd753631025c57915a1ebb38dc00a03680c",
+     "bytes": 296732
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2022.pdf",
+     "sha256": "2f9807b2b3bb017c4b2796ca0111d7b0528155a758033945c48a7383559e66a5",
+     "bytes": 314440
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ene2022.pdf",
+     "sha256": "5fdc1b7e8c74a0badea6dc2962ebe69aad5b1ee6a37cbd32fd8d46941281b8a3",
+     "bytes": 459760
+    }
+   ]
+  },
+  "2022-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_feb_2022.xlsx",
+     "sha256": "241e40aac3547ef2f89fe8f4cc3b27423105520e61a3aef2ed838829919287ed",
+     "bytes": 291370
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2022.pdf",
+     "sha256": "526e639d9e9640eddbd8ce7a3f0717f7a0fcada964d0d810583f6aa882213aa5",
+     "bytes": 320401
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_feb2022.pdf",
+     "sha256": "c72bc8537b6514332310af32ee1489f4fc222f9dedb2a5a1f005bcd1a960a6bc",
+     "bytes": 433115
+    }
+   ]
+  },
+  "2022-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_mar_2022.xlsx",
+     "sha256": "214a7f8ac5b6079bc87ae5837c85a088f4ac41daf420ae4d975ac06ce74f753c",
+     "bytes": 301918
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12_actividades_mar_2022.xlsx",
+     "sha256": "edcc905b412bbd10544a349b61b0193e15dfa189ba0cc548807849628e214f17",
+     "bytes": 384124
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2022.pdf",
+     "sha256": "703b0bcb56d00e2b2875470477638b77a9e0795b91b298f1a07b87cd99810bb0",
+     "bytes": 323565
+    }
+   ],
+   "comunicado": []
+  },
+  "2022-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_abr_2022.xlsx",
+     "sha256": "c2ce41004fcb8fdfe6f5aefa89389e35d1e3b7a8e11873b48445fc9ea04bed12",
+     "bytes": 315195
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_abr2022.pdf",
+     "sha256": "ca100b93f4b5b121ae8259611e2a79bbfc0aa8bfa503a407f519084fb5354fc8",
+     "bytes": 325422
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_abr2022.pdf",
+     "sha256": "2ed53c954bf48d1046d55c3ca8943c5cb0559964056ddb27b4adf4b4283dbe0c",
+     "bytes": 431733
+    }
+   ]
+  },
+  "2022-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_may_2022.xlsx",
+     "sha256": "441a894cfed811e5f404cee691d0fafb5ba0953d7dcb25dcbdccd949d89416fa",
+     "bytes": 301812
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_may2022.pdf",
+     "sha256": "ce96b10bfdbfe4818c58c908ec3a4a540ded83e3ff5703c1455df37e17bf9ec0",
+     "bytes": 321344
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_may2022.pdf",
+     "sha256": "9e279ce40d6a51b8dfcb06c3945584a1951e569bea91fa34bb080c77c2c8f93c",
+     "bytes": 440299
+    }
+   ]
+  },
+  "2022-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_jun_2022.xlsx",
+     "sha256": "5d1e9fa32691c912b0e75b77eb966cb5613da141d7f84bc067d6b27c0bf2ee48",
+     "bytes": 297876
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anexos_ISE_12_actividades_jun_2022.xlsx",
+     "sha256": "b305ddefb884d068e78a6939c57172c6e75921226477c27da6e7bff049c6fb35",
+     "bytes": 383063
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jun2022.pdf",
+     "sha256": "42310bbf37fcb8c421680fa34b817016324dad2e748d224e5573bb787f0bb173",
+     "bytes": 301932
+    }
+   ],
+   "comunicado": []
+  },
+  "2022-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_jul_2022.xlsx",
+     "sha256": "dc6857dc92ceb0ae33acf29dadf33cbd9a35bc9e92c4ea30c55e6242e02a5142",
+     "bytes": 299780
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_jul2022.pdf",
+     "sha256": "8b5c92067b3a67e64839313c2d06c07050a2c7d30cca719c1c716cd45ef948b5",
+     "bytes": 304893
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_jul2022.pdf",
+     "sha256": "7f31e8bd3cea0b8946443242e14415d673c9501b79fdff32d582405816c36db4",
+     "bytes": 433139
+    }
+   ]
+  },
+  "2022-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_ago_2022.xlsx",
+     "sha256": "47bc47863e6c13ef68680f7b0768cf9123da0dc3e757a327d6a7a95685ee33ae",
+     "bytes": 300419
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ago2022.pdf",
+     "sha256": "31f4a39f1658bd40e7a08a0fd61f3e5214a041608ba1b7caf88c534edacdf564",
+     "bytes": 302872
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_ago2022.pdf",
+     "sha256": "34e8be0487e3e756f49c649d2f9d43bdfc1b69c9a912cc88939e792592215ade",
+     "bytes": 434600
+    }
+   ]
+  },
+  "2022-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_sep_2022.xlsx",
+     "sha256": "d17cd030b9498024b0d85e0c67517d1fe67405510554cb744fead6a0f00d61d9",
+     "bytes": 311183
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12actividades_sep_2022.xlsx",
+     "sha256": "690f62aa43eb473eca0604a0d16a3f3af36ed41cde5c22ab0299b56a94ac769b",
+     "bytes": 373297
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_sep2022.pdf",
+     "sha256": "eb4e5e9caf3567fed622963382215514c556355d023838e0d4312afb14c427c6",
+     "bytes": 304018
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_sep2022.pdf",
+     "sha256": "0a8b8b3d60fa4bf0401ac51d237c17a9db5979d39475ca2f7d85775858ad81c4",
+     "bytes": 428482
+    }
+   ]
+  },
+  "2022-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_oct_2022.xlsx",
+     "sha256": "f88d906309fcd74163cab88237cab1c9987bf75160d9081eeadbe72a0aed7b6a",
+     "bytes": 312339
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12actividades_oct_2022.xlsx",
+     "sha256": "55813c30b1acfd8045b3e3991a0e8f8698bf2d287c9755d68cdc887e5ddb9e27",
+     "bytes": 373285
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_oct2022.pdf",
+     "sha256": "c41ecae449df9bab06150aef6b1c81fec744ec50a3b9a62ff8b9af3478318044",
+     "bytes": 302239
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_oct2022.pdf",
+     "sha256": "aec6e567567352eb6e1074851d3962f50e2384db4bdc471d80d5d2fb7e6e2796",
+     "bytes": 409688
+    }
+   ]
+  },
+  "2022-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_nov_2022.xlsx",
+     "sha256": "d20b5cf582f89594ad9a7294e16614213f658f174da07a5923c260cb6e6192df",
+     "bytes": 313275
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12actividades_nov_2022.xlsx",
+     "sha256": "55813c30b1acfd8045b3e3991a0e8f8698bf2d287c9755d68cdc887e5ddb9e27",
+     "bytes": 373285
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_nov2022.pdf",
+     "sha256": "c2619b70e96d6f7deb740cae056e1e2a6160bc470e67b3022848bf6715bd1f87",
+     "bytes": 305094
+    }
+   ],
+   "comunicado": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/CP_ISE_nov2022.pdf",
+     "sha256": "9983e21a2f9db18b85cee56325e70c87253d7887bbb85b8b10123635848f758b",
+     "bytes": 419902
+    }
+   ]
+  },
+  "2022-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_dic_2022.xlsx",
+     "sha256": "3379bf7814594d9824594897371eddf1d39125ee5c6f984ea734993b45693eb9",
+     "bytes": 314546
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12actividades_dic_2022.xlsx",
+     "sha256": "da1eb163c7a9403338531e0191c3020bdda5deb14c0a9d91fa57b6f252134df3",
+     "bytes": 377805
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_dic2022.pdf",
+     "sha256": "85ddca57c0aa7b8899210d29bf2dac30319876dd6a076dbd0ddb312f968708a8",
+     "bytes": 310986
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_ene_2023.xlsx",
+     "sha256": "28e34c8f1dd1dc97d8b8e1f76869c2250907a7657944fae17d6e11e451d0b733",
+     "bytes": 288419
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_ene2023.pdf",
+     "sha256": "3bc566d507207aaf259628738eca04149a88895c84a421df502e22b1c805251f",
+     "bytes": 311486
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_feb_2023.xlsx",
+     "sha256": "e81a526c36ce9d4da989eeabaf850583efc88f494fe6afbde73358c9aab76ddb",
+     "bytes": 300487
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_feb2023.pdf",
+     "sha256": "2a3d771e9a4f4d1f95e631201acf48a4b8e4e79e02d5414929950a8df7db9583",
+     "bytes": 325931
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_9actividades_mar_2023.xlsx",
+     "sha256": "65b503863176b46ba86ef9e6f609f8d96c616e3af78551267165d996482cad23",
+     "bytes": 301663
+    },
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/Anex_ISE_12actividades_mar_2023.xlsx",
+     "sha256": "8016de277cb3c91ec396ff0028c3d1537b3eca34ecda46e06cf19ec0199079ea",
+     "bytes": 387908
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/investigaciones/boletines/pib/bol_ISE_mar2023.pdf",
+     "sha256": "a8ac700874f01a8077faf9d65ae9ac1290dc6963eee9d85fb72024ba3f34e8e3",
+     "bytes": 326165
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-abr2023.xlsx",
+     "sha256": "8ddb5c8a6ecf3bdf15eb70570b63b56070789b8d133157f031b4aa98138a7617",
+     "bytes": 336792
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-abr2023.pdf",
+     "sha256": "e3d72ceb6b177b2b5ec8b1f7bc899126fadbfa0559b4ae3b53dd16a151de8476",
+     "bytes": 318932
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-may2023.xlsx",
+     "sha256": "a5ee30137e3203de4f48b69220bbbdc2170083e430b550368c5ae6e1eeecacbc",
+     "bytes": 337566
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-may2023.pdf",
+     "sha256": "cffdc89f1cb5223c5a194e8d836889fb89b08d035c9ee07dd9a7763ec307a26e",
+     "bytes": 333730
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-jun2023.xlsx",
+     "sha256": "67f2f3f1476c0c25c5f126722d66f903513e71f30522847d0d34d02ee071ef9c",
+     "bytes": 338408
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-jun2023.xlsx",
+     "sha256": "7f6171bea8d186c8fc97e212b95f988594ec4c35fadf63c31bb97fd7e26b2e9e",
+     "bytes": 422797
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jun2023.pdf",
+     "sha256": "499a35f85ba21b8d9316667bb4abefceaa8673984e70f3e0798a0a77772429b8",
+     "bytes": 330746
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-jul2023.xlsx",
+     "sha256": "94a1767147520cf4cdf74c0b850ab43c2925ecc3e39cd04b5ec3733b4bdfb1aa",
+     "bytes": 375198
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jul2023.pdf",
+     "sha256": "3bb4d0676ca9c36fcf3c8bd783ad394467e11af48e896898bc0148ae1cf73edd",
+     "bytes": 351132
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-ago2023.xlsx",
+     "sha256": "b504fcb15a43040f7d03215e9781ce6f3f62f9ffd28098e6fc2dddcf6e71e867",
+     "bytes": 376090
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ago2023.pdf",
+     "sha256": "b42a2633a9af28583ea4eb84b88d059476525805fe0c6b76a338e24c52d0c8f1",
+     "bytes": 348327
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-sep2023.xlsx",
+     "sha256": "ce915d05bf670f9c627e130762fffa2c62efd2d5bdf57b011ef192805d326fe0",
+     "bytes": 377259
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-sep2023.xlsx",
+     "sha256": "3b0e9df8d0082a50f7f1d5818049db064021ae1d4a85c32417d7335ce4ff763e",
+     "bytes": 462539
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-sep2023.pdf",
+     "sha256": "12484fb6ff14781909050cb0bdac53842e6df6d27fe54d445f7bed7005221012",
+     "bytes": 350396
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-oct2023.xlsx",
+     "sha256": "c76cf38f5125f9e2f8895012778bb32e3a60f5274da89fb3a355164545e7f944",
+     "bytes": 378534
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2023.pdf",
+     "sha256": "0d081433b65395505a8f1f92f79a72b370a76cc535c8791ca7ee6829fd2db6d2",
+     "bytes": 344639
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-nov2023.xlsx",
+     "sha256": "4675ffc122ffd8b2f809e4c8394657abe6d281c63d3742f4e25bedfb4adcd89d",
+     "bytes": 379626
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-nov2023.pdf",
+     "sha256": "262337ea686da927da9001b87cfc511bab4e2741593d9a7623800dcf15e98b42",
+     "bytes": 349231
+    }
+   ],
+   "comunicado": []
+  },
+  "2023-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-dic2023.xlsx",
+     "sha256": "4a79ba87dcc92d5b89bb578bdba9b23550032b9ba0bc7c9467367c0da0aacb8c",
+     "bytes": 380072
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-dic2023.xlsx",
+     "sha256": "6f2d779f00a34b46862c01bc2683706cd4239a5ac91201798dc1ae9202665e87",
+     "bytes": 466500
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-dic2023.pdf",
+     "sha256": "f51c726ab67441efe5f2022cd6e6ed1adb3759583b789d3ab39c3dd189820e64",
+     "bytes": 418811
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-ene2024.xlsx",
+     "sha256": "0121881b94b11ca299dff15b760b67c97ac8f58a210f1670182ffb02c2e0f1ec",
+     "bytes": 507783
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ene2024.pdf",
+     "sha256": "566e4a36bfcc4e9be30fb15dc90826d99f133667ba2ed3eab0d99861e61ea4d6",
+     "bytes": 282172
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-feb2024.xlsx",
+     "sha256": "b548c3099d0901c40ce8c0863b237474e87c828d8b971155684b859f13997d35",
+     "bytes": 509487
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-feb2024.pdf",
+     "sha256": "264ca48ad50e3aeea1a07ae9003dd5487522a16811a0c18c4f0a31a62a79442b",
+     "bytes": 285792
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-mar2024.xlsx",
+     "sha256": "1cd4e326d66c92ff158f6e9f1c6a001a87b3f6f3cd862eb9eb2c7e5dacea1b39",
+     "bytes": 510601
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-mar2024.xlsx",
+     "sha256": "ddc2750419b86c2f6f3a062d9b501a25f597bc0424c0f69198d2a0b815fd7dfb",
+     "bytes": 645881
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-mar2024.pdf",
+     "sha256": "3c6c8621d6942c624fda3e8d5eb79319641784820545d8d3d7a301bbf9936f16",
+     "bytes": 353369
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-abr2024.xlsx",
+     "sha256": "c4e5b6447aaf408ad85f14b22eba6ca230367a46cf72ae1fdf6dca67eaabfb63",
+     "bytes": 511668
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-abr2024.pdf",
+     "sha256": "b47968a85f3b604fd2981daa23eca3103052abe441f2547a255012d901c0a1dd",
+     "bytes": 358424
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-may2024.xlsx",
+     "sha256": "07e1e651b3701d24d2fda4e6c5a464190cd0171058eacb6a39206320a36e624f",
+     "bytes": 471552
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-may2024.pdf",
+     "sha256": "c3a04753e7ede4f7bd391d0b09c52429a05686e5e393ede5db111fb4f344e5fd",
+     "bytes": 347909
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-jun2024.xlsx",
+     "sha256": "4514881688ca1c31f369b53926cbb9dce54f2c1966f747e01ee69f0fbaa1dc8a",
+     "bytes": 476472
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-jun2024.xlsx",
+     "sha256": "37f2e1aeded1eb12961ee4e11624e090d6c34a1688ed19c94e964c7c2aaf75dc",
+     "bytes": 578977
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jun2024.pdf",
+     "sha256": "f22dc037bbdbcd8d95069ea5541667e383b56d83242fe9592896a9cbba0137e8",
+     "bytes": 349614
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-jul2024.xlsx",
+     "sha256": "9f78d59971a2f80789e8bd1a13e5ecbf6ee104e92e780df2d885170ce7be432d",
+     "bytes": 478162
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-jul2024.xlsx",
+     "sha256": "f3575e5199b72f716c8e03eaecfbe038b15ab23755e1b4d782a82f2bc7e304fd",
+     "bytes": 580408
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jul2024.pdf",
+     "sha256": "327ca198095abf09f35d2a6e8a8b9fa4aec9b2f57a7485d682ab1ca4857d09ef",
+     "bytes": 349317
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-ago2024.xlsx",
+     "sha256": "0666ef07795a68a02f96f4d89d89fbc070ec34a51d5c546d1ec4c398804f59d4",
+     "bytes": 479922
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ago2024.pdf",
+     "sha256": "36d77e64e4a71723e3fa3b499a1f29cd2a549a66afe2720ee4bb28c0c3036449",
+     "bytes": 351733
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-sep2024.xlsx",
+     "sha256": "31b3bed69c1fe819b00d90b718e921aa044a96e7f261af8996a5012e6f40df4d",
+     "bytes": 481392
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-sep2024.xlsx",
+     "sha256": "7c0e54ea7fe4ae71a401c838e20edf8cf0a76cbb09d5cd103bf420d617265041",
+     "bytes": 585545
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-sep2024.pdf",
+     "sha256": "262ed65dc8042e8af1239725f33549c2720705768978634451917cf0adebeff4",
+     "bytes": 400306
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-oct2024.xlsx",
+     "sha256": "197128f49c43a7477eadcb07cb3f055f14cc99189be5be6710946cc80714835f",
+     "bytes": 482891
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2024.pdf",
+     "sha256": "c058831aceb73e38155c64e1baf31f8ddae6dd85590fb881d400a2e877b72701",
+     "bytes": 352480
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-nov2024.xlsx",
+     "sha256": "8564010ec6557dc3b6d5f37c32cd38e7a07db1602871815b75884dfaaf03f436",
+     "bytes": 484782
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-nov2024.pdf",
+     "sha256": "eb18f4fe45798faf7b763359ff319d33543bd0dba42203e01dedc8b5a4794edb",
+     "bytes": 404588
+    }
+   ],
+   "comunicado": []
+  },
+  "2024-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-dic2024.xlsx",
+     "sha256": "15deb90b1eea0516c56b9d48af966a10349ee8e6b5422e3af5ca642e0473c4af",
+     "bytes": 486248
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-dic2024.xlsx",
+     "sha256": "dc7af19b8f1284628de0ff972b67410807252f30376f89e372e10dfde6d1770c",
+     "bytes": 591936
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-dic2024.pdf",
+     "sha256": "ae1eb890647e911e9e23e717f28c0aabd7fba8401343be08107e027d8c504646",
+     "bytes": 353724
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-ene2025.xlsx",
+     "sha256": "b9d1d1fc3fa92f04d580ea760fc66a9e21176545ca9cb12fc1f35e5964426024",
+     "bytes": 487733
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ene2025.pdf",
+     "sha256": "429e543aec156451e744551c08924c8a47e3e7f552b50c3f569b1e848912013b",
+     "bytes": 344959
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-feb2025.xlsx",
+     "sha256": "85945612afb976ce5dd005c506bd52c2db6612d1dc26eca5a3d2df1299f28a02",
+     "bytes": 459009
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-feb2025.pdf",
+     "sha256": "52f3521d7c3ae5aa7e4efbd13b8bdf64a5b43774ca6766bffb284b9b0529335d",
+     "bytes": 485151
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-mar2025.xlsx",
+     "sha256": "327f7d6b0e994080fa1c2bfb489390792cce430e3c9148b9eba28492807fc32c",
+     "bytes": 460746
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-mar2025.xlsx",
+     "sha256": "d3126761f02b1540538c8192b0c4f004079b04983523cab0f3bd35c9c74524c1",
+     "bytes": 584007
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-mar2025.pdf",
+     "sha256": "7cde642547bff87461602beacac4a3ce41a5df5845e68ebe9cd245798b1a3612",
+     "bytes": 357983
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-09actividades-abr2025.xlsx",
+     "sha256": "22bb6304e256ef23f5e54175565ed49219f83ee3bb769b69f407fb22a8db62a5",
+     "bytes": 462363
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-abr2025.pdf",
+     "sha256": "da90d7a3a06286b4ce93211da28cb4da45f3bc1db0e55dbe07f865a734c20ab1",
+     "bytes": 401689
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-may2025.xlsx",
+     "sha256": "e4ed89b4bab73a61b0d91f0193f4759aa4eb50dc272f189a1386aa7792c27eaa",
+     "bytes": 463553
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-may2025.pdf",
+     "sha256": "ff8837e2db5474859935fae70f2cb3e4eb789f3bebcab62dc8f175cbfc465e77",
+     "bytes": 346447
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-jun2025.xlsx",
+     "sha256": "a29bde383282e22858e16a2219e5d263606a393a42b3c8b39ae189f00e28e62e",
+     "bytes": 463394
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-jun2025.xlsx",
+     "sha256": "92071b600a14eb1c42252fc92c9253b00016bc43003053259dc9b02c740b479b",
+     "bytes": 589895
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jun2025.pdf",
+     "sha256": "c0f4566b4fddb3df507df3b3b15936a277f6e85e07f85fc1fdfe353763473148",
+     "bytes": 446626
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-jul2025.xlsx",
+     "sha256": "e2affefef16e7bff37cc58b35af864802647c4918caa53fc5b900fe732707f03",
+     "bytes": 464917
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jul2025.pdf",
+     "sha256": "94e9a2644a8fbf41605fcb602d75953f4e7024582188a70a060932276bdd2dc2",
+     "bytes": 400609
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-ago2025.xlsx",
+     "sha256": "d613641eef23d6ef8b9d4614314276dc10df890900a2ce38ee9623a476cac398",
+     "bytes": 468191
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ago2025.pdf",
+     "sha256": "aefda74db8e0928653b4864d218e005edb6dfced2c9010d74c2bb2b19d9ec530",
+     "bytes": 424566
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-sep2025.xlsx",
+     "sha256": "6e7a9553566d8ce548970418cce198a23cd785b7ce5cf7947542d588dff1df2a",
+     "bytes": 472108
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-sep2025.xlsx",
+     "sha256": "4bb28698aeb48b2c8f08d552e5ad1c704f382d4a88a1c43690ab7784f5063214",
+     "bytes": 595863
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-sep2025.pdf",
+     "sha256": "b037923c81a052e07a79cf9963b567b4151ace0a4c29c5d53326ae4335627a97",
+     "bytes": 402897
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-10": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-oct2025.xlsx",
+     "sha256": "30495de139ae35c766da4c15610428195c19f883ef5761e0170800b1f3217c7a",
+     "bytes": 471150
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2025.pdf",
+     "sha256": "6a1a3e2635831d39c711a45bc324d969626d6e86064eb75982540280a875736b",
+     "bytes": 504667
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-11": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-nov2025.xlsx",
+     "sha256": "a16493e54f0f84a986c0e532c956748f9503a5b3da109ad32e3dc688190e1578",
+     "bytes": 472771
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-nov2025.pdf",
+     "sha256": "a96adbe29570e60ae7cfdca6f8f9e27cca69c36120fabb74e3dbc691490dc768",
+     "bytes": 493674
+    }
+   ],
+   "comunicado": []
+  },
+  "2025-12": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-dic2025.xlsx",
+     "sha256": "3b4484b87c8d09efded38dcb10e19534d22049126f334ba1f3a1de36d2bf60e5",
+     "bytes": 473068
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-dic2025.xlsx",
+     "sha256": "318d1ec1f777bdafc6090062048cce4971a18c26deb1dc80923aa2dbacbd1c9a",
+     "bytes": 602857
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-dic2025.pdf",
+     "sha256": "a993e0d4c529fe3bde4bbeb8a140da39b153c30879acf52f558de13e5efb55d3",
+     "bytes": 437652
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-01": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-ene2026.xlsx",
+     "sha256": "20700be79fd922e3dc71ace59bed6f134b6766dc09d6158a1873bb0cbf0eec29",
+     "bytes": 474529
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ene2026.pdf",
+     "sha256": "cee81ee516c0e84a9c007b28e47906c3f7c2c11f43141c64b86d9dd0bf36433e",
+     "bytes": 499838
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-02": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-feb2026.xlsx",
+     "sha256": "d2ed6ef24f7176c519f3ec666ebed9bae605a26f0a37647e8167ce3ae78e1d8e",
+     "bytes": 479299
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-feb2026.pdf",
+     "sha256": "48b6ba7f024de4c6ff3884e4459fa64d97d8ea712b7d38a0a443e5954b28beb7",
+     "bytes": 434166
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-03": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-mar2026.xlsx",
+     "sha256": "59465fab13e36b35857021b35ec1514b1b20ba05ae86b79ca9c3bb9cb6240759",
+     "bytes": 480177
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-mar2026.xlsx",
+     "sha256": "1e5a3ea052ef56d207e20946937c4a59c13a59a5572b35b3a87680439339115b",
+     "bytes": 610153
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-mar2026.pdf",
+     "sha256": "0ff5fd74f19d822139253bd82e66a713c6db486961cafb60f4576e017b987874",
+     "bytes": 434343
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-04": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-abr2026.xlsx",
+     "sha256": "787ede15cb35ba7772d1a82156341861b5cc7c3aad6ed604be939f1d0a96f87d",
+     "bytes": 483032
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-abr2026.pdf",
+     "sha256": "2a42e4c27411db68a252cd8715ec8fc6fba38f16d71f5dee2ba4cc52d4eb1c80",
+     "bytes": 434832
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-05": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-may2026.xlsx",
+     "sha256": "694c6f106f0f448cecb89747d4317afa076a22f91a1f3d9a74832e8a8c19ac4b",
+     "bytes": 484354
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-may2026.pdf",
+     "sha256": "f8b8273781ea207062a24db6aee02f4637a09f10362d980b6f2ac524b98f517f",
+     "bytes": 445386
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-06": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-jun2026.xlsx",
+     "sha256": "65de099625f7f811de84fce8530956860c765342960203e6266671c34aa04561",
+     "bytes": 489515
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-jun2026.xlsx",
+     "sha256": "68df89502109b12f5d9a9123c4c7926f8f987848eb98fd5b60303680749cf434",
+     "bytes": 766015
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jun2026.pdf",
+     "sha256": "760ac6c91093e5f431daec87d018b74ac7214cf97da5e9e19e282d88424a674c",
+     "bytes": 479009
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-07": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-jul2026.xlsx",
+     "sha256": "4e333c97b6558eb7e1b82d17fb8a0aa966f9113c87f099fa000f2390a3d7a199",
+     "bytes": 487882
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-jul2026.pdf",
+     "sha256": "903ab8a932d05f67782c55515280fbfb1942702aa4ec887a82e8ef47a8ecb145",
+     "bytes": 443334
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-08": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-ago2026.xlsx",
+     "sha256": "9acd7222f136d24557bdfa770c8e91b69a435003cd184d66a0b069b79acaccf2",
+     "bytes": 489566
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-ago2026.pdf",
+     "sha256": "af82e90ac4575e6b544ad5929be1aa31747516419a8e973970b0453d3e03f819",
+     "bytes": 433808
+    }
+   ],
+   "comunicado": []
+  },
+  "2026-09": {
+   "anexo": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-sep2026.xlsx",
+     "sha256": "7df1c1f1d85243d9ed0cc17115e044e859f42900caa107f3b905c1047ea96481",
+     "bytes": 489298
+    },
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-12actividades-sep2026.xlsx",
+     "sha256": "978bc0943698d2a8109693149b141e2ec9a26f5915c7e3d33025cebcf7eaa568",
+     "bytes": 773418
+    }
+   ],
+   "boletin": [
+    {
+     "url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-sep2026.pdf",
+     "sha256": "89a2dfe07a270b5c6a52ff74743e4b820a24e75e218e5ace4efc503bc2278443",
+     "bytes": 461554
+    }
+   ],
+   "comunicado": []
+  }
+ }
+}

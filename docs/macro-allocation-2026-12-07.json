@@ -1,0 +1,5296 @@
+{
+  "scope": "system",
+  "cap_quantile": "0.75",
+  "plan": "by_size/average_cuif/performing",
+  "target": "forecast_3m",
+  "lag_months": 3,
+  "calibration": "calibration-matched-2026-12-07.json",
+  "recorded_plans": "allocations-matched-2026-12-07.json",
+  "carry_forward_max_share_difference": 0.0,
+  "newey_west_lag": 5,
+  "summary": [
+    {
+      "model": "carry_forward",
+      "dates": 45,
+      "breaches": 29,
+      "mean_breach_pp": 0.294722,
+      "mean_margin_pp": 1.652256
+    },
+    {
+      "model": "ridge_system",
+      "dates": 45,
+      "breaches": 27,
+      "mean_breach_pp": 0.270216,
+      "mean_margin_pp": 1.650636
+    },
+    {
+      "model": "ridge_macro",
+      "dates": 45,
+      "breaches": 31,
+      "mean_breach_pp": 0.322187,
+      "mean_margin_pp": 1.655011
+    },
+    {
+      "model": "boosting",
+      "dates": 45,
+      "breaches": 25,
+      "mean_breach_pp": 0.285981,
+      "mean_margin_pp": 1.649638
+    },
+    {
+      "model": "buffer_expanding_q0.5",
+      "dates": 45,
+      "breaches": 25,
+      "mean_breach_pp": 0.27559,
+      "mean_margin_pp": 1.649379
+    }
+  ],
+  "paired": [
+    {
+      "model": "ridge_macro",
+      "base": "carry_forward",
+      "dates": 45,
+      "margin_pp": {
+        "mean_difference": 0.002754,
+        "newey_west_se": 0.002737
+      },
+      "breach": {
+        "mean_difference": 0.044444,
+        "newey_west_se": 0.030535
+      },
+      "excess_arrears_pp": {
+        "mean_difference": 0.020166,
+        "newey_west_se": 0.040205
+      }
+    },
+    {
+      "model": "ridge_macro",
+      "base": "ridge_system",
+      "dates": 45,
+      "margin_pp": {
+        "mean_difference": 0.004375,
+        "newey_west_se": 0.00263
+      },
+      "breach": {
+        "mean_difference": 0.088889,
+        "newey_west_se": 0.055351
+      },
+      "excess_arrears_pp": {
+        "mean_difference": 0.054117,
+        "newey_west_se": 0.036486
+      }
+    },
+    {
+      "model": "ridge_macro",
+      "base": "boosting",
+      "dates": 45,
+      "margin_pp": {
+        "mean_difference": 0.005373,
+        "newey_west_se": 0.002531
+      },
+      "breach": {
+        "mean_difference": 0.133333,
+        "newey_west_se": 0.074049
+      },
+      "excess_arrears_pp": {
+        "mean_difference": 0.055177,
+        "newey_west_se": 0.039071
+      }
+    },
+    {
+      "model": "ridge_macro",
+      "base": "buffer_expanding_q0.5",
+      "dates": 45,
+      "margin_pp": {
+        "mean_difference": 0.005632,
+        "newey_west_se": 0.002509
+      },
+      "breach": {
+        "mean_difference": 0.133333,
+        "newey_west_se": 0.071792
+      },
+      "excess_arrears_pp": {
+        "mean_difference": 0.068351,
+        "newey_west_se": 0.038518
+      }
+    }
+  ],
+  "plans": [
+    {
+      "decision": "2022-10-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.950049,
+      "forecast_pct": {
+        "19": 0.95582,
+        "20": 3.050543,
+        "21": 6.904265
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.507098,
+        "21": 0.492902
+      },
+      "margin_pp": 2.328206,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.467598,
+      "breach": true,
+      "breach_pp": 0.517549,
+      "frozen_arrears_pct": 5.42868,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-10-31",
+      "model": "ridge_system",
+      "cap_pct": 4.950049,
+      "forecast_pct": {
+        "19": 1.442482,
+        "20": 3.691832,
+        "21": 7.552786
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.674118,
+        "21": 0.325882
+      },
+      "margin_pp": 2.287689,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.876119,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.833482,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-10-31",
+      "model": "carry_forward",
+      "cap_pct": 4.950049,
+      "forecast_pct": {
+        "19": 1.368534,
+        "20": 3.673318,
+        "21": 7.579272
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.673132,
+        "21": 0.326868
+      },
+      "margin_pp": 2.287928,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.879608,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.836994,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-10-31",
+      "model": "boosting",
+      "cap_pct": 4.950049,
+      "forecast_pct": {
+        "19": 1.368534,
+        "20": 3.673318,
+        "21": 7.579272
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.673132,
+        "21": 0.326868
+      },
+      "margin_pp": 2.287928,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.879608,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.836994,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-10-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.950049,
+      "forecast_pct": {
+        "19": 1.38854,
+        "20": 3.693324,
+        "21": 7.599277
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.678254,
+        "21": 0.321746
+      },
+      "margin_pp": 2.286686,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.86147,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.818741,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-11-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.110238,
+        "20": 3.235422,
+        "21": 7.118039
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.563253,
+        "21": 0.436747
+      },
+      "margin_pp": 2.406851,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.457939,
+      "breach": true,
+      "breach_pp": 0.526795,
+      "frozen_arrears_pct": 5.365173,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-11-30",
+      "model": "ridge_system",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.337255,
+        "20": 3.595348,
+        "21": 7.50968
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.658742,
+        "21": 0.341258
+      },
+      "margin_pp": 2.378405,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.125729,
+      "breach": true,
+      "breach_pp": 0.194585,
+      "frozen_arrears_pct": 5.018623,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-11-30",
+      "model": "carry_forward",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.26959,
+        "20": 3.578262,
+        "21": 7.543497
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.658814,
+        "21": 0.341186
+      },
+      "margin_pp": 2.378384,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.125479,
+      "breach": true,
+      "breach_pp": 0.194335,
+      "frozen_arrears_pct": 5.018361,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-11-30",
+      "model": "boosting",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.26959,
+        "20": 3.578262,
+        "21": 7.543497
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.658814,
+        "21": 0.341186
+      },
+      "margin_pp": 2.378384,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.125479,
+      "breach": true,
+      "breach_pp": 0.194335,
+      "frozen_arrears_pct": 5.018361,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-11-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.273174,
+        "20": 3.581847,
+        "21": 7.547081
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.659718,
+        "21": 0.340282
+      },
+      "margin_pp": 2.378114,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.122334,
+      "breach": true,
+      "breach_pp": 0.19119,
+      "frozen_arrears_pct": 5.015081,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-12-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 0.713487,
+        "20": 2.95451,
+        "21": 6.946013
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.50479,
+        "21": 0.49521
+      },
+      "margin_pp": 2.455507,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.878932,
+      "breach": true,
+      "breach_pp": 0.947788,
+      "frozen_arrears_pct": 5.757787,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-12-31",
+      "model": "ridge_system",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.163142,
+        "20": 3.575949,
+        "21": 7.455707
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.650701,
+        "21": 0.349299
+      },
+      "margin_pp": 2.418802,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.405636,
+      "breach": true,
+      "breach_pp": 0.474492,
+      "frozen_arrears_pct": 5.253377,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-12-31",
+      "model": "carry_forward",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.099134,
+        "20": 3.56594,
+        "21": 7.488779
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.651986,
+        "21": 0.348014
+      },
+      "margin_pp": 2.418479,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.401469,
+      "breach": true,
+      "breach_pp": 0.470325,
+      "frozen_arrears_pct": 5.248936,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-12-31",
+      "model": "boosting",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.099134,
+        "20": 3.56594,
+        "21": 7.488779
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.651986,
+        "21": 0.348014
+      },
+      "margin_pp": 2.418479,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.401469,
+      "breach": true,
+      "breach_pp": 0.470325,
+      "frozen_arrears_pct": 5.248936,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2022-12-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.099246,
+        "20": 3.566052,
+        "21": 7.488891
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.652014,
+        "21": 0.347986
+      },
+      "margin_pp": 2.418472,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.401377,
+      "breach": true,
+      "breach_pp": 0.470233,
+      "frozen_arrears_pct": 5.248838,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-01-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 0.898687,
+        "20": 3.508217,
+        "21": 7.18524
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.358558,
+        "20": 0.0,
+        "21": 0.641442
+      },
+      "margin_pp": 2.688645,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.842904,
+      "breach": true,
+      "breach_pp": 0.91176,
+      "frozen_arrears_pct": 5.845642,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-01-31",
+      "model": "ridge_system",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.117583,
+        "20": 4.002044,
+        "21": 7.514035
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.403801,
+        "20": 0.0,
+        "21": 0.596199
+      },
+      "margin_pp": 2.667873,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.554449,
+      "breach": true,
+      "breach_pp": 0.623305,
+      "frozen_arrears_pct": 5.568669,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-01-31",
+      "model": "carry_forward",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.117583,
+        "20": 4.002044,
+        "21": 7.514035
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.403801,
+        "20": 0.0,
+        "21": 0.596199
+      },
+      "margin_pp": 2.667873,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.554449,
+      "breach": true,
+      "breach_pp": 0.623305,
+      "frozen_arrears_pct": 5.568669,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-01-31",
+      "model": "boosting",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.117583,
+        "20": 4.002044,
+        "21": 7.514035
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.403801,
+        "20": 0.0,
+        "21": 0.596199
+      },
+      "margin_pp": 2.667873,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.554449,
+      "breach": true,
+      "breach_pp": 0.623305,
+      "frozen_arrears_pct": 5.568669,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-01-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.112068,
+        "20": 3.996529,
+        "21": 7.508519
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.402938,
+        "20": 0.0,
+        "21": 0.597062
+      },
+      "margin_pp": 2.668269,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.559947,
+      "breach": true,
+      "breach_pp": 0.628803,
+      "frozen_arrears_pct": 5.573948,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-02-28",
+      "model": "ridge_macro",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.017955,
+        "20": 3.547108,
+        "21": 7.108381
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.611365,
+        "21": 0.388635
+      },
+      "margin_pp": 2.714257,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.011389,
+      "breach": true,
+      "breach_pp": 1.080245,
+      "frozen_arrears_pct": 5.828615,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-02-28",
+      "model": "ridge_system",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.231029,
+        "20": 3.881206,
+        "21": 7.263996
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.689624,
+        "21": 0.310376
+      },
+      "margin_pp": 2.698437,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.721896,
+      "breach": true,
+      "breach_pp": 0.790752,
+      "frozen_arrears_pct": 5.542145,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-02-28",
+      "model": "carry_forward",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.231029,
+        "20": 3.881206,
+        "21": 7.263996
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.689624,
+        "21": 0.310376
+      },
+      "margin_pp": 2.698437,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.721896,
+      "breach": true,
+      "breach_pp": 0.790752,
+      "frozen_arrears_pct": 5.542145,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-02-28",
+      "model": "boosting",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.231029,
+        "20": 3.881206,
+        "21": 7.263996
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.689624,
+        "21": 0.310376
+      },
+      "margin_pp": 2.698437,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.721896,
+      "breach": true,
+      "breach_pp": 0.790752,
+      "frozen_arrears_pct": 5.542145,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-02-28",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.931144,
+      "forecast_pct": {
+        "19": 1.223079,
+        "20": 3.873255,
+        "21": 7.256046
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.687273,
+        "21": 0.312727
+      },
+      "margin_pp": 2.698912,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.73059,
+      "breach": true,
+      "breach_pp": 0.799446,
+      "frozen_arrears_pct": 5.550748,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-03-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.212773,
+        "20": 3.514078,
+        "21": 7.038944
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.5995,
+        "21": 0.4005
+      },
+      "margin_pp": 2.776224,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.175651,
+      "breach": true,
+      "breach_pp": 1.249863,
+      "frozen_arrears_pct": 5.918605,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-03-31",
+      "model": "ridge_system",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.189017,
+        "20": 3.522496,
+        "21": 6.853513
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.57872,
+        "21": 0.42128
+      },
+      "margin_pp": 2.778879,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.248509,
+      "breach": true,
+      "breach_pp": 1.322721,
+      "frozen_arrears_pct": 5.994578,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-03-31",
+      "model": "carry_forward",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.189017,
+        "20": 3.522496,
+        "21": 6.853513
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.57872,
+        "21": 0.42128
+      },
+      "margin_pp": 2.778879,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.248509,
+      "breach": true,
+      "breach_pp": 1.322721,
+      "frozen_arrears_pct": 5.994578,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-03-31",
+      "model": "boosting",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.189017,
+        "20": 3.522496,
+        "21": 6.853513
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.57872,
+        "21": 0.42128
+      },
+      "margin_pp": 2.778879,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.248509,
+      "breach": true,
+      "breach_pp": 1.322721,
+      "frozen_arrears_pct": 5.994578,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-03-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.17414,
+        "20": 3.507618,
+        "21": 6.838636
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.574253,
+        "21": 0.425747
+      },
+      "margin_pp": 2.77945,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.264168,
+      "breach": true,
+      "breach_pp": 1.33838,
+      "frozen_arrears_pct": 6.010906,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-04-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.60067,
+        "20": 3.921026,
+        "21": 7.527706
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 1.0,
+        "21": 0.0
+      },
+      "margin_pp": 2.717777,
+      "cap_binds": false,
+      "realized_arrears_pct": 4.789792,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.566789,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-04-30",
+      "model": "ridge_system",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.376959,
+        "20": 3.722044,
+        "21": 7.263414
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 1.0,
+        "21": 0.0
+      },
+      "margin_pp": 2.717777,
+      "cap_binds": false,
+      "realized_arrears_pct": 4.789792,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.566789,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-04-30",
+      "model": "carry_forward",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.376959,
+        "20": 3.722044,
+        "21": 7.263414
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 1.0,
+        "21": 0.0
+      },
+      "margin_pp": 2.717777,
+      "cap_binds": false,
+      "realized_arrears_pct": 4.789792,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.566789,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-04-30",
+      "model": "boosting",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.376959,
+        "20": 3.722044,
+        "21": 7.263414
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 1.0,
+        "21": 0.0
+      },
+      "margin_pp": 2.717777,
+      "cap_binds": false,
+      "realized_arrears_pct": 4.789792,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.566789,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-04-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.369009,
+        "20": 3.714093,
+        "21": 7.255464
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 1.0,
+        "21": 0.0
+      },
+      "margin_pp": 2.717777,
+      "cap_binds": false,
+      "realized_arrears_pct": 4.789792,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.566789,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-05-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.523855,
+        "20": 4.080229,
+        "21": 7.609883
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.760441,
+        "21": 0.239559
+      },
+      "margin_pp": 2.513071,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.84535,
+      "breach": true,
+      "breach_pp": 0.919562,
+      "frozen_arrears_pct": 5.726313,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-05-31",
+      "model": "ridge_system",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.317472,
+        "20": 3.938485,
+        "21": 7.417496
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.716212,
+        "21": 0.283788
+      },
+      "margin_pp": 2.513642,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.003502,
+      "breach": true,
+      "breach_pp": 1.077714,
+      "frozen_arrears_pct": 5.878081,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-05-31",
+      "model": "carry_forward",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.317472,
+        "20": 3.938485,
+        "21": 7.417496
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.716212,
+        "21": 0.283788
+      },
+      "margin_pp": 2.513642,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.003502,
+      "breach": true,
+      "breach_pp": 1.077714,
+      "frozen_arrears_pct": 5.878081,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-05-31",
+      "model": "boosting",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.317472,
+        "20": 3.938485,
+        "21": 7.417496
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.716212,
+        "21": 0.283788
+      },
+      "margin_pp": 2.513642,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.003502,
+      "breach": true,
+      "breach_pp": 1.077714,
+      "frozen_arrears_pct": 5.878081,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-05-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.309522,
+        "20": 3.930535,
+        "21": 7.409546
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.713926,
+        "21": 0.286074
+      },
+      "margin_pp": 2.513671,
+      "cap_binds": true,
+      "realized_arrears_pct": 6.011673,
+      "breach": true,
+      "breach_pp": 1.085885,
+      "frozen_arrears_pct": 5.885922,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-06-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.868123,
+        "20": 4.47494,
+        "21": 7.853303
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.866548,
+        "21": 0.133452
+      },
+      "margin_pp": 2.217961,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.416973,
+      "breach": true,
+      "breach_pp": 0.491185,
+      "frozen_arrears_pct": 5.360736,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-06-30",
+      "model": "ridge_system",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.617771,
+        "20": 4.274188,
+        "21": 7.513202
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.798828,
+        "21": 0.201172
+      },
+      "margin_pp": 2.221004,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.666296,
+      "breach": true,
+      "breach_pp": 0.740508,
+      "frozen_arrears_pct": 5.596992,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-06-30",
+      "model": "carry_forward",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.612664,
+        "20": 4.272609,
+        "21": 7.516296
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.798631,
+        "21": 0.201369
+      },
+      "margin_pp": 2.221013,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.667021,
+      "breach": true,
+      "breach_pp": 0.741233,
+      "frozen_arrears_pct": 5.597679,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-06-30",
+      "model": "boosting",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.612664,
+        "20": 4.272609,
+        "21": 7.516296
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.798631,
+        "21": 0.201369
+      },
+      "margin_pp": 2.221013,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.667021,
+      "breach": true,
+      "breach_pp": 0.741233,
+      "frozen_arrears_pct": 5.597679,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-06-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.925788,
+      "forecast_pct": {
+        "19": 1.609032,
+        "20": 4.268977,
+        "21": 7.512664
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.797511,
+        "21": 0.202489
+      },
+      "margin_pp": 2.221063,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.671144,
+      "breach": true,
+      "breach_pp": 0.745356,
+      "frozen_arrears_pct": 5.601585,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-07-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.978693,
+        "20": 4.658681,
+        "21": 8.275087
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.93017,
+        "21": 0.06983
+      },
+      "margin_pp": 2.041862,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.545269,
+      "breach": true,
+      "breach_pp": 0.634055,
+      "frozen_arrears_pct": 5.455929,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-07-31",
+      "model": "ridge_system",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.917884,
+        "20": 4.595546,
+        "21": 8.110659
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.910197,
+        "21": 0.089803
+      },
+      "margin_pp": 2.043834,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.617846,
+      "breach": true,
+      "breach_pp": 0.706632,
+      "frozen_arrears_pct": 5.52564,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-07-31",
+      "model": "carry_forward",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.753047,
+        "20": 4.484011,
+        "21": 8.128941
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.882795,
+        "21": 0.117205
+      },
+      "margin_pp": 2.046539,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.717418,
+      "breach": true,
+      "breach_pp": 0.806204,
+      "frozen_arrears_pct": 5.621278,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-07-31",
+      "model": "boosting",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.753047,
+        "20": 4.484011,
+        "21": 8.128941
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.882795,
+        "21": 0.117205
+      },
+      "margin_pp": 2.046539,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.717418,
+      "breach": true,
+      "breach_pp": 0.806204,
+      "frozen_arrears_pct": 5.621278,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-07-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.75076,
+        "20": 4.481724,
+        "21": 8.126654
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.882168,
+        "21": 0.117832
+      },
+      "margin_pp": 2.046601,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.719697,
+      "breach": true,
+      "breach_pp": 0.808483,
+      "frozen_arrears_pct": 5.623468,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-08-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.996988,
+        "20": 4.636468,
+        "21": 8.273656
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.924462,
+        "21": 0.075538
+      },
+      "margin_pp": 1.994947,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.774958,
+      "breach": true,
+      "breach_pp": 0.863744,
+      "frozen_arrears_pct": 5.528637,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-08-31",
+      "model": "ridge_system",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.989349,
+        "20": 4.638655,
+        "21": 8.282078
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.925192,
+        "21": 0.074808
+      },
+      "margin_pp": 1.994883,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.772319,
+      "breach": true,
+      "breach_pp": 0.861105,
+      "frozen_arrears_pct": 5.52598,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-08-31",
+      "model": "carry_forward",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.79849,
+        "20": 4.573759,
+        "21": 8.272863
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.908774,
+        "21": 0.091226
+      },
+      "margin_pp": 1.996327,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.831705,
+      "breach": true,
+      "breach_pp": 0.920491,
+      "frozen_arrears_pct": 5.585754,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-08-31",
+      "model": "boosting",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.896673,
+        "20": 4.603192,
+        "21": 8.32724
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.917288,
+        "21": 0.082712
+      },
+      "margin_pp": 1.995578,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.800906,
+      "breach": true,
+      "breach_pp": 0.889692,
+      "frozen_arrears_pct": 5.554754,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-08-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.802074,
+        "20": 4.577343,
+        "21": 8.276447
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.909743,
+        "21": 0.090257
+      },
+      "margin_pp": 1.996242,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.8282,
+      "breach": true,
+      "breach_pp": 0.916986,
+      "frozen_arrears_pct": 5.582226,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-09-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.971728,
+        "20": 4.797684,
+        "21": 8.24308
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.967049,
+        "21": 0.032951
+      },
+      "margin_pp": 2.078111,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.35423,
+      "breach": true,
+      "breach_pp": 0.443016,
+      "frozen_arrears_pct": 5.198644,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-09-30",
+      "model": "ridge_system",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.030675,
+        "20": 4.881371,
+        "21": 8.477296
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.991701,
+        "21": 0.008299
+      },
+      "margin_pp": 2.077019,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.266182,
+      "breach": true,
+      "breach_pp": 0.354968,
+      "frozen_arrears_pct": 5.118021,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-09-30",
+      "model": "carry_forward",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.818607,
+        "20": 4.771452,
+        "21": 8.277461
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.960137,
+        "21": 0.039863
+      },
+      "margin_pp": 2.078418,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.378917,
+      "breach": true,
+      "breach_pp": 0.467703,
+      "frozen_arrears_pct": 5.221249,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-09-30",
+      "model": "boosting",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.852769,
+        "20": 4.724485,
+        "21": 8.320389
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.948072,
+        "21": 0.051928
+      },
+      "margin_pp": 2.078952,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.422008,
+      "breach": true,
+      "breach_pp": 0.510794,
+      "frozen_arrears_pct": 5.260705,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-09-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 1.827031,
+        "20": 4.779876,
+        "21": 8.285885
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.962539,
+        "21": 0.037461
+      },
+      "margin_pp": 2.078311,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.370336,
+      "breach": true,
+      "breach_pp": 0.459122,
+      "frozen_arrears_pct": 5.213391,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-10-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.48325,
+        "20": 4.909955,
+        "21": 8.602757
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.999659,
+        "21": 0.000341
+      },
+      "margin_pp": 2.057295,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.241571,
+      "breach": true,
+      "breach_pp": 0.330357,
+      "frozen_arrears_pct": 5.035799,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-10-31",
+      "model": "ridge_system",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.535312,
+        "20": 5.039439,
+        "21": 8.844113
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.051206,
+        "20": 0.948794,
+        "21": 0.0
+      },
+      "margin_pp": 2.046365,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.057005,
+      "breach": true,
+      "breach_pp": 0.145791,
+      "frozen_arrears_pct": 4.860335,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-10-31",
+      "model": "carry_forward",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.336118,
+        "20": 4.789792,
+        "21": 8.588416
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.968035,
+        "21": 0.031965
+      },
+      "margin_pp": 2.05772,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.371445,
+      "breach": true,
+      "breach_pp": 0.460231,
+      "frozen_arrears_pct": 5.154298,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-10-31",
+      "model": "boosting",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.399134,
+        "20": 5.220952,
+        "21": 8.79163
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.109766,
+        "20": 0.890234,
+        "21": 0.0
+      },
+      "margin_pp": 2.033871,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.847533,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.661132,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-10-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.911214,
+      "forecast_pct": {
+        "19": 2.356124,
+        "20": 4.809797,
+        "21": 8.608421
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.0,
+        "20": 0.973302,
+        "21": 0.026698
+      },
+      "margin_pp": 2.057649,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.349816,
+      "breach": true,
+      "breach_pp": 0.438602,
+      "frozen_arrears_pct": 5.134563,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-11-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.025993,
+        "20": 4.991033,
+        "21": 8.510634
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.032403,
+        "20": 0.967597,
+        "21": 0.0
+      },
+      "margin_pp": 1.981425,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.069965,
+      "breach": true,
+      "breach_pp": 0.175008,
+      "frozen_arrears_pct": 4.999921,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-11-30",
+      "model": "ridge_system",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.069887,
+        "20": 5.012819,
+        "21": 8.665734
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.040049,
+        "20": 0.959951,
+        "21": 0.0
+      },
+      "margin_pp": 1.979858,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.042477,
+      "breach": true,
+      "breach_pp": 0.14752,
+      "frozen_arrears_pct": 4.973029,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-11-30",
+      "model": "carry_forward",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.84113,
+        "20": 4.988762,
+        "21": 8.564456
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.029802,
+        "20": 0.970198,
+        "21": 0.0
+      },
+      "margin_pp": 1.981958,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.079316,
+      "breach": true,
+      "breach_pp": 0.184359,
+      "frozen_arrears_pct": 5.00907,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-11-30",
+      "model": "boosting",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.926697,
+        "20": 5.007051,
+        "21": 8.638641
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.03639,
+        "20": 0.96361,
+        "21": 0.0
+      },
+      "margin_pp": 1.980608,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.055632,
+      "breach": true,
+      "breach_pp": 0.160675,
+      "frozen_arrears_pct": 4.985899,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-11-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.863013,
+        "20": 5.010645,
+        "21": 8.586339
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.036754,
+        "20": 0.963246,
+        "21": 0.0
+      },
+      "margin_pp": 1.980533,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.054324,
+      "breach": true,
+      "breach_pp": 0.159367,
+      "frozen_arrears_pct": 4.984619,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-12-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.989658,
+        "20": 4.995025,
+        "21": 8.582692
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.033296,
+        "20": 0.966704,
+        "21": 0.0
+      },
+      "margin_pp": 1.869986,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.281954,
+      "breach": true,
+      "breach_pp": 0.386997,
+      "frozen_arrears_pct": 5.238986,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-12-31",
+      "model": "ridge_system",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.998282,
+        "20": 4.994359,
+        "21": 8.698166
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.033177,
+        "20": 0.966823,
+        "21": 0.0
+      },
+      "margin_pp": 1.870005,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.282411,
+      "breach": true,
+      "breach_pp": 0.387454,
+      "frozen_arrears_pct": 5.239436,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-12-31",
+      "model": "carry_forward",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.766579,
+        "20": 4.925653,
+        "21": 8.607287
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.009717,
+        "20": 0.990283,
+        "21": 0.0
+      },
+      "margin_pp": 1.87377,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.372577,
+      "breach": true,
+      "breach_pp": 0.47762,
+      "frozen_arrears_pct": 5.328116,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-12-31",
+      "model": "boosting",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.025703,
+        "20": 5.124023,
+        "21": 8.624391
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.073932,
+        "20": 0.926068,
+        "21": 0.0
+      },
+      "margin_pp": 1.863466,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.125777,
+      "breach": true,
+      "breach_pp": 0.23082,
+      "frozen_arrears_pct": 5.085383,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2023-12-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.794127,
+        "20": 4.953202,
+        "21": 8.634836
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.018437,
+        "20": 0.981563,
+        "21": 0.0
+      },
+      "margin_pp": 1.872371,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.339062,
+      "breach": true,
+      "breach_pp": 0.444105,
+      "frozen_arrears_pct": 5.295153,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-01-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.932594,
+        "20": 5.280324,
+        "21": 8.876693
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.115113,
+        "20": 0.884887,
+        "21": 0.0
+      },
+      "margin_pp": 1.743995,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.184917,
+      "breach": true,
+      "breach_pp": 0.28996,
+      "frozen_arrears_pct": 5.125858,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-01-31",
+      "model": "ridge_system",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.057219,
+        "20": 5.203156,
+        "21": 8.898498
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.097967,
+        "20": 0.902033,
+        "21": 0.0
+      },
+      "margin_pp": 1.746267,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.248372,
+      "breach": true,
+      "breach_pp": 0.353415,
+      "frozen_arrears_pct": 5.187555,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-01-31",
+      "model": "carry_forward",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.884785,
+        "20": 5.291524,
+        "21": 8.925284
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.116407,
+        "20": 0.883593,
+        "21": 0.0
+      },
+      "margin_pp": 1.743824,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.180129,
+      "breach": true,
+      "breach_pp": 0.285172,
+      "frozen_arrears_pct": 5.121203,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-01-31",
+      "model": "boosting",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.013679,
+        "20": 5.184033,
+        "21": 8.947042
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.091181,
+        "20": 0.908819,
+        "21": 0.0
+      },
+      "margin_pp": 1.747166,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.273487,
+      "breach": true,
+      "breach_pp": 0.37853,
+      "frozen_arrears_pct": 5.211973,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-01-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.912722,
+        "20": 5.319461,
+        "21": 8.953221
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.124607,
+        "20": 0.875393,
+        "21": 0.0
+      },
+      "margin_pp": 1.742737,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.149779,
+      "breach": true,
+      "breach_pp": 0.254822,
+      "frozen_arrears_pct": 5.091694,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-02-29",
+      "model": "ridge_macro",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.964433,
+        "20": 5.508332,
+        "21": 9.085042
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.173079,
+        "20": 0.826921,
+        "21": 0.0
+      },
+      "margin_pp": 1.707053,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.05625,
+      "breach": true,
+      "breach_pp": 0.161293,
+      "frozen_arrears_pct": 4.99931,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-02-29",
+      "model": "ridge_system",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.178295,
+        "20": 5.52956,
+        "21": 9.187733
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.189362,
+        "20": 0.810638,
+        "21": 0.0
+      },
+      "margin_pp": 1.704715,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.990337,
+      "breach": true,
+      "breach_pp": 0.09538,
+      "frozen_arrears_pct": 4.93576,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-02-29",
+      "model": "carry_forward",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.904796,
+        "20": 5.501724,
+        "21": 9.118893
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.16869,
+        "20": 0.83131,
+        "21": 0.0
+      },
+      "margin_pp": 1.707683,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.074015,
+      "breach": true,
+      "breach_pp": 0.179058,
+      "frozen_arrears_pct": 5.016439,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-02-29",
+      "model": "boosting",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 2.177178,
+        "20": 5.366545,
+        "21": 9.203595
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.147862,
+        "20": 0.852138,
+        "21": 0.0
+      },
+      "margin_pp": 1.710674,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.158324,
+      "breach": true,
+      "breach_pp": 0.263367,
+      "frozen_arrears_pct": 5.097726,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-02-29",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.894957,
+      "forecast_pct": {
+        "19": 1.949654,
+        "20": 5.546582,
+        "21": 9.163751
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.181162,
+        "20": 0.818838,
+        "21": 0.0
+      },
+      "margin_pp": 1.705893,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.023533,
+      "breach": true,
+      "breach_pp": 0.128576,
+      "frozen_arrears_pct": 4.967765,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-03-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.607674,
+        "20": 5.236542,
+        "21": 8.808123
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.095169,
+        "20": 0.904831,
+        "21": 0.0
+      },
+      "margin_pp": 1.585548,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.14182,
+      "breach": true,
+      "breach_pp": 0.250633,
+      "frozen_arrears_pct": 5.184544,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-03-31",
+      "model": "ridge_system",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.90529,
+        "20": 5.250544,
+        "21": 8.92933
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.107423,
+        "20": 0.892577,
+        "21": 0.0
+      },
+      "margin_pp": 1.583897,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.094214,
+      "breach": true,
+      "breach_pp": 0.203027,
+      "frozen_arrears_pct": 5.138365,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-03-31",
+      "model": "carry_forward",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.607674,
+        "20": 5.236542,
+        "21": 8.808123
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.095169,
+        "20": 0.904831,
+        "21": 0.0
+      },
+      "margin_pp": 1.585548,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.14182,
+      "breach": true,
+      "breach_pp": 0.250633,
+      "frozen_arrears_pct": 5.184544,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-03-31",
+      "model": "boosting",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.823655,
+        "20": 5.208216,
+        "21": 8.855599
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.093669,
+        "20": 0.906331,
+        "21": 0.0
+      },
+      "margin_pp": 1.585751,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.147646,
+      "breach": true,
+      "breach_pp": 0.256459,
+      "frozen_arrears_pct": 5.190195,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-03-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.652532,
+        "20": 5.2814,
+        "21": 8.852981
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.10753,
+        "20": 0.89247,
+        "21": 0.0
+      },
+      "margin_pp": 1.583882,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.093797,
+      "breach": true,
+      "breach_pp": 0.20261,
+      "frozen_arrears_pct": 5.137961,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-04-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.663123,
+        "20": 5.24017,
+        "21": 9.347046
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.097562,
+        "20": 0.902438,
+        "21": 0.0
+      },
+      "margin_pp": 1.464044,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.569523,
+      "breach": true,
+      "breach_pp": 0.678336,
+      "frozen_arrears_pct": 5.592802,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-04-30",
+      "model": "ridge_system",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.923432,
+        "20": 5.270258,
+        "21": 9.296243
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.113263,
+        "20": 0.886737,
+        "21": 0.0
+      },
+      "margin_pp": 1.460955,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.503672,
+      "breach": true,
+      "breach_pp": 0.612485,
+      "frozen_arrears_pct": 5.52905,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-04-30",
+      "model": "carry_forward",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.663123,
+        "20": 5.24017,
+        "21": 9.347046
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.097562,
+        "20": 0.902438,
+        "21": 0.0
+      },
+      "margin_pp": 1.464044,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.569523,
+      "breach": true,
+      "breach_pp": 0.678336,
+      "frozen_arrears_pct": 5.592802,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-04-30",
+      "model": "boosting",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.990408,
+        "20": 5.234843,
+        "21": 9.324444
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.105922,
+        "20": 0.894078,
+        "21": 0.0
+      },
+      "margin_pp": 1.462399,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.534461,
+      "breach": true,
+      "breach_pp": 0.643274,
+      "frozen_arrears_pct": 5.558857,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-04-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.711137,
+        "20": 5.288184,
+        "21": 9.39506
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.110985,
+        "20": 0.889015,
+        "21": 0.0
+      },
+      "margin_pp": 1.461404,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.513227,
+      "breach": true,
+      "breach_pp": 0.62204,
+      "frozen_arrears_pct": 5.538301,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-05-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.591598,
+        "20": 5.186449,
+        "21": 9.243725
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.082135,
+        "20": 0.917865,
+        "21": 0.0
+      },
+      "margin_pp": 1.42702,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.62326,
+      "breach": true,
+      "breach_pp": 0.732073,
+      "frozen_arrears_pct": 5.51049,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-05-31",
+      "model": "ridge_system",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.782156,
+        "20": 5.136587,
+        "21": 9.244378
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.073157,
+        "20": 0.926843,
+        "21": 0.0
+      },
+      "margin_pp": 1.428883,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.659573,
+      "breach": true,
+      "breach_pp": 0.768386,
+      "frozen_arrears_pct": 5.544504,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-05-31",
+      "model": "carry_forward",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.591598,
+        "20": 5.186449,
+        "21": 9.243725
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.082135,
+        "20": 0.917865,
+        "21": 0.0
+      },
+      "margin_pp": 1.42702,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.62326,
+      "breach": true,
+      "breach_pp": 0.732073,
+      "frozen_arrears_pct": 5.51049,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-05-31",
+      "model": "boosting",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.849941,
+        "20": 5.115077,
+        "21": 9.30352
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.06857,
+        "20": 0.93143,
+        "21": 0.0
+      },
+      "margin_pp": 1.429835,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.678126,
+      "breach": true,
+      "breach_pp": 0.786939,
+      "frozen_arrears_pct": 5.561883,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-05-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.639612,
+        "20": 5.234463,
+        "21": 9.291739
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.095491,
+        "20": 0.904509,
+        "21": 0.0
+      },
+      "margin_pp": 1.424247,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.569237,
+      "breach": true,
+      "breach_pp": 0.67805,
+      "frozen_arrears_pct": 5.459887,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-06-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.566615,
+        "20": 5.409922,
+        "21": 9.680568
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.134971,
+        "20": 0.865029,
+        "21": 0.0
+      },
+      "margin_pp": 1.3836,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.594964,
+      "breach": true,
+      "breach_pp": 0.703777,
+      "frozen_arrears_pct": 5.468075,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-06-30",
+      "model": "ridge_system",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.812826,
+        "20": 5.38395,
+        "21": 9.626031
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.137986,
+        "20": 0.862014,
+        "21": 0.0
+      },
+      "margin_pp": 1.382984,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.582096,
+      "breach": true,
+      "breach_pp": 0.690909,
+      "frozen_arrears_pct": 5.455984,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-06-30",
+      "model": "carry_forward",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.566615,
+        "20": 5.409922,
+        "21": 9.680568
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.134971,
+        "20": 0.865029,
+        "21": 0.0
+      },
+      "margin_pp": 1.3836,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.594964,
+      "breach": true,
+      "breach_pp": 0.703777,
+      "frozen_arrears_pct": 5.468075,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-06-30",
+      "model": "boosting",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.81061,
+        "20": 5.369156,
+        "21": 9.688699
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.134316,
+        "20": 0.865684,
+        "21": 0.0
+      },
+      "margin_pp": 1.383734,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.597761,
+      "breach": true,
+      "breach_pp": 0.706574,
+      "frozen_arrears_pct": 5.470703,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-06-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.891187,
+      "forecast_pct": {
+        "19": 1.61534,
+        "20": 5.458647,
+        "21": 9.729294
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.147649,
+        "20": 0.852351,
+        "21": 0.0
+      },
+      "margin_pp": 1.381008,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.540845,
+      "breach": true,
+      "breach_pp": 0.649658,
+      "frozen_arrears_pct": 5.417227,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-07-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.909996,
+        "20": 5.610943,
+        "21": 9.968246
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.217368,
+        "20": 0.782632,
+        "21": 0.0
+      },
+      "margin_pp": 1.321974,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.448463,
+      "breach": true,
+      "breach_pp": 0.641986,
+      "frozen_arrears_pct": 5.307134,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-07-31",
+      "model": "ridge_system",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 2.155077,
+        "20": 5.666086,
+        "21": 9.975476
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.244832,
+        "20": 0.755168,
+        "21": 0.0
+      },
+      "margin_pp": 1.31751,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.328875,
+      "breach": true,
+      "breach_pp": 0.522398,
+      "frozen_arrears_pct": 5.195542,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-07-31",
+      "model": "carry_forward",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.909996,
+        "20": 5.610943,
+        "21": 9.968246
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.217368,
+        "20": 0.782632,
+        "21": 0.0
+      },
+      "margin_pp": 1.321974,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.448463,
+      "breach": true,
+      "breach_pp": 0.641986,
+      "frozen_arrears_pct": 5.307134,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-07-31",
+      "model": "boosting",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 2.045881,
+        "20": 5.61057,
+        "21": 9.948402
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.225572,
+        "20": 0.774428,
+        "21": 0.0
+      },
+      "margin_pp": 1.320641,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.41274,
+      "breach": true,
+      "breach_pp": 0.606263,
+      "frozen_arrears_pct": 5.2738,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-07-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.958721,
+        "20": 5.659669,
+        "21": 10.016971
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.230533,
+        "20": 0.769467,
+        "21": 0.0
+      },
+      "margin_pp": 1.319834,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.391137,
+      "breach": true,
+      "breach_pp": 0.58466,
+      "frozen_arrears_pct": 5.253641,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-08-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.708953,
+        "20": 5.756857,
+        "21": 10.016937
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.627163,
+        "20": 0.0,
+        "21": 0.372837
+      },
+      "margin_pp": 1.293157,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.12561,
+      "breach": true,
+      "breach_pp": 0.319133,
+      "frozen_arrears_pct": 5.128778,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-08-31",
+      "model": "ridge_system",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.876908,
+        "20": 5.7423,
+        "21": 9.889328
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.634372,
+        "20": 0.0,
+        "21": 0.365628
+      },
+      "margin_pp": 1.29072,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.06985,
+      "breach": true,
+      "breach_pp": 0.263373,
+      "frozen_arrears_pct": 5.075377,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-08-31",
+      "model": "carry_forward",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.708953,
+        "20": 5.756857,
+        "21": 10.016937
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.627163,
+        "20": 0.0,
+        "21": 0.372837
+      },
+      "margin_pp": 1.293157,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.12561,
+      "breach": true,
+      "breach_pp": 0.319133,
+      "frozen_arrears_pct": 5.128778,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-08-31",
+      "model": "boosting",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.93321,
+        "20": 5.685127,
+        "21": 10.011677
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.64433,
+        "20": 0.0,
+        "21": 0.35567
+      },
+      "margin_pp": 1.287353,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.992817,
+      "breach": true,
+      "breach_pp": 0.18634,
+      "frozen_arrears_pct": 5.001602,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-08-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.761259,
+        "20": 5.809163,
+        "21": 10.069243
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.633459,
+        "20": 0.0,
+        "21": 0.366541
+      },
+      "margin_pp": 1.291029,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.07691,
+      "breach": true,
+      "breach_pp": 0.270433,
+      "frozen_arrears_pct": 5.082138,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-09-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.626654,
+        "20": 5.51154,
+        "21": 9.963456
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.61858,
+        "20": 0.0,
+        "21": 0.38142
+      },
+      "margin_pp": 1.273575,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.798571,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.724198,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-09-30",
+      "model": "ridge_system",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.626654,
+        "20": 5.51154,
+        "21": 9.963456
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.61858,
+        "20": 0.0,
+        "21": 0.38142
+      },
+      "margin_pp": 1.273575,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.798571,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.724198,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-09-30",
+      "model": "carry_forward",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.626654,
+        "20": 5.51154,
+        "21": 9.963456
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.61858,
+        "20": 0.0,
+        "21": 0.38142
+      },
+      "margin_pp": 1.273575,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.798571,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.724198,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-09-30",
+      "model": "boosting",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.697342,
+        "20": 5.489843,
+        "21": 9.998825
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.625472,
+        "20": 0.0,
+        "21": 0.374528
+      },
+      "margin_pp": 1.270831,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.748564,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.675505,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-09-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.67896,
+        "20": 5.563846,
+        "21": 10.015761
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.624854,
+        "20": 0.0,
+        "21": 0.375146
+      },
+      "margin_pp": 1.271077,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.75305,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.679873,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-10-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.784697,
+        "20": 5.978697,
+        "21": 9.996773
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.279499,
+        "20": 0.720501,
+        "21": 0.0
+      },
+      "margin_pp": 1.223412,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.087548,
+      "breach": true,
+      "breach_pp": 0.281071,
+      "frozen_arrears_pct": 5.066002,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-10-31",
+      "model": "ridge_system",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.784697,
+        "20": 5.978697,
+        "21": 9.996773
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.279499,
+        "20": 0.720501,
+        "21": 0.0
+      },
+      "margin_pp": 1.223412,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.087548,
+      "breach": true,
+      "breach_pp": 0.281071,
+      "frozen_arrears_pct": 5.066002,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-10-31",
+      "model": "carry_forward",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.784697,
+        "20": 5.978697,
+        "21": 9.996773
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.279499,
+        "20": 0.720501,
+        "21": 0.0
+      },
+      "margin_pp": 1.223412,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.087548,
+      "breach": true,
+      "breach_pp": 0.281071,
+      "frozen_arrears_pct": 5.066002,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-10-31",
+      "model": "boosting",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.783653,
+        "20": 5.964121,
+        "21": 10.060904
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.276917,
+        "20": 0.723083,
+        "21": 0.0
+      },
+      "margin_pp": 1.223968,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.097953,
+      "breach": true,
+      "breach_pp": 0.291476,
+      "frozen_arrears_pct": 5.076317,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-10-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.806477,
+      "forecast_pct": {
+        "19": 1.846877,
+        "20": 6.040877,
+        "21": 10.058953
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.294325,
+        "20": 0.705675,
+        "21": 0.0
+      },
+      "margin_pp": 1.220215,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.027797,
+      "breach": true,
+      "breach_pp": 0.22132,
+      "frozen_arrears_pct": 5.006767,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-11-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.910712,
+        "20": 5.955475,
+        "21": 10.020558
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.28585,
+        "20": 0.71415,
+        "21": 0.0
+      },
+      "margin_pp": 1.198624,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.950955,
+      "breach": true,
+      "breach_pp": 0.151677,
+      "frozen_arrears_pct": 5.156074,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-11-30",
+      "model": "ridge_system",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.910712,
+        "20": 5.955475,
+        "21": 10.020558
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.28585,
+        "20": 0.71415,
+        "21": 0.0
+      },
+      "margin_pp": 1.198624,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.950955,
+      "breach": true,
+      "breach_pp": 0.151677,
+      "frozen_arrears_pct": 5.156074,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-11-30",
+      "model": "carry_forward",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.910712,
+        "20": 5.955475,
+        "21": 10.020558
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.28585,
+        "20": 0.71415,
+        "21": 0.0
+      },
+      "margin_pp": 1.198624,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.950955,
+      "breach": true,
+      "breach_pp": 0.151677,
+      "frozen_arrears_pct": 5.156074,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-11-30",
+      "model": "boosting",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.925139,
+        "20": 5.93147,
+        "21": 10.08621
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.282601,
+        "20": 0.717399,
+        "21": 0.0
+      },
+      "margin_pp": 1.199393,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.963337,
+      "breach": true,
+      "breach_pp": 0.164059,
+      "frozen_arrears_pct": 5.169079,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-11-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.973787,
+        "20": 6.01855,
+        "21": 10.083633
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.301445,
+        "20": 0.698555,
+        "21": 0.0
+      },
+      "margin_pp": 1.194936,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.891536,
+      "breach": true,
+      "breach_pp": 0.092258,
+      "frozen_arrears_pct": 5.093666,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-12-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.902365,
+        "20": 6.171123,
+        "21": 10.139756
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.648322,
+        "20": 0.0,
+        "21": 0.351678
+      },
+      "margin_pp": 1.1196,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.766489,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.762832,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-12-31",
+      "model": "ridge_system",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.902365,
+        "20": 6.171123,
+        "21": 10.139756
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.648322,
+        "20": 0.0,
+        "21": 0.351678
+      },
+      "margin_pp": 1.1196,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.766489,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.762832,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-12-31",
+      "model": "carry_forward",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.902365,
+        "20": 6.171123,
+        "21": 10.139756
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.648322,
+        "20": 0.0,
+        "21": 0.351678
+      },
+      "margin_pp": 1.1196,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.766489,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.762832,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-12-31",
+      "model": "boosting",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.908613,
+        "20": 6.149849,
+        "21": 10.183747
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.650681,
+        "20": 0.0,
+        "21": 0.349319
+      },
+      "margin_pp": 1.118641,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.750607,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.747674,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2024-12-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 1.977376,
+        "20": 6.246133,
+        "21": 10.214767
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.657428,
+        "20": 0.0,
+        "21": 0.342572
+      },
+      "margin_pp": 1.1159,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.705182,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.70432,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-01-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.040717,
+        "20": 6.394927,
+        "21": 10.186889
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.366461,
+        "20": 0.633539,
+        "21": 0.0
+      },
+      "margin_pp": 1.072933,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.05163,
+      "breach": true,
+      "breach_pp": 0.252352,
+      "frozen_arrears_pct": 5.330984,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-01-31",
+      "model": "ridge_system",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.040717,
+        "20": 6.394927,
+        "21": 10.186889
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.366461,
+        "20": 0.633539,
+        "21": 0.0
+      },
+      "margin_pp": 1.072933,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.05163,
+      "breach": true,
+      "breach_pp": 0.252352,
+      "frozen_arrears_pct": 5.330984,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-01-31",
+      "model": "carry_forward",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.040717,
+        "20": 6.394927,
+        "21": 10.186889
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.366461,
+        "20": 0.633539,
+        "21": 0.0
+      },
+      "margin_pp": 1.072933,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.05163,
+      "breach": true,
+      "breach_pp": 0.252352,
+      "frozen_arrears_pct": 5.330984,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-01-31",
+      "model": "boosting",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.104888,
+        "20": 6.280221,
+        "21": 10.252177
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.354689,
+        "20": 0.645311,
+        "21": 0.0
+      },
+      "margin_pp": 1.075205,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.09877,
+      "breach": true,
+      "breach_pp": 0.299492,
+      "frozen_arrears_pct": 5.380676,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-01-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.137997,
+        "20": 6.492207,
+        "21": 10.284169
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.388803,
+        "20": 0.611197,
+        "21": 0.0
+      },
+      "margin_pp": 1.068622,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.962171,
+      "breach": true,
+      "breach_pp": 0.162893,
+      "frozen_arrears_pct": 5.23668,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-02-28",
+      "model": "ridge_macro",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.269191,
+        "20": 6.411575,
+        "21": 9.959469
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.38922,
+        "20": 0.61078,
+        "21": 0.0
+      },
+      "margin_pp": 1.113263,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.647208,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.862349,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-02-28",
+      "model": "ridge_system",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.24162,
+        "20": 6.419621,
+        "21": 9.97678
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.387827,
+        "20": 0.612173,
+        "21": 0.0
+      },
+      "margin_pp": 1.113503,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.652681,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.868055,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-02-28",
+      "model": "carry_forward",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.24162,
+        "20": 6.419621,
+        "21": 9.97678
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.387827,
+        "20": 0.612173,
+        "21": 0.0
+      },
+      "margin_pp": 1.113503,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.652681,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.868055,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-02-28",
+      "model": "boosting",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.265319,
+        "20": 6.330067,
+        "21": 10.04095
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.376601,
+        "20": 0.623399,
+        "21": 0.0
+      },
+      "margin_pp": 1.115435,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.696814,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.914065,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-02-28",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.799278,
+      "forecast_pct": {
+        "19": 2.339463,
+        "20": 6.517464,
+        "21": 10.074623
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.411246,
+        "20": 0.588754,
+        "21": 0.0
+      },
+      "margin_pp": 1.109472,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.560616,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.772075,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-03-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.054554,
+        "20": 5.956402,
+        "21": 9.278583
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.623085,
+        "20": 0.0,
+        "21": 0.376915
+      },
+      "margin_pp": 1.136012,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.751188,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.91838,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-03-31",
+      "model": "ridge_system",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.031239,
+        "20": 5.964572,
+        "21": 9.286579
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.621498,
+        "20": 0.0,
+        "21": 0.378502
+      },
+      "margin_pp": 1.136527,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.761631,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.928615,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-03-31",
+      "model": "carry_forward",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.031239,
+        "20": 5.964572,
+        "21": 9.286579
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.621498,
+        "20": 0.0,
+        "21": 0.378502
+      },
+      "margin_pp": 1.136527,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.761631,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.928615,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-03-31",
+      "model": "boosting",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.160509,
+        "20": 5.839671,
+        "21": 9.353521
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.288726,
+        "20": 0.711274,
+        "21": 0.0
+      },
+      "margin_pp": 1.13508,
+      "cap_binds": true,
+      "realized_arrears_pct": 5.086555,
+      "breach": true,
+      "breach_pp": 0.309155,
+      "frozen_arrears_pct": 5.305823,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-03-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.129082,
+        "20": 6.062415,
+        "21": 9.384422
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.634984,
+        "20": 0.0,
+        "21": 0.365016
+      },
+      "margin_pp": 1.13215,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.672883,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.841632,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-04-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.205594,
+        "20": 6.200797,
+        "21": 9.296957
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.637333,
+        "20": 0.0,
+        "21": 0.362667
+      },
+      "margin_pp": 1.198995,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.731259,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.772804,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-04-30",
+      "model": "ridge_system",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.204371,
+        "20": 6.199852,
+        "21": 9.295935
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.63717,
+        "20": 0.0,
+        "21": 0.36283
+      },
+      "margin_pp": 1.199063,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.732345,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.773818,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-04-30",
+      "model": "carry_forward",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.183816,
+        "20": 6.213974,
+        "21": 9.31351
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.636228,
+        "20": 0.0,
+        "21": 0.363772
+      },
+      "margin_pp": 1.199454,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.738656,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.779711,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-04-30",
+      "model": "boosting",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.210828,
+        "20": 6.129481,
+        "21": 9.320775
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.639017,
+        "20": 0.0,
+        "21": 0.360983
+      },
+      "margin_pp": 1.198297,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.719984,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.762275,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-04-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.290121,
+        "20": 6.32028,
+        "21": 9.419816
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.651138,
+        "20": 0.0,
+        "21": 0.348862
+      },
+      "margin_pp": 1.193268,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.638834,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.686493,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-05-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.252913,
+        "20": 6.036937,
+        "21": 9.171968
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.63514,
+        "20": 0.0,
+        "21": 0.36486
+      },
+      "margin_pp": 1.243806,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.840733,
+      "breach": true,
+      "breach_pp": 0.063333,
+      "frozen_arrears_pct": 4.783853,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-05-31",
+      "model": "ridge_system",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.247496,
+        "20": 6.031691,
+        "21": 9.166671
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.634363,
+        "20": 0.0,
+        "21": 0.365637
+      },
+      "margin_pp": 1.244177,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.845784,
+      "breach": true,
+      "breach_pp": 0.068384,
+      "frozen_arrears_pct": 4.788504,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-05-31",
+      "model": "carry_forward",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.22981,
+        "20": 6.04014,
+        "21": 9.184166
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.63367,
+        "20": 0.0,
+        "21": 0.36633
+      },
+      "margin_pp": 1.244509,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.850295,
+      "breach": true,
+      "breach_pp": 0.072895,
+      "frozen_arrears_pct": 4.792658,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-05-31",
+      "model": "boosting",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.379419,
+        "20": 6.033304,
+        "21": 9.249601
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.650958,
+        "20": 0.0,
+        "21": 0.349042
+      },
+      "margin_pp": 1.236236,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.737848,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.689109,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-05-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.327653,
+        "20": 6.137983,
+        "21": 9.282009
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.647739,
+        "20": 0.0,
+        "21": 0.352261
+      },
+      "margin_pp": 1.237776,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.758785,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.708389,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-06-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.4857,
+        "20": 6.31993,
+        "21": 9.204949
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.658935,
+        "20": 0.0,
+        "21": 0.341065
+      },
+      "margin_pp": 1.229061,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.481121,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.435978,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-06-30",
+      "model": "ridge_system",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.416508,
+        "20": 6.323702,
+        "21": 9.121033
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.647866,
+        "20": 0.0,
+        "21": 0.352134
+      },
+      "margin_pp": 1.234191,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.548282,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.499384,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-06-30",
+      "model": "carry_forward",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.397016,
+        "20": 6.334317,
+        "21": 9.13136
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.646531,
+        "20": 0.0,
+        "21": 0.353469
+      },
+      "margin_pp": 1.234809,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.556383,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.507032,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-06-30",
+      "model": "boosting",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.541645,
+        "20": 6.315846,
+        "21": 9.129567
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.660628,
+        "20": 0.0,
+        "21": 0.339372
+      },
+      "margin_pp": 1.228276,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.470848,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.426279,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-06-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.7774,
+      "forecast_pct": {
+        "19": 2.503322,
+        "20": 6.440623,
+        "21": 9.237665
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.662316,
+        "20": 0.0,
+        "21": 0.337684
+      },
+      "margin_pp": 1.227494,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.460606,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.41661,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-07-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.591783,
+        "20": 6.486815,
+        "21": 9.20024
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.66947,
+        "20": 0.0,
+        "21": 0.33053
+      },
+      "margin_pp": 1.210615,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.285747,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.241651,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-07-31",
+      "model": "ridge_system",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.575608,
+        "20": 6.472921,
+        "21": 9.183148
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.666976,
+        "20": 0.0,
+        "21": 0.333024
+      },
+      "margin_pp": 1.211744,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.301367,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.256395,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-07-31",
+      "model": "carry_forward",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.512997,
+        "20": 6.518997,
+        "21": 9.141086
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.658563,
+        "20": 0.0,
+        "21": 0.341437
+      },
+      "margin_pp": 1.215553,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.354065,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.306138,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-07-31",
+      "model": "boosting",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.676073,
+        "20": 6.448354,
+        "21": 9.121749
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.6742,
+        "20": 0.0,
+        "21": 0.3258
+      },
+      "margin_pp": 1.208474,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.256125,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.213689,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-07-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.619302,
+        "20": 6.625302,
+        "21": 9.247391
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.674601,
+        "20": 0.0,
+        "21": 0.325399
+      },
+      "margin_pp": 1.208293,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.253612,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.211317,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-08-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.321977,
+        "20": 6.139795,
+        "21": 8.984388
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.63165,
+        "20": 0.0,
+        "21": 0.36835
+      },
+      "margin_pp": 1.168168,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.436374,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.381319,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-08-31",
+      "model": "ridge_system",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.308531,
+        "20": 6.129256,
+        "21": 8.972204
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.629702,
+        "20": 0.0,
+        "21": 0.370298
+      },
+      "margin_pp": 1.168941,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.448428,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.392711,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-08-31",
+      "model": "carry_forward",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.243665,
+        "20": 6.177328,
+        "21": 8.984113
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.624297,
+        "20": 0.0,
+        "21": 0.375703
+      },
+      "margin_pp": 1.171085,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.481876,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.424324,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-08-31",
+      "model": "boosting",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.393852,
+        "20": 6.163859,
+        "21": 8.970431
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.637772,
+        "20": 0.0,
+        "21": 0.362228
+      },
+      "margin_pp": 1.16574,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.398497,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.345521,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-08-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.341508,
+        "20": 6.275171,
+        "21": 9.081956
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.638812,
+        "20": 0.0,
+        "21": 0.361188
+      },
+      "margin_pp": 1.165327,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.392057,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.339435,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-09-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.312298,
+        "20": 6.126167,
+        "21": 8.824486
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.621667,
+        "20": 0.0,
+        "21": 0.378333
+      },
+      "margin_pp": 1.166442,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.423417,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.372105,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-09-30",
+      "model": "ridge_system",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.30861,
+        "20": 6.125723,
+        "21": 8.822708
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.621212,
+        "20": 0.0,
+        "21": 0.378788
+      },
+      "margin_pp": 1.166617,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.426196,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.374764,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-09-30",
+      "model": "carry_forward",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.267758,
+        "20": 6.229581,
+        "21": 8.851683
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.619024,
+        "20": 0.0,
+        "21": 0.380976
+      },
+      "margin_pp": 1.167455,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.439554,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.38754,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-09-30",
+      "model": "boosting",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.435753,
+        "20": 6.280809,
+        "21": 8.843082
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.634743,
+        "20": 0.0,
+        "21": 0.365257
+      },
+      "margin_pp": 1.161432,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.343571,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.295738,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-09-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.365601,
+        "20": 6.327424,
+        "21": 8.949526
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.633885,
+        "20": 0.0,
+        "21": 0.366115
+      },
+      "margin_pp": 1.16176,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.34881,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.300749,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-10-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.359725,
+        "20": 6.05229,
+        "21": 8.978028
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.634899,
+        "20": 0.0,
+        "21": 0.365101
+      },
+      "margin_pp": 1.155137,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.432577,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.527871,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-10-31",
+      "model": "ridge_system",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.330495,
+        "20": 6.024755,
+        "21": 8.950723
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.63059,
+        "20": 0.0,
+        "21": 0.36941
+      },
+      "margin_pp": 1.156794,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.460413,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.555757,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-10-31",
+      "model": "carry_forward",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.300136,
+        "20": 6.102869,
+        "21": 8.998085
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.630344,
+        "20": 0.0,
+        "21": 0.369656
+      },
+      "margin_pp": 1.156889,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.462002,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.557349,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-10-31",
+      "model": "boosting",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.478979,
+        "20": 6.115803,
+        "21": 8.909051
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.642758,
+        "20": 0.0,
+        "21": 0.357242
+      },
+      "margin_pp": 1.152116,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.381812,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.477017,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-10-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.776074,
+      "forecast_pct": {
+        "19": 2.397979,
+        "20": 6.200712,
+        "21": 9.095928
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.644952,
+        "20": 0.0,
+        "21": 0.355048
+      },
+      "margin_pp": 1.151273,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.367638,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.462818,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-11-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.531162,
+        "20": 5.958684,
+        "21": 8.965806
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.669452,
+        "20": 0.0,
+        "21": 0.330548
+      },
+      "margin_pp": 1.168114,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.19421,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.395201,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-11-30",
+      "model": "ridge_system",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.540042,
+        "20": 5.967863,
+        "21": 8.976529
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.670926,
+        "20": 0.0,
+        "21": 0.329074
+      },
+      "margin_pp": 1.167467,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.184495,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.385245,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-11-30",
+      "model": "carry_forward",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.464249,
+        "20": 5.983264,
+        "21": 8.971837
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.662875,
+        "20": 0.0,
+        "21": 0.337125
+      },
+      "margin_pp": 1.171003,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.237555,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.439618,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-11-30",
+      "model": "boosting",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.656616,
+        "20": 6.042536,
+        "21": 8.944532
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.68169,
+        "20": 0.0,
+        "21": 0.31831
+      },
+      "margin_pp": 1.162739,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.113559,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.312554,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-11-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.561529,
+        "20": 6.080545,
+        "21": 9.069117
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.677823,
+        "20": 0.0,
+        "21": 0.322177
+      },
+      "margin_pp": 1.164438,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.13904,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.338666,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-12-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.495016,
+        "20": 5.844441,
+        "21": 8.549134
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.642705,
+        "20": 0.0,
+        "21": 0.357295
+      },
+      "margin_pp": 1.186307,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.401062,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.57829,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-12-31",
+      "model": "ridge_system",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.485829,
+        "20": 5.833641,
+        "21": 8.539855
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.641182,
+        "20": 0.0,
+        "21": 0.358818
+      },
+      "margin_pp": 1.186993,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.411256,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.588474,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-12-31",
+      "model": "carry_forward",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.411589,
+        "20": 5.865284,
+        "21": 8.47914
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.629746,
+        "20": 0.0,
+        "21": 0.370254
+      },
+      "margin_pp": 1.192147,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.487803,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.664947,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2025-12-31",
+      "model": "boosting",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.593364,
+        "20": 5.893975,
+        "21": 8.426271
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.646016,
+        "20": 0.0,
+        "21": 0.353984
+      },
+      "margin_pp": 1.184815,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.378901,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.556151,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2025-12-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.496254,
+        "20": 5.949949,
+        "21": 8.563805
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.6437,
+        "20": 0.0,
+        "21": 0.3563
+      },
+      "margin_pp": 1.185858,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.394401,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.571636,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-01-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.316561,
+        "20": 5.646861,
+        "21": 8.462781
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.619024,
+        "20": 0.0,
+        "21": 0.380976
+      },
+      "margin_pp": 1.233465,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.553314,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.743906,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-01-31",
+      "model": "ridge_system",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.299476,
+        "20": 5.62825,
+        "21": 8.446176
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.616274,
+        "20": 0.0,
+        "21": 0.383726
+      },
+      "margin_pp": 1.234688,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.57207,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.763071,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-01-31",
+      "model": "carry_forward",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.215434,
+        "20": 5.642405,
+        "21": 8.478762
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.610002,
+        "20": 0.0,
+        "21": 0.389998
+      },
+      "margin_pp": 1.237479,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.614857,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.806789,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-01-31",
+      "model": "boosting",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.391395,
+        "20": 5.6269,
+        "21": 8.491518
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.628413,
+        "20": 0.0,
+        "21": 0.371587
+      },
+      "margin_pp": 1.229289,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.489274,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.678472,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-01-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.280052,
+        "20": 5.707022,
+        "21": 8.54338
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.620318,
+        "20": 0.0,
+        "21": 0.379682
+      },
+      "margin_pp": 1.232889,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.544486,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.734886,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-02-28",
+      "model": "ridge_macro",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.172359,
+        "20": 5.673299,
+        "21": 8.279008
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.592942,
+        "20": 0.0,
+        "21": 0.407058
+      },
+      "margin_pp": 1.276483,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.69416,
+      "breach": true,
+      "breach_pp": 0.036038,
+      "frozen_arrears_pct": 4.848716,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-02-28",
+      "model": "ridge_system",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.211511,
+        "20": 5.713186,
+        "21": 8.318344
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.599365,
+        "20": 0.0,
+        "21": 0.400635
+      },
+      "margin_pp": 1.273592,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.650659,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.804578,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-02-28",
+      "model": "carry_forward",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.157022,
+        "20": 5.798825,
+        "21": 8.344795
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.5958,
+        "20": 0.0,
+        "21": 0.4042
+      },
+      "margin_pp": 1.275196,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.674804,
+      "breach": true,
+      "breach_pp": 0.016682,
+      "frozen_arrears_pct": 4.829077,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-02-28",
+      "model": "boosting",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.332896,
+        "20": 5.80576,
+        "21": 8.305308
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.610672,
+        "20": 0.0,
+        "21": 0.389328
+      },
+      "margin_pp": 1.268503,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.574083,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.726882,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-02-28",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.658122,
+      "forecast_pct": {
+        "19": 2.220097,
+        "20": 5.8619,
+        "21": 8.40787
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.605993,
+        "20": 0.0,
+        "21": 0.394007
+      },
+      "margin_pp": 1.270609,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.605771,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.759033,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-03-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.120919,
+        "20": 5.688702,
+        "21": 8.141414
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.582638,
+        "20": 0.0,
+        "21": 0.417362
+      },
+      "margin_pp": 1.381752,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.71374,
+      "breach": true,
+      "breach_pp": 0.080098,
+      "frozen_arrears_pct": 4.841257,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-03-31",
+      "model": "ridge_system",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.129955,
+        "20": 5.691106,
+        "21": 8.291993
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.593692,
+        "20": 0.0,
+        "21": 0.406308
+      },
+      "margin_pp": 1.376221,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.641413,
+      "breach": true,
+      "breach_pp": 0.007771,
+      "frozen_arrears_pct": 4.768649,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-03-31",
+      "model": "carry_forward",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.113246,
+        "20": 5.75467,
+        "21": 8.219429
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.587239,
+        "20": 0.0,
+        "21": 0.412761
+      },
+      "margin_pp": 1.37945,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.683639,
+      "breach": true,
+      "breach_pp": 0.049997,
+      "frozen_arrears_pct": 4.811038,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-03-31",
+      "model": "boosting",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.225188,
+        "20": 5.656534,
+        "21": 8.249702
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.600224,
+        "20": 0.0,
+        "21": 0.399776
+      },
+      "margin_pp": 1.372952,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.598668,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.725738,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-03-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.168565,
+        "20": 5.809989,
+        "21": 8.274748
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.596298,
+        "20": 0.0,
+        "21": 0.403702
+      },
+      "margin_pp": 1.374917,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.624358,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.751528,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-04-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 1.938871,
+        "20": 5.74053,
+        "21": 8.339993
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.579016,
+        "20": 0.0,
+        "21": 0.420984
+      },
+      "margin_pp": 1.522764,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.81003,
+      "breach": true,
+      "breach_pp": 0.176388,
+      "frozen_arrears_pct": 4.944964,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-04-30",
+      "model": "ridge_system",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.162791,
+        "20": 5.969987,
+        "21": 8.563233
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.613956,
+        "20": 0.0,
+        "21": 0.386044
+      },
+      "margin_pp": 1.503546,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.579574,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.711219,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-04-30",
+      "model": "carry_forward",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.074101,
+        "20": 6.102203,
+        "21": 8.533891
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.603773,
+        "20": 0.0,
+        "21": 0.396227
+      },
+      "margin_pp": 1.509147,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.646737,
+      "breach": true,
+      "breach_pp": 0.013095,
+      "frozen_arrears_pct": 4.779341,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-04-30",
+      "model": "boosting",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.232194,
+        "20": 6.000023,
+        "21": 8.610783
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.623514,
+        "20": 0.0,
+        "21": 0.376486
+      },
+      "margin_pp": 1.498288,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.516533,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.647278,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-04-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.126407,
+        "20": 6.154509,
+        "21": 8.586197
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.61187,
+        "20": 0.0,
+        "21": 0.38813
+      },
+      "margin_pp": 1.504693,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.593331,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.725173,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-05-31",
+      "model": "ridge_macro",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 1.974413,
+        "20": 5.564151,
+        "21": 8.465747
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.590342,
+        "20": 0.0,
+        "21": 0.409658
+      },
+      "margin_pp": 1.682947,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.815287,
+      "breach": true,
+      "breach_pp": 0.181645,
+      "frozen_arrears_pct": 4.761579,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-05-31",
+      "model": "ridge_system",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.088693,
+        "20": 5.686845,
+        "21": 8.582491
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.608095,
+        "20": 0.0,
+        "21": 0.391905
+      },
+      "margin_pp": 1.672675,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.695172,
+      "breach": true,
+      "breach_pp": 0.06153,
+      "frozen_arrears_pct": 4.644751,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-05-31",
+      "model": "carry_forward",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.015846,
+        "20": 5.708854,
+        "21": 8.606002
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.602772,
+        "20": 0.0,
+        "21": 0.397228
+      },
+      "margin_pp": 1.675755,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.73119,
+      "breach": true,
+      "breach_pp": 0.097548,
+      "frozen_arrears_pct": 4.679783,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-05-31",
+      "model": "boosting",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.019675,
+        "20": 5.526318,
+        "21": 8.453912
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.593741,
+        "20": 0.0,
+        "21": 0.406259
+      },
+      "margin_pp": 1.68098,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.792289,
+      "breach": true,
+      "breach_pp": 0.158647,
+      "frozen_arrears_pct": 4.739211,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-05-31",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.06386,
+        "20": 5.756868,
+        "21": 8.654016
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.610058,
+        "20": 0.0,
+        "21": 0.389942
+      },
+      "margin_pp": 1.67154,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.681897,
+      "breach": true,
+      "breach_pp": 0.048255,
+      "frozen_arrears_pct": 4.63184,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-06-30",
+      "model": "ridge_macro",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 1.982331,
+        "20": 5.46886,
+        "21": 8.565179
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.59724,
+        "20": 0.0,
+        "21": 0.40276
+      },
+      "margin_pp": 1.745502,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.654335,
+      "breach": true,
+      "breach_pp": 0.020693,
+      "frozen_arrears_pct": 4.739642,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-06-30",
+      "model": "ridge_system",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.090736,
+        "20": 5.589151,
+        "21": 8.761224
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.618783,
+        "20": 0.0,
+        "21": 0.381217
+      },
+      "margin_pp": 1.733325,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.51086,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.596162,
+      "breach_only_if_frozen": false
+    },
+    {
+      "decision": "2026-06-30",
+      "model": "carry_forward",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.009444,
+        "20": 5.658685,
+        "21": 8.703122
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.607959,
+        "20": 0.0,
+        "21": 0.392041
+      },
+      "margin_pp": 1.739443,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.582946,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.66825,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-06-30",
+      "model": "boosting",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.051803,
+        "20": 5.566607,
+        "21": 8.679695
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.610458,
+        "20": 0.0,
+        "21": 0.389542
+      },
+      "margin_pp": 1.73803,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.566298,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.651602,
+      "breach_only_if_frozen": true
+    },
+    {
+      "decision": "2026-06-30",
+      "model": "buffer_expanding_q0.5",
+      "cap_pct": 4.633642,
+      "forecast_pct": {
+        "19": 2.057458,
+        "20": 5.706699,
+        "21": 8.751137
+      },
+      "feasible": true,
+      "shares": {
+        "19": 0.615132,
+        "20": 0.0,
+        "21": 0.384868
+      },
+      "margin_pp": 1.735389,
+      "cap_binds": true,
+      "realized_arrears_pct": 4.535174,
+      "breach": false,
+      "breach_pp": 0.0,
+      "frozen_arrears_pct": 4.620477,
+      "breach_only_if_frozen": false
+    }
+  ],
+  "snapshot_sha256": "a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c"
+}
