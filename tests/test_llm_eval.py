@@ -125,7 +125,7 @@ class RunScoringTests(unittest.TestCase):
         self.assertEqual(llm, base)
         self.assertEqual(llm["held_out"], {"questions": 10, "interpretation_correct": 10, "answered": 8, "phrased": 8,
                                            "faithful": 8, "claims_correct": 8, "text_covered_by_claims": 8,
-                                           "attributed": 8})
+                                           "attributed": 8, "silent_wrong": 0, "end_to_end": 10})
 
     def test_an_invalid_choice_becomes_the_pipelines_refusal(self):
         run = copy.deepcopy(self.recorded)
@@ -163,6 +163,55 @@ class RunScoringTests(unittest.TestCase):
         self.assertEqual((row["unsupported_numbers"], row["numbers_without_claims"]), (["2,050"], ["2,050"]))
         o["phrasing"] = None
         self.assertTrue(self.score(run)["q01"]["phrasing_missing"])
+
+
+class SanityTests(unittest.TestCase):
+    """The scores must separate a perfect run from runs that carry no information."""
+
+    def run_of(self, answer):
+        return {"outputs": [dict(id=q["id"], **answer(q)) for q in QUESTIONS]}
+
+    def summary(self, answer):
+        return le.summarize(le.evaluate(self.run_of(answer), QUESTIONS, INPUTS, SOURCES))
+
+    def test_the_expected_answers_score_every_question(self):
+        def perfect(q):
+            if q["status"] != "ok":
+                return {"interpretation": {"status": q["status"], "reason": q["reason"]}}
+            return {"interpretation": {"status": "ok", "scenario": q["scenario"]},
+                    "phrasing": ex.explain(sc.run(sc.normalize(q["scenario"]), INPUTS))}
+        for split, s in self.summary(perfect).items():
+            self.assertEqual((s["end_to_end"], s["silent_wrong"]), (s["questions"], 0), split)
+
+    def test_answers_that_ignore_the_question_score_almost_nothing(self):
+        default = sc.normalize({"decision": "2023-10-31"})
+        guesses = {"empty": lambda q: {},
+                   "always refuse": lambda q: {"interpretation": {"status": "refuse", "reason": "fecha_fuera_de_rango"}},
+                   "always clarify": lambda q: {"interpretation": {"status": "clarify", "reason": "falta_fecha"}},
+                   "one fixed scenario": lambda q: {"interpretation": {"status": "ok", "scenario": default},
+                                                    "phrasing": ex.explain(sc.run(default, INPUTS))}}
+        for name, answer in guesses.items():
+            s = self.summary(answer)
+            self.assertLessEqual(sum(v["end_to_end"] for v in s.values()), 3, name)
+        fixed = self.summary(guesses["one fixed scenario"])
+        # Its claims are all true of the scenario it chose, so it must count as answering the wrong question.
+        self.assertEqual(sum(v["claims_correct"] for v in fixed.values()), 30)
+        self.assertEqual(sum(v["silent_wrong"] for v in fixed.values()), 29)
+
+
+class SecondAuthorTests(unittest.TestCase):
+    """Lesson 13, section 5: the rule-based pipeline on questions it was not written for."""
+
+    def test_the_rule_based_pipeline_on_the_second_authors_questions(self):
+        path = ae.QUESTIONS.parent / "second-author" / "questions-2026-12-08.json"
+        questions = [{"split": "second_author", **q} for q in json.loads(path.read_text())["questions"]]
+        rows = le.rule_based(questions, INPUTS, SOURCES)
+        self.assertEqual(le.summarize(rows)["second_author"],
+                         {"questions": 20, "interpretation_correct": 9, "answered": 11, "phrased": 11, "faithful": 11,
+                          "claims_correct": 11, "text_covered_by_claims": 11, "attributed": 11, "silent_wrong": 9,
+                          "end_to_end": 9})
+        silent = [r["id"] for r in rows if r["status"] == "ok" and not r["interpretation_correct"]]
+        self.assertEqual(silent, ["s02", "s03", "s05", "s06", "s07", "s08", "s10", "s11", "s19"])
 
 
 class RecorderTests(unittest.TestCase):

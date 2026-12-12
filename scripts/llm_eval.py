@@ -85,7 +85,17 @@ def evaluate(run, questions=None, inputs=None, sources=None):
     return rows
 
 
+PHRASING_CHECKS = ("unsupported_numbers", "claim_problems", "numbers_without_claims", "citation_problems")
+
+
+def phrasing_passes(row):
+    return not row.get("phrasing_missing") and not any(row[k] for k in PHRASING_CHECKS)
+
+
 def summarize(rows):
+    """Counts per split. The phrasing counts judge an answer against the scenario it ran, so a
+    wrong scenario can still state only true numbers: end_to_end is the question answered as asked,
+    and silent_wrong an answer given to a question other than the one asked."""
     out = {}
     for split in sorted({r["split"] for r in rows}):
         rs = [r for r in rows if r["split"] == split]
@@ -96,7 +106,10 @@ def summarize(rows):
                       "faithful": sum(not r["unsupported_numbers"] for r in phrased),
                       "claims_correct": sum(not r["claim_problems"] for r in phrased),
                       "text_covered_by_claims": sum(not r["numbers_without_claims"] for r in phrased),
-                      "attributed": sum(not r["citation_problems"] for r in phrased)}
+                      "attributed": sum(not r["citation_problems"] for r in phrased),
+                      "silent_wrong": sum(not r["interpretation_correct"] for r in answered),
+                      "end_to_end": sum(r["interpretation_correct"] and (r["status"] != "ok" or phrasing_passes(r))
+                                        for r in rs)}
     return out
 
 

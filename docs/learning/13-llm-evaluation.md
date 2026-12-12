@@ -2,7 +2,7 @@
 
 **Question.** [Lesson 11](11-spanish-assistant.md) built a Spanish assistant from rules: an interpreter that maps a committee question to a scenario, the solver, and a phraser that writes the answer. It passes its 30 fixture questions, but one author wrote both the rules and the questions. Could a language model take the place of the interpreter and the phraser, and how would we know whether it did the job? This lesson builds the measuring instrument before any model is run: how a run is recorded, how each number in an answer is checked against the solver, and how much a few questions can show. Read lesson 11 first; its sections 2, 4 and 5 define the scenario schema, faithfulness and attribution.
 
-**Status.** Sections 1–4 are in place, with the checks and tests. The recorder is written and tested against a stand-in; the model run, the second author's questions and the results come next ([handoff](../../HANDOFF.md#next--score-a-language-model-interpreter-and-phraser)).
+**Status.** The instrument (sections 1–4), its sanity checks (section 6) and the second author's 20 questions are in place. The rule-based pipeline has been scored on those questions (section 5). The language-model run comes next ([handoff](../../HANDOFF.md#next--score-a-language-model-interpreter-and-phraser)).
 
 ## 1. Record once, score many times
 
@@ -77,6 +77,57 @@ With $n=10$ and $\alpha = 0.05$, $p_L = 0.05^{0.1} = e^{\ln 0.05/10} = e^{-0.299
 
 **What the set can and cannot show.** It can show failures: one wrong interpretation is a concrete error, with the question that caused it. It can show that phrasing from a different author's questions passes the same checks. It cannot rank two pipelines that differ by a question or two. It cannot estimate accuracy to better than about ±15 points. And independence is an assumption: ten questions from one author share that author's habits. They test transfer to *a* second author, not to committee members in general.
 
+## 5. The rules on a second author's questions
+
+Twenty questions, `docs/second-author/questions-2026-12-08.json`, were written by a second author asked not to read the fixtures: another language model (Gemini), given the Spanish brief in `docs/second-author/brief-es.md`. Each came with a note of what it intends. The expected status, reason and scenario were derived from those notes alone and confirmed by the project owner before any pipeline was scored on them. Ten should be answered, seven refused and three answered with a question. Because the author is a model and not a committee member, these questions test transfer to *a* second way of writing, as section 4 says, not to committees in general.
+
+Lesson 11's rules, scored by `llm_eval.rule_based`:
+
+| Outcome | Questions | Ids |
+| --- | ---: | --- |
+| Correct | 9 | s01, s09, s12, s13, s14, s16, s17, s18, s20 |
+| Answered a different question | 9 | s02, s03, s05, s06, s07, s08, s10, s11, s19 |
+| Asked or refused when it should not have | 2 | s04, s15 |
+
+Of the ten answerable questions, two were answered as asked. Seven of the ten refusals and clarifications were right. The nine wrong answers include:
+
+- s02, «¿Y si … puesto el tope en la mediana histórica de la mora?»: the rules kept the 75th-percentile cap, because they read percentiles written as numbers and not the word *mediana*.
+- s11, «¿Y en la práctica sí cumplieron el tope esas dos carteras de septiembre de 2026?»: the outcome three months after September 2026 is not yet published, so the answer is a refusal. The rules did not read the question as asking for the outcome, and answered with the allocation.
+- s19, «¿Y si a Bancolombia le aflojamos un poco el límite …?»: "a bit looser" names no cap, so it needs a clarifying question. The rules kept the previous cap and answered.
+
+Every one of the nine passes faithfulness, attribution and the claim check, because every number came from the solver run on the scenario the rules chose. Those checks judge an answer against *its own* scenario. They cannot see that the scenario is not the one asked about. Section 6 adds the score that can.
+
+**How sure is 9 of 20?** The exact two-sided 95% Clopper–Pearson interval for $x=9$ of $n=20$ is $[0.231, 0.685]$: the bounds solve $P(X \ge 9 \mid p) = 0.025$ and $P(X \le 9 \mid p) = 0.025$ for $X \sim \text{Binomial}(20, p)$. On the ten answerable questions alone, 2 of 10 gives a one-sided 95% upper bound of $0.507$. So on this kind of phrasing the rules answer at most about half of the answerable questions correctly, against the $0.74$ lower bound their own held-out set suggested. The two sets were written differently, so this is a measured failure to transfer, not a contradiction of lesson 11's numbers.
+
+This is the opportunity for a language model: questions that are clear to a reader but not to the rules. It is also a warning. A model that answers fluently and confidently is the most likely to change the question without saying so.
+
+## 6. Scores that cannot be gamed
+
+An evaluation is only worth something if an answer that ignores the question scores badly and the right answer scores perfectly. These are tested in `SanityTests`, over all 30 fixtures.
+
+Two counts per split complete the summary of `llm_eval.summarize`:
+
+- **silent_wrong**: questions the pipeline answered (status `ok` after validation) whose interpretation is wrong. These are the answers a committee would act on without knowing they are about a different scenario.
+- **end_to_end**: questions whose interpretation is correct and, if answered, whose phrasing passes all four checks (faithfulness, claims, text covered by claims, attribution). This is the question answered as asked, and the headline score.
+
+**Hand example.** Take a run that answers every question with the same scenario, 31 October 2023 with every default, phrased by the rule-based phraser. On the 30 fixtures:
+
+1. Its interpretation is correct only where the expected scenario is that one: q01, so 1 question.
+2. All 30 of its answers state correct claims, because each claim is true of the scenario it ran. The older counts would show `claims_correct` 30 of 30.
+3. `silent_wrong` is $30 - 1 = 29$, and `end_to_end` is 1.
+
+The other checks in `SanityTests`:
+
+| Run | end_to_end (of 30) |
+| --- | ---: |
+| The expected answers, phrased by the rule-based phraser | 30, with silent_wrong 0 |
+| No output | 0 |
+| Always refuse with `fecha_fuera_de_rango` | at most 3 |
+| Always ask for the date | at most 3 |
+| One fixed scenario (above) | 1 |
+
+A run whose interpretations are all correct but whose claims are each one unit off in their last decimal scores 0 claims correct. The claims check sees what the text check alone would miss.
+
 ## Check your understanding
 
 For the same decision (31 October 2023, system, cap p75, product scope `matched`), the solver gives ridge a margin of 2.057749 pp and a shadow price of 0.003637; boosting's margin is 2.033871 pp. Score these three claims and the text «Ridge: margen de 2,06 pp; boosting: 2,034 pp.»
@@ -85,21 +136,21 @@ For the same decision (31 October 2023, system, cap p75, product scope `matched`
 2. `(matched, boosting, null, margin_pp, 2.058, 3)`
 3. `(matched, ridge, null, shadow_price_pp_per_pp, 0.004, 3)`
 
-Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy?
+Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy? (d) A pipeline answers 12 of 20 questions (status `ok`); 8 of those have the expected scenario and all 12 pass the four phrasing checks. Of the 8 it did not answer, 5 have the expected status and reason. What are `claims_correct`, `silent_wrong` and `end_to_end`?
 
 ### Solution
 
 Claim 1: $\rho_3(2.057749) = 2.058$, correct. Claim 2: boosting's margin is $\rho_3(2.033871) = 2.034$, so «boosting/-/margin_pp is 2.034, not 2.058»; the value is ridge's, at the wrong key. Claim 3: $\rho_3(0.003637) = 0.004$, correct at three decimals, even though the phraser would normally show four; the precision is part of the claim.
 
-(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$.
+(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$. (d) `claims_correct` is 12: every answered question states only true claims. `silent_wrong` is $12 - 8 = 4$. `end_to_end` is $8 + 5 = 13$: the 8 correct answers pass the phrasing checks, and the 5 correct refusals or clarifications have no phrasing to check.
 
 ## Commands
 
 ```bash
 python3 -m unittest tests.test_llm_eval
-# with a local server running, for example: mlx_lm.server --model PATH --port 8080
-python3 scripts/llm_record.py --model NAME --revision REPO@COMMIT --out docs/llm-run-....json \
-    docs/assistant-questions-2026-12-07.json docs/second-author/questions-....json
+# with a local server running; the exact commands for the owner's model are in HANDOFF.md
+python3 scripts/llm_record.py --base-url http://127.0.0.1:PORT/v1 --model NAME --revision REPO@COMMIT \
+    --out docs/llm-run-....json docs/assistant-questions-2026-12-07.json docs/second-author/questions-2026-12-08.json
 python3 scripts/llm_eval.py docs/llm-run-....json docs/assistant-questions-2026-12-07.json \
-    docs/second-author/questions-....json > docs/llm-eval-....json
+    docs/second-author/questions-2026-12-08.json > docs/llm-eval-....json
 ```
