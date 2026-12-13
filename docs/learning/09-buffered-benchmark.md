@@ -124,4 +124,36 @@ The larger buffers buy far fewer breaches at a real cost: the expanding 75th giv
 - Errors are pooled across segments, so the buffer does not distinguish a risky segment from a safe one. A per-segment buffer would no longer be a cap change and could reorder the segments.
 - The quantile rule ignores the overlap of past errors, which share months like the scored decisions. It is a rule, not an estimated probability of breach.
 
+## 7. Reading the demo chart
+
+`python3 scripts/demo.py` draws section 5's main rows in [the demo page](../demo/index.html): one point per policy at the 75th-percentile cap.
+
+**The axes.** The horizontal position is the number of the 45 decisions whose realized arrears exceeded the cap, so left is safer. The vertical position is the mean over those decisions of the modeled quarterly margin, in percentage points, so up earns more. Both are computed per decision, then counted or averaged: a point is a whole policy, not a decision.
+
+**What moves a point.** Every policy solves the same linear program at each decision: maximize $\sum_s x_s m_s$ subject to $\sum_s x_s = 1$, $x \ge 0$ and $\sum_s x_s r_s \le c$. Here $m_s$ is segment $s$'s margin, $c$ the cap, and $r_s$ the arrears ratio the policy plugs in. Only $r$ differs between policies: a forecast, a forecast plus a buffer, or for perfect foresight the realized ratio $\rho_s$. A larger $r$ tightens the constraint, so the plan holds less of the riskier, higher-margin segments. It moves down, because it earns less, and left, because its realized arrears $\sum_s x_s \rho_s$ fall. The dashed path on the chart is that movement as carry-forward's buffer grows.
+
+**Why perfect foresight is not the top corner.** The best corner would be top left: no breaches and the most margin. Perfect foresight sits at zero breaches, but below carry-forward. That is not a flaw of the bound.
+
+*Proposition.* At any decision, a plan $x$ whose realized arrears stay within the cap earns at most perfect foresight's margin. Equivalently, a plan that earns more than perfect foresight at a decision breaches at that decision.
+
+*Proof.* Perfect foresight's plan $x^*$ maximizes $\sum_s x_s m_s$ over the set $F = \{x : \sum_s x_s = 1,\ x \ge 0,\ \sum_s x_s \rho_s \le c\}$. The solver is exact: with one budget row and one risk row an optimum lies at a vertex, and it enumerates all of them (lesson 7, section 5). If $\sum_s x_s \rho_s \le c$, then $x \in F$, so $\sum_s x_s m_s \le \sum_s x^*_s m_s$. The contrapositive is the second statement. ∎
+
+Averaging over the 45 decisions: a policy that never breaches has mean margin at most perfect foresight's 1.6442 pp. A policy above that line earns its extra margin only on the dates it breaches. No point can sit above perfect foresight at zero breaches. Carry-forward's 0.0081 pp of extra mean margin is paid for with 29 breaches. In the file, 676 plans earn more than perfect foresight at their decision, across every policy, cap and date, and all 676 breach (`tests.test_demo`).
+
+(The breach flag in `scripts/allocation.py` allows a tolerance of $10^{-9}$ pp above the cap, so a plan within that tolerance could exceed perfect foresight by at most its shadow price times $10^{-9}$. No plan in the file is in that position.)
+
+**A worked decision: 31 October 2023, cap 4.911214%.** The segment margins are 1.843938, 2.057290 and 2.070746 pp for corporativo, empresarial and pymes, and the realized ratios three months later are 1.663123, 5.240170 and 9.347046%.
+
+| Policy | Shares (corp., empr., pymes) | Margin (pp) | Realized arrears (%) | Breach |
+| --- | --- | ---: | ---: | --- |
+| Carry-forward | 0, 96.8%, 3.2% | 2.0577 | 5.3714 | yes |
+| Perfect foresight | 9.2%, 90.8%, 0 | 2.0377 | 4.9112 | no; the cap binds |
+| 90th-percentile buffer | 38.5%, 61.5%, 0 | 1.9752 | 3.8645 | no |
+
+Carry-forward earns 0.0200 pp more than perfect foresight on this date and breaches. The buffer does not breach and earns 0.0625 pp less. That is the price of caution on a date when less caution would have sufficed: perfect foresight's 0.9080 of empresarial was safe, the buffer's 0.6154 more than safe.
+
+**Check.** (a) From the shares and realized ratios above, compute carry-forward's realized arrears and perfect foresight's margin. (b) A policy with 0 breaches over the 45 decisions shows a mean margin of 1.6500 pp. What does the proposition say about it?
+
+**Solution.** (a) $0.968035 \times 5.240170 + 0.031965 \times 9.347046 = 5.0726 + 0.2988 = 5.3714\%$, above $c = 4.9112\%$. Perfect foresight earns $0.091963 \times 1.843938 + 0.908037 \times 2.057290 = 0.1696 + 1.8681 = 2.0377$ pp. (b) It is impossible. Each of its plans lies within the cap, so each earns at most perfect foresight's margin on that date, and the mean is at most 1.6442. A report showing it has an error: its margins or its breaches were computed on different inputs.
+
 Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-matched-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes). Add `--calibration docs/calibration-2026-12-05.json` for the all-products report.

@@ -11,6 +11,10 @@ Can a three-month forecast of commercial arrears improve how a hypothetical Colo
 
 This is independent personal research on public Colombian data. The portfolio, margins, funding costs and risk limits are simulation assumptions. No customer records or internal bank materials belong here.
 
+## See it
+
+`python3 scripts/demo.py` builds [a static page](docs/demo/index.html) from committed files, offline: breaches against margin for each policy, and the Spanish assistant answering committee questions, including one where the rules misread the question and the language-model interpreter does not. Open it from a clone in a browser.
+
 ## Learn the methods
 
 The [learning guide](docs/learning/README.md) orders thirteen lessons written for a computer scientist learning credit risk. Each lesson has definitions, derivations, a worked example and an exercise with its solution.
