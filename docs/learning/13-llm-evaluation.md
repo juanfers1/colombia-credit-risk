@@ -128,6 +128,50 @@ The other checks in `SanityTests`:
 
 A run whose interpretations are all correct but whose claims are each one unit off in their last decimal scores 0 claims correct. The claims check sees what the text check alone would miss.
 
+## 7. The first recorded run: Qwen4 against the rules
+
+**What was run.** `docs/llm-run-2026-12-12.json` holds one run of `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` at commit `1818a053e7a73515b84be7661dd628c4db7e375f`, served by oMLX 0.8.5 on this machine (Apple M5 Max, 64 GB). The settings are recorded in the file: temperature 0, seed 0, at most 16,384 generated tokens per reply, reasoning effort `low`. These are the owner's launcher settings, chosen on 2026-12-12 by testing on this machine, before this run and not on these questions. The server ran with its own throwaway key, which the run file does not contain. All 50 questions were asked once. The interpreter replies all parsed as JSON, and so did all 30 phrasing replies. The run took 29 minutes.
+
+`docs/llm-eval-2026-12-12.json` scores it with `scripts/llm_eval.py`, beside the rules. This is the first scoring, reported as is.
+
+| Split | Pipeline | Interpretation correct | Answered | silent_wrong | end_to_end |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development (20) | Language model | 19 | 12 | 1 | 15 |
+| | Rules | 20 | 12 | 0 | 20 |
+| Held out (10) | Language model | 9 | 8 | 1 | 6 |
+| | Rules | 10 | 8 | 0 | 10 |
+| Second author (20) | Language model | **20** | 10 | **0** | **18** |
+| | Rules | 9 | 11 | 9 | 9 |
+
+**The paired comparison** (section 4) counts the questions one pipeline answers as asked and the other does not:
+
+| Split | Both | Model only | Rules only | Neither | Exact sign test, two-sided $p$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 15 | 0 | 5 | 0 | 0.0625 |
+| Held out | 6 | 0 | 4 | 0 | 0.125 |
+| Second author | 9 | 9 | 0 | 2 | 0.0039 |
+
+On the second author's questions all nine discordant questions favor the model, so $p = 2 \cdot 2^{-9} = 0.0039$. Against section 5's 9 of 20 for the rules, the model's 18 of 20 has the exact 95% interval $[0.683, 0.988]$. It interpreted all 20 correctly, including the three section 5 quotes: it read *mediana* as the 50th percentile (s02), refused the unpublished September 2026 outcome (s11), and asked which cap «aflojamos un poco» means (s19).
+
+On the project's own 30 questions the rules are ahead, 30 against 21, but neither split reaches 5% on its own: five and four discordant questions, all favoring the rules. The rules were written while reading the development questions, and the held-out ten came from the same author, so this split favors them by construction. The fair test of transfer is the second author's set.
+
+**Every silent wrong answer.** The model's interpretation was wrong twice, and both times it answered:
+
+- q05, «Para Bancolombia, a cierre de junio de 2025, ¿cuánto asignaba carry-forward a cada segmento y se superó el límite?». The question asks whether the cap was exceeded, which is an outcome. The model set `intent` to `allocation` and reported the allocation without saying whether the cap held.
+- q24, «Con el percentil 90, ¿superó el límite el selector en noviembre de 2023?». The same confusion: `allocation` instead of `outcome`, and every model instead of the selector alone.
+
+Both are «¿se superó el límite?» questions. The rules answer both correctly.
+
+**What failed in the phrasing.** Ten of the 30 phrased answers failed at least one phrasing check: nine with a correct interpretation, plus q24. By kind:
+
+1. **Invented content.** q08 ends «Recomendación: aprobar el portafolio seleccionado o boosting y fijar un colchón de morosidad de al menos 0,10 puntos». No solver value is 0,10, and the prompt asks for an explanation, not advice. The text check caught both numbers.
+2. **Invented sources.** q09 and s07 cite `axk5-ce6w`, which is no dataset: it mixes the identifiers `axk9-g2nh` and `mxk5-ce6w`. Four answers quote a passage that is not an exact substring of the pinned source text.
+3. **Claims at the wrong key.** q06 claims three plan-level fields with a segment, and q08 claims a plan field at the version level.
+4. **True numbers without a claim.** q21 writes the pymes forecast range «9,40% a 10,02%»: 9,40 is a solver value, but no claim covers it.
+5. **Numbers that are labels.** q10 writes the segment codes «(19)», «(21)» and «(20)», and q24 and s08 write the cap percentile as «0,9» and «0,75». The text check treats each as an unsupported number. Under the scoring fixed in section 6 these answers fail. A phrasing prompt that names segments without their codes, and percentiles as 50, 75 or 90, would avoid them. Changing either now would be tuning on scored questions.
+
+**What this shows.** On a second way of writing, the model interprets far better than the rules: 20 of 20 against 9, and no silent wrong answer against nine. The difference is significant even on twenty questions. The model is also less reliable at what the rules do by construction: in 10 of its 30 phrased answers it wrote a number or source the checks could not verify. The two failure types point to different fixes. The interpretation errors are rare, and quotable to a reviewer. The phrasing failures come from asking a model for text the rules already produce exactly.
+
 ## Check your understanding
 
 For the same decision (31 October 2023, system, cap p75, product scope `matched`), the solver gives ridge a margin of 2.057749 pp and a shadow price of 0.003637; boosting's margin is 2.033871 pp. Score these three claims and the text «Ridge: margen de 2,06 pp; boosting: 2,034 pp.»
@@ -136,20 +180,21 @@ For the same decision (31 October 2023, system, cap p75, product scope `matched`
 2. `(matched, boosting, null, margin_pp, 2.058, 3)`
 3. `(matched, ridge, null, shadow_price_pp_per_pp, 0.004, 3)`
 
-Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy? (d) A pipeline answers 12 of 20 questions (status `ok`); 8 of those have the expected scenario and all 12 pass the four phrasing checks. Of the 8 it did not answer, 5 have the expected status and reason. What are `claims_correct`, `silent_wrong` and `end_to_end`?
+Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy? (d) A pipeline answers 12 of 20 questions (status `ok`); 8 of those have the expected scenario and all 12 pass the four phrasing checks. Of the 8 it did not answer, 5 have the expected status and reason. What are `claims_correct`, `silent_wrong` and `end_to_end`? (e) On the development questions, section 7 has 15 questions both pipelines answer as asked, 0 only the model does and 5 only the rules do. What is the exact two-sided sign-test $p$-value, and is the difference significant at 5%?
 
 ### Solution
 
 Claim 1: $\rho_3(2.057749) = 2.058$, correct. Claim 2: boosting's margin is $\rho_3(2.033871) = 2.034$, so «boosting/-/margin_pp is 2.034, not 2.058»; the value is ridge's, at the wrong key. Claim 3: $\rho_3(0.003637) = 0.004$, correct at three decimals, even though the phraser would normally show four; the precision is part of the claim.
 
-(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$. (d) `claims_correct` is 12: every answered question states only true claims. `silent_wrong` is $12 - 8 = 4$. `end_to_end` is $8 + 5 = 13$: the 8 correct answers pass the phrasing checks, and the 5 correct refusals or clarifications have no phrasing to check.
+(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$. (d) `claims_correct` is 12: every answered question states only true claims. `silent_wrong` is $12 - 8 = 4$. `end_to_end` is $8 + 5 = 13$: the 8 correct answers pass the phrasing checks, and the 5 correct refusals or clarifications have no phrasing to check. (e) Only the $0 + 5 = 5$ discordant questions count, and all five favor the rules, so $p = 2 \cdot 2^{-5} = 0.0625$. That is above 0.05, so the difference is not significant: five discordant questions can never reach 5%, since the smallest possible $p$ is 0.0625.
 
 ## Commands
 
 ```bash
 python3 -m unittest tests.test_llm_eval
-# with a local server running; the exact commands for the owner's model are in HANDOFF.md
+# with a local server running (section 7's run used --max-tokens 16384 --reasoning-effort low)
 python3 scripts/llm_record.py --base-url http://127.0.0.1:PORT/v1 --model NAME --revision REPO@COMMIT \
+    --max-tokens 16384 --reasoning-effort low --api-key-env OMLX_API_KEY \
     --out docs/llm-run-....json docs/assistant-questions-2026-12-07.json docs/second-author/questions-2026-12-08.json
 python3 scripts/llm_eval.py docs/llm-run-....json docs/assistant-questions-2026-12-07.json \
     docs/second-author/questions-2026-12-08.json > docs/llm-eval-....json

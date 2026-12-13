@@ -2,7 +2,7 @@
 
 The runs here are built from the rule-based pipeline and then altered: they test the
 scoring logic only and produce no reported result. Recorded model runs are scored
-by the tests that read them from docs/ once they exist."""
+by CommittedRunTests, which reads the recorded run from docs/."""
 
 import copy
 import json
@@ -214,6 +214,37 @@ class SecondAuthorTests(unittest.TestCase):
         self.assertEqual(silent, ["s02", "s03", "s05", "s06", "s07", "s08", "s10", "s11", "s19"])
 
 
+class CommittedRunTests(unittest.TestCase):
+    """Lesson 13, section 7: rescore the recorded Qwen4 run from its file, offline."""
+
+    @classmethod
+    def setUpClass(cls):
+        docs = ae.QUESTIONS.parent
+        cls.recorded = json.loads((docs / "llm-run-2026-12-12.json").read_text())
+        cls.report = le.report(cls.recorded, [ae.QUESTIONS, docs / "second-author" / "questions-2026-12-08.json"])
+        cls.committed = json.loads((docs / "llm-eval-2026-12-12.json").read_text())
+
+    def test_the_run_names_its_weights_and_settings(self):
+        self.assertEqual(self.recorded["weights"], "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053e7a73515b84be7661dd628c4db7e375f")
+        self.assertEqual(self.recorded["settings"], {"temperature": 0.0, "seed": 0, "max_tokens": 16384,
+                                                "chat_template_kwargs": {"reasoning_effort": "low"}})
+        self.assertEqual(len(self.recorded["outputs"]), 50)
+
+    def test_rescoring_reproduces_the_committed_evaluation(self):
+        self.assertEqual(json.loads(json.dumps(self.report, ensure_ascii=False)), self.committed)
+
+    def test_headline_scores(self):
+        llm = self.report["summary"]["language_model"]
+        self.assertEqual({k: (v["end_to_end"], v["silent_wrong"], v["interpretation_correct"]) for k, v in llm.items()},
+                         {"development": (15, 1, 19), "held_out": (6, 1, 9), "second_author": (18, 0, 20)})
+        self.assertEqual(self.report["paired_end_to_end"]["second_author"],
+                         {"both": 9, "language_model_only": 9, "rule_based_only": 0, "neither": 2,
+                          "sign_test_p": 0.003906})
+        silent = [r["id"] for r in self.report["rows"]["language_model"]
+                  if r["status"] == "ok" and not r["interpretation_correct"]]
+        self.assertEqual(silent, ["q05", "q24"])
+
+
 class RecorderTests(unittest.TestCase):
     def test_json_is_read_after_reasoning_and_prose(self):
         self.assertEqual(lr.parse_json('<think>maybe {"a": 1}</think>Claro: {"status": "ok", "x": "}"} fin'),
@@ -287,6 +318,21 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual(seen["path"], "/v1/chat/completions")
         self.assertEqual((seen["body"]["temperature"], seen["body"]["seed"]), (0.0, 0))
         self.assertEqual([m["role"] for m in seen["body"]["messages"]], ["system", "user"])
+        self.assertNotIn("chat_template_kwargs", seen["body"])
+
+    def test_sign_test_matches_lesson_13(self):
+        # all b discordant pairs on one side: p = 2 * 2**-b (lesson 13, section 4)
+        self.assertEqual(le.sign_test(4, 0), 0.125)
+        self.assertEqual(le.sign_test(0, 5), 0.0625)
+        self.assertAlmostEqual(le.sign_test(6, 0), 0.03125)
+        # 7 against 1: 2 * (1 + 8) / 256
+        self.assertAlmostEqual(le.sign_test(7, 1), 18 / 256)
+        self.assertEqual(le.sign_test(3, 3), 1.0)
+        self.assertEqual(le.sign_test(0, 0), 1.0)
+
+    def test_reasoning_effort_is_sent_and_recorded(self):
+        server = lr.Server("http://127.0.0.1:9/v1", "m", reasoning_effort="low")
+        self.assertEqual(server.settings["chat_template_kwargs"], {"reasoning_effort": "low"})
 
 
 if __name__ == "__main__":

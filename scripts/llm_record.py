@@ -128,12 +128,15 @@ def parse_json(text):
 class Server:
     """An OpenAI-compatible chat server on this machine."""
 
-    def __init__(self, base_url, model, temperature=0.0, seed=0, max_tokens=4096, timeout=600, api_key=None):
+    def __init__(self, base_url, model, temperature=0.0, seed=0, max_tokens=4096, timeout=600, api_key=None,
+                 reasoning_effort=None):
         host = urlparse(base_url).hostname
         if host not in LOCAL_HOSTS:
             raise ValueError(f"{base_url} is not a local server; only {', '.join(LOCAL_HOSTS)} are allowed")
         self.base_url, self.model = base_url.rstrip("/"), model
         self.settings = {"temperature": temperature, "seed": seed, "max_tokens": max_tokens}
+        if reasoning_effort:  # sent the way oMLX and other Qwen chat templates read it, and recorded
+            self.settings["chat_template_kwargs"] = {"reasoning_effort": reasoning_effort}
         self.timeout = timeout
         self._headers = {"Content-Type": "application/json"}
         if api_key:
@@ -184,12 +187,14 @@ def main():
                         help="where the weights come from, e.g. a Hugging Face repo and commit, or a file's SHA-256")
     parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--api-key-env", help="environment variable holding the local server's own key, if any")
+    parser.add_argument("--reasoning-effort", help="reasoning effort for models that have one (e.g. low, high)")
     args = parser.parse_args()
     questions = [q for path in args.questions for q in json.loads(path.read_text())["questions"]]
     key = os.environ.get(args.api_key_env) if args.api_key_env else None
     if args.api_key_env and not key:
         raise SystemExit(f"{args.api_key_env} is not set")
-    server = Server(args.base_url, args.model, max_tokens=args.max_tokens, api_key=key)
+    server = Server(args.base_url, args.model, max_tokens=args.max_tokens, api_key=key,
+                    reasoning_effort=args.reasoning_effort)
     listed = server.models()
     recorded = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     prompts, outputs = record(questions, server)

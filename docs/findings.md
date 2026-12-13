@@ -40,11 +40,25 @@ The 0.050 pp between that buffer and perfect foresight is the most a better fore
 
 **Limits.** All 45 decisions fall in one credit cycle, and their three-month outcomes overlap. Public data cannot extend the test before 2015 ([lesson 10](learning/10-bridging-sources.md)).
 
-## 3. The Spanish assistant is faithful, but it understands only the phrasing it was written for
+## 3. The rule-based assistant is faithful, but it understands only the phrasing it was written for
 
 The rule-based assistant reruns the solver and cites dated SFC sources. Every number it prints comes from the solver.
 - It interprets all 30 questions written with its rules.
 - Of 20 questions from a second author, it interprets 9 correctly.
 - On 9 others it answers a different question without saying so, and every check of its numbers still passes.
 
-Evidence: [lesson 11](learning/11-spanish-assistant.md) and [lesson 13](learning/13-llm-evaluation.md), which scores a local language model on the same questions next.
+Evidence: [lesson 11](learning/11-spanish-assistant.md) and [lesson 13](learning/13-llm-evaluation.md).
+
+## 4. A language model understands new phrasing far better, but explains less reliably
+
+One recorded run of a local model, Qwen4-35B-A3B at reasoning effort `low`, went through the same validation, solver and checks. `end_to_end` counts the questions answered as asked: the right interpretation and, if answered, a text whose every number and citation checks out.
+
+| Questions | Language model | Rules | Exact sign test on the discordant questions |
+| --- | ---: | ---: | --- |
+| Second author (20) | 18 | 9 | 9 favor the model, 0 the rules: $p = 0.0039$ |
+| The project's own (30) | 21 | 30 | 9 favor the rules, 0 the model; not significant within either split (5 and 4 questions) |
+
+- **Interpretation.** The model interpreted all 20 of the second author's questions correctly. It answered no question as a different one there, against the rules' 9. On the project's own questions it did so twice, both on «¿se superó el límite?», which it answered with the allocation instead of the outcome.
+- **Explanation.** In 10 of its 30 texts the model wrote something the checks could not verify. One was an invented recommendation with an invented 0,10-point buffer. Two cited a dataset identifier that does not exist. The others had claims at the wrong key, or segment codes and percentiles the text check reads as numbers.
+
+The rules were written on the project's own questions, so only the second author's set measures transfer. It is one model, one run and twenty questions from one other author, itself a language model. Evidence: [lesson 13, section 7](learning/13-llm-evaluation.md#7-the-first-recorded-run-qwen4-against-the-rules); the run is `docs/llm-run-2026-12-12.json` and its scoring `docs/llm-eval-2026-12-12.json`.

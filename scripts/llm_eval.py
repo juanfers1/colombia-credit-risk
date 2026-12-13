@@ -23,6 +23,7 @@ See docs/learning/13-llm-evaluation.md.
 
 import argparse
 import json
+from math import comb
 from pathlib import Path
 
 if __package__:
@@ -92,6 +93,34 @@ def phrasing_passes(row):
     return not row.get("phrasing_missing") and not any(row[k] for k in PHRASING_CHECKS)
 
 
+def answered_as_asked(row):
+    """The question answered as asked: the per-question form of end_to_end."""
+    return row["interpretation_correct"] and (row["status"] != "ok" or phrasing_passes(row))
+
+
+def sign_test(a_only, b_only):
+    """Exact two-sided sign test on the discordant pairs (exact McNemar, lesson 13 section 4):
+    under the null each of the n = a_only + b_only discordant questions favors either side with
+    probability 1/2, so p = min(1, 2 * P(Binomial(n, 1/2) <= min(a_only, b_only)))."""
+    n, k = a_only + b_only, min(a_only, b_only)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def paired(llm_rows, base_rows):
+    """Per split, how the two pipelines' end_to_end outcomes pair up on the same questions."""
+    base = {r["id"]: answered_as_asked(r) for r in base_rows}
+    out = {}
+    for split in sorted({r["split"] for r in llm_rows}):
+        pairs = [(answered_as_asked(r), base[r["id"]]) for r in llm_rows if r["split"] == split]
+        c = {"both": sum(a and b for a, b in pairs), "language_model_only": sum(a and not b for a, b in pairs),
+             "rule_based_only": sum(b and not a for a, b in pairs), "neither": sum(not a and not b for a, b in pairs)}
+        c["sign_test_p"] = round(sign_test(c["language_model_only"], c["rule_based_only"]), 6)
+        out[split] = c
+    return out
+
+
 def summarize(rows):
     """Counts per split. The phrasing counts judge an answer against the scenario it ran, so a
     wrong scenario can still state only true numbers: end_to_end is the question answered as asked,
@@ -108,8 +137,7 @@ def summarize(rows):
                       "text_covered_by_claims": sum(not r["numbers_without_claims"] for r in phrased),
                       "attributed": sum(not r["citation_problems"] for r in phrased),
                       "silent_wrong": sum(not r["interpretation_correct"] for r in answered),
-                      "end_to_end": sum(r["interpretation_correct"] and (r["status"] != "ok" or phrasing_passes(r))
-                                        for r in rs)}
+                      "end_to_end": sum(answered_as_asked(r) for r in rs)}
     return out
 
 
@@ -133,8 +161,10 @@ def report(run, questions_paths=(ae.QUESTIONS,)):
     inputs, sources = sc.Inputs(), json.loads(ex.SOURCES.read_text())
     llm = evaluate(run, questions, inputs, sources)
     base = rule_based(questions, inputs, sources)
-    return {"run": {k: run[k] for k in ("provider", "model", "recorded_utc")}, "questions_files": [Path(p).name for p in questions_paths],
+    return {"run": {k: run[k] for k in ("provider", "model", "weights", "recorded_utc", "settings") if k in run},
+            "questions_files": [Path(p).name for p in questions_paths],
             "summary": {"language_model": summarize(llm), "rule_based": summarize(base)},
+            "paired_end_to_end": paired(llm, base),
             "rows": {"language_model": llm, "rule_based": base}}
 
 
