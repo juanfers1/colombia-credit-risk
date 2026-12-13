@@ -50,7 +50,8 @@ GROUPS = {"forecast": ("Forecast, no buffer", "--series-1"),
           "buffer": ("Carry-forward plus a buffer from its past errors", "--series-2"),
           "foresight": ("Perfect foresight: a benchmark no plan can reach", "--series-3")}
 # Committee questions shown: (file, id, why it is shown)
-FIXTURE_IDS = [("q01", "An answer"), ("q11", "A refusal"), ("q13", "A clarification")]
+FIXTURE_IDS = [("q01", "An answer"), ("q04", "An answer for one model and another cap"), ("q11", "A refusal"),
+               ("q13", "A clarification")]
 TRANSFER_ID = "s02"
 
 
@@ -119,11 +120,12 @@ def svg(points):
     for p in sorted(points, key=lambda p: p["model"] != "boosting"):
         x, y = sx(p["breaches"]), sy(p["mean_margin_pp"])
         r = 10 if p["model"] == "boosting" else 6
+        hit = 14 if p["model"] != "buffer_expanding_q0.5" else r  # else it would cover boosting's ring
         dx, dy, anchor = LABEL_OFFSETS[p["model"]]
         tip = f'{p["label"]}: {p["breaches"]} breaches of {p["decisions"]}, mean margin {fmt(p["mean_margin_pp"], 4)} pp'
         out.append(f'<g class="point" tabindex="0" data-model="{e(p["model"])}" data-breaches="{p["breaches"]}" '
                    f'data-margin="{p["mean_margin_pp"]}" data-tip="{e(tip)}">'
-                   f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="14"/>'
+                   f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="{hit}"/>'
                    f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill: var({GROUPS[p["group"]][1]})"/>'
                    f'<text class="label" x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{e(p["label"])}</text></g>')
     out.append("</svg>")
@@ -159,13 +161,19 @@ def scenario_fields(s):
     return {k: s[k] for k in keys if s.get(k) is not None}
 
 
+def phrase(scenario, inputs):
+    """Lesson 11's phrasing of the solver's result: the text and the dated sources it cites."""
+    e = ex.explain(sc.run(scenario, inputs))
+    return {"text": e["text"], "citations": e["citations"]}
+
+
 def rule_answer(question, inputs, context=None):
     a = it.interpret(question, inputs, context)
     out = {"pipeline": "Rules (lesson 11)", "status": a["status"], "reason": a["reason"], "message": a["message"],
            "scenario": None, "text": None}
     if a["status"] == "ok":
         out["scenario"] = a["scenario"]
-        out["text"] = ex.explain(sc.run(a["scenario"], inputs))["text"]
+        out.update(phrase(a["scenario"], inputs))
     return out
 
 
@@ -174,7 +182,7 @@ def hybrid_answer(output, inputs):
     out = {"pipeline": "Hybrid: recorded model interpretation, rules' phrasing (lesson 13, section 8)",
            "status": status, "reason": reason, "message": None, "scenario": scenario, "text": None}
     if status == "ok":
-        out["text"] = ex.explain(sc.run(scenario, inputs))["text"]
+        out.update(phrase(scenario, inputs))
     return out
 
 
@@ -218,6 +226,7 @@ def render_answer(a):
                          for k, v in scenario_fields(a["scenario"]).items())
         parts.append(f'<details><summary>Validated scenario</summary><dl>{fields}</dl></details>')
         parts.append(f'<blockquote lang="es">{e(a["text"])}</blockquote>')
+        parts.append(sources(a["citations"]))
     else:
         word = {"refuse": "Refused", "clarify": "Asks for clarification"}[a["status"]]
         parts.append(f'<p class="status">{word} (<code>{e(a["reason"])}</code>)</p>')
@@ -225,6 +234,13 @@ def render_answer(a):
             parts.append(f'<blockquote lang="es">{e(a["message"])}</blockquote>')
     parts.append("</div>")
     return "".join(parts)
+
+
+def sources(citations):
+    items = "".join(f'<li><q lang="es">{html.escape(c["passage"])}</q>, {html.escape(c["publisher"])}, '
+                    f'<a href="{html.escape(c["url"])}">{html.escape(c["url"])}</a>, consultado el '
+                    f'{html.escape(ex.spanish_date(c["retrieved_utc"]))}</li>' for c in citations)
+    return f'<div class="sources" lang="es"><p>Fuentes</p><ul>{items}</ul></div>'
 
 
 def render_case(c):
@@ -279,6 +295,8 @@ blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--g
 details { font-size: 13px; color: var(--text-secondary); } dl { display: grid; grid-template-columns: max-content 1fr;
   gap: 2px 12px; margin: 6px 0; } dt { font-family: ui-monospace, monospace; } dd { margin: 0; font-family: ui-monospace, monospace; }
 code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.sources { font-size: 13px; color: var(--text-secondary); margin-top: 8px; } .sources p { margin: 0; font-weight: 600; }
+.sources ul { margin: 2px 0 0; padding-left: 18px; } .sources a { color: inherit; overflow-wrap: anywhere; }
 """
 
 SCRIPT = """
@@ -288,7 +306,7 @@ SCRIPT = """
     tip.textContent = g.getAttribute('data-tip'); tip.style.display = 'block';
     var box = fig.getBoundingClientRect(), r = g.querySelector('.dot').getBoundingClientRect();
     var x = r.left - box.left + r.width / 2 + 12, y = r.top - box.top - 8;
-    if (x + 290 > box.width) { x = r.left - box.left - 290; }
+    if (x + 290 > box.width) { x = Math.max(0, r.left - box.left - 290); }
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   }
   document.querySelectorAll('.point').forEach(function (g) {

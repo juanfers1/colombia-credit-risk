@@ -138,22 +138,22 @@ The larger buffers buy far fewer breaches at a real cost: the expanding 75th giv
 
 *Proof.* Perfect foresight's plan $x^*$ maximizes $\sum_s x_s m_s$ over the set $F = \{x : \sum_s x_s = 1,\ x \ge 0,\ \sum_s x_s \rho_s \le c\}$. The solver is exact: with one budget row and one risk row an optimum lies at a vertex, and it enumerates all of them (lesson 7, section 5). If $\sum_s x_s \rho_s \le c$, then $x \in F$, so $\sum_s x_s m_s \le \sum_s x^*_s m_s$. The contrapositive is the second statement. ∎
 
-Averaging over the 45 decisions: a policy that never breaches has mean margin at most perfect foresight's 1.6442 pp. A policy above that line earns its extra margin only on the dates it breaches. No point can sit above perfect foresight at zero breaches. Carry-forward's 0.0081 pp of extra mean margin is paid for with 29 breaches. In the file, 676 plans earn more than perfect foresight at their decision, across every policy, cap and date, and all 676 breach (`tests.test_demo`).
+Averaging over the 45 decisions: a policy that never breaches has mean margin at most perfect foresight's 1.6442 pp. A policy above that line earns its extra margin only on the dates it breaches. No point can sit above perfect foresight at zero breaches. Carry-forward's extra mean margin, $1.652256-1.644209=0.008047$ pp, is paid for with 29 breaches. In the file, 676 plans earn more than perfect foresight at their decision, across every policy, cap and date, and all 676 breach (`tests.test_demo`).
 
 (The breach flag in `scripts/allocation.py` allows a tolerance of $10^{-9}$ pp above the cap, so a plan within that tolerance could exceed perfect foresight by at most its shadow price times $10^{-9}$. No plan in the file is in that position.)
 
-**A worked decision: 31 October 2023, cap 4.911214%.** The segment margins are 1.843938, 2.057290 and 2.070746 pp for corporativo, empresarial and pymes, and the realized ratios three months later are 1.663123, 5.240170 and 9.347046%.
+**A worked decision: 31 October 2023, cap 4.911214%.** The segment margins are 1.843938, 2.057290 and 2.070746 pp for corporativo, empresarial and pymes, and the realized ratios three months later are 1.663123, 5.240170 and 9.347046%. The values are as stored in `docs/allocations-matched-2026-12-07.json`, to six decimals.
 
-| Policy | Shares (corp., empr., pymes) | Margin (pp) | Realized arrears (%) | Breach |
+| Policy | Shares $x_{19}, x_{20}, x_{21}$ | Margin (pp) | Realized arrears (%) | Breach |
 | --- | --- | ---: | ---: | --- |
-| Carry-forward | 0, 96.8%, 3.2% | 2.0577 | 5.3714 | yes |
-| Perfect foresight | 9.2%, 90.8%, 0 | 2.0377 | 4.9112 | no; the cap binds |
-| 90th-percentile buffer | 38.5%, 61.5%, 0 | 1.9752 | 3.8645 | no |
+| Carry-forward | 0, 0.968035, 0.031965 | 2.057720 | 5.371445 | yes |
+| Perfect foresight | 0.091963, 0.908037, 0 | 2.037670 | 4.911214 | no; the cap binds |
+| 90th-percentile buffer | 0.384573, 0.615427, 0 | 1.975241 | 3.864534 | no |
 
-Carry-forward earns 0.0200 pp more than perfect foresight on this date and breaches. The buffer does not breach and earns 0.0625 pp less. That is the price of caution on a date when less caution would have sufficed: perfect foresight's 0.9080 of empresarial was safe, the buffer's 0.6154 more than safe.
+Carry-forward earns $2.057720-2.037670=0.020050$ pp more than perfect foresight on this date and breaches. The buffer does not breach and earns $2.037670-1.975241=0.062429$ pp less. That is the price of caution on a date when less caution would have sufficed: perfect foresight's 0.908037 of empresarial was safe, the buffer's 0.615427 more than safe.
 
 **Check.** (a) From the shares and realized ratios above, compute carry-forward's realized arrears and perfect foresight's margin. (b) A policy with 0 breaches over the 45 decisions shows a mean margin of 1.6500 pp. What does the proposition say about it?
 
-**Solution.** (a) $0.968035 \times 5.240170 + 0.031965 \times 9.347046 = 5.0726 + 0.2988 = 5.3714\%$, above $c = 4.9112\%$. Perfect foresight earns $0.091963 \times 1.843938 + 0.908037 \times 2.057290 = 0.1696 + 1.8681 = 2.0377$ pp. (b) It is impossible. Each of its plans lies within the cap, so each earns at most perfect foresight's margin on that date, and the mean is at most 1.6442. A report showing it has an error: its margins or its breaches were computed on different inputs.
+**Solution.** (a) $0.968035 \times 5.240170 + 0.031965 \times 9.347046 = 5.072668 + 0.298778 = 5.371446\%$, above $c = 4.911214\%$. The table's 5.371445 differs in the last digit because the file rounds shares and ratios to six decimals, but the solver used them unrounded. Perfect foresight earns $0.091963 \times 1.843938 + 0.908037 \times 2.057290 = 0.169574 + 1.868095 = 2.037669$ pp, the table's 2.037670 up to the same rounding. (b) It is impossible. Each of its plans lies within the cap, so each earns at most perfect foresight's margin on that date, and the mean is at most 1.6442. A report showing it has an error: its margins or its breaches were computed on different inputs.
 
 Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-matched-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes). Add `--calibration docs/calibration-2026-12-05.json` for the all-products report.

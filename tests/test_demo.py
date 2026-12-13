@@ -1,5 +1,6 @@
 """The demo page is built offline from committed files, and plots exactly what they contain."""
 
+import html
 import json
 import re
 import socket
@@ -47,6 +48,16 @@ class ChartTests(unittest.TestCase):
             self.assertTrue(demo.TOP <= demo.sy(p["mean_margin_pp"]) <= demo.H - demo.BOTTOM, p["model"])
             self.assertTrue(0 <= p["breaches"] <= demo.X_MAX, p["model"])
 
+    def test_each_hover_target_reaches_its_own_point(self):
+        """Boosting's ring sits under the median buffer's dot: the dot's hit area must not cover the ring."""
+        page = demo.OUT.read_text()
+        circles = {m: (float(x), float(y), float(hit), float(r)) for m, x, y, hit, r in re.findall(
+            r'data-model="([^"]+)"[^>]*><circle class="hit" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/>'
+            r'<circle class="dot" cx="[\d.]+" cy="[\d.]+" r="([\d.]+)"', page)}
+        bx, by, _, ring = circles["boosting"]
+        mx, my, hit, _ = circles["buffer_expanding_q0.5"]
+        self.assertLess(((bx - mx) ** 2 + (by - my) ** 2) ** 0.5 + hit, ring)
+
     def test_the_committed_page_is_the_built_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             fresh = demo.build(Path(tmp) / "index.html").read_text()
@@ -77,18 +88,29 @@ class PerfectForesightTests(unittest.TestCase):
 
 
 class AssistantTests(unittest.TestCase):
-    def test_three_rule_answers_and_one_transfer_question(self):
+    def test_four_rule_answers_and_one_transfer_question(self):
         cases = demo.assistant_cases()
-        self.assertEqual([c["id"] for c in cases], ["q01", "q11", "q13", "s02"])
-        self.assertEqual([c["answers"][0]["status"] for c in cases[:3]], ["ok", "refuse", "clarify"])
-        self.assertTrue(all(c["answers"][0]["correct"] for c in cases[:3]))
-        rules, hybrid = cases[3]["answers"]
+        self.assertEqual([c["id"] for c in cases], ["q01", "q04", "q11", "q13", "s02"])
+        self.assertEqual([c["answers"][0]["status"] for c in cases[:4]], ["ok", "ok", "refuse", "clarify"])
+        self.assertTrue(all(c["answers"][0]["correct"] for c in cases[:4]))
+        rules, hybrid = cases[4]["answers"]
         self.assertTrue(rules["pipeline"].startswith("Rules"))
         self.assertTrue(hybrid["pipeline"].startswith("Hybrid"))
         self.assertFalse(rules["correct"])
         self.assertEqual(rules["wrong_fields"], {"cap_quantile": ("0.75", "0.5")})
         self.assertTrue(hybrid["correct"])
         self.assertIn("percentil 50", hybrid["text"])
+
+    def test_every_answer_cites_dated_sources(self):
+        answers = [a for c in demo.assistant_cases() for a in c["answers"] if a["status"] == "ok"]
+        self.assertEqual(len(answers), 4)                          # q01, q04, and both answers to s02
+        page = demo.OUT.read_text()
+        self.assertEqual(page.count("<p>Fuentes</p>"), len(answers))
+        for a in answers:
+            self.assertTrue(a["citations"])
+            for c in a["citations"]:
+                self.assertTrue(c["retrieved_utc"] and c["url"].startswith("https://www.datos.gov.co/"))
+                self.assertIn(html.escape(c["passage"]), page)
 
 
 if __name__ == "__main__":
