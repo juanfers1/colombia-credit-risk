@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colombian commercial credit: risk limit against margin</title>
+<style>
+.viz-root { color-scheme: light; --surface-1: #ffffff; --surface-2: #f6f6f6; --text-primary: #191919;
+  --text-secondary: #666666; --grid: #e4e4e4; --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --good: #006c10; --bad: #c42b2c; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark;
+  --surface-1: #191919; --surface-2: #232323; --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #333333;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --good: #0aac23; --bad: #eb6263; } }
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface-1: #191919; --surface-2: #232323;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #333333; --series-1: #338ced; --series-2: #e76624;
+  --series-3: #00a888; --good: #0aac23; --bad: #eb6263; }
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); font: 16px/1.5 system-ui, sans-serif;
+  min-height: 100vh; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 8px; } h2 { font-size: 1.25rem; margin-top: 40px; }
+h3 { font-size: 1rem; margin: 0 0 8px; } .lede, .note { color: var(--text-secondary); }
+.figure { position: relative; } .chart { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--text-secondary); stroke-width: 1; }
+.tick, .label, .axis-title { fill: var(--text-secondary); font-size: 12px; } .label { fill: var(--text-primary); }
+.path { fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-dasharray: 4 4; }
+.dot { stroke: var(--surface-1); stroke-width: 2; } .hit { fill: transparent; }
+.point { cursor: default; outline: none; } .point:hover .dot, .point:focus .dot { stroke: var(--text-primary); }
+.tooltip { position: absolute; pointer-events: none; background: var(--surface-2); color: var(--text-primary);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 6px 10px; font-size: 13px; display: none; max-width: 280px; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-secondary);
+  font-size: 14px; } .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 16px; }
+caption { text-align: left; color: var(--text-secondary); padding-bottom: 6px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; } .num { text-align: right;
+  font-variant-numeric: tabular-nums; }
+.case { background: var(--surface-2); border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+.qid { color: var(--text-secondary); font-weight: normal; font-size: 0.85rem; margin-left: 6px; }
+.question { font-size: 1.05rem; margin: 4px 0 12px; } .context { color: var(--text-secondary); margin: 0; font-size: 14px; }
+.answers.n2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .answers.n2 { grid-template-columns: 1fr; } }
+.answer { background: var(--surface-1); border-radius: 6px; padding: 12px 14px; }
+.status { margin: 0; font-size: 14px; } .pipeline { font-weight: 600; margin: 0 0 4px; font-size: 14px; } .verdict { margin: 0 0 8px; font-size: 14px; }
+.ok .badge { color: var(--good); font-weight: 700; } .wrong .badge { color: var(--bad); font-weight: 700; }
+blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--grid); font-size: 14px; }
+details { font-size: 13px; color: var(--text-secondary); } dl { display: grid; grid-template-columns: max-content 1fr;
+  gap: 2px 12px; margin: 6px 0; } dt { font-family: ui-monospace, monospace; } dd { margin: 0; font-family: ui-monospace, monospace; }
+code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.sources { font-size: 13px; color: var(--text-secondary); margin-top: 8px; } .sources p { margin: 0; font-weight: 600; }
+.sources ul { margin: 2px 0 0; padding-left: 18px; } .sources a { color: inherit; overflow-wrap: anywhere; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<h1>Caution, not forecast skill, reduces breaches</h1>
+<p class="lede">A hypothetical commercial loan portfolio is split each month between corporativo, empresarial and pymes
+to maximize modeled quarterly margin, subject to a cap on forecast arrears at the 75th percentile of the system's
+history. Each plan is then scored on the arrears the SFC published three months later. 45 monthly
+decisions, 2022-10-31 to 2026-06-30. Public data; the portfolio is a simulation.</p>
+
+<h2 id="chart-title">Breaches against margin, by policy</h2>
+<ul class="legend"><li><span class="key" style="background: var(--series-1)"></span>Forecast, no buffer</li><li><span class="key" style="background: var(--series-2)"></span>Carry-forward plus a buffer from its past errors</li><li><span class="key" style="background: var(--series-3)"></span>Perfect foresight: a benchmark no plan can reach</li></ul>
+<div class="figure">
+<svg viewBox="0 0 720 420" role="img" aria-labelledby="chart-title chart-desc" class="chart">
+<desc id="chart-desc">Scatter plot. Each point is a policy: horizontal position is the number of decisions, of 45, whose realized arrears exceeded the cap; vertical position is the mean quarterly margin in percentage points. The table below lists the same values.</desc>
+<line class="grid" x1="72.0" x2="72.0" y1="24" y2="364"/>
+<text class="tick" x="72.0" y="384" text-anchor="middle">0</text>
+<line class="grid" x1="161.1" x2="161.1" y1="24" y2="364"/>
+<text class="tick" x="161.1" y="384" text-anchor="middle">5</text>
+<line class="grid" x1="250.3" x2="250.3" y1="24" y2="364"/>
+<text class="tick" x="250.3" y="384" text-anchor="middle">10</text>
+<line class="grid" x1="339.4" x2="339.4" y1="24" y2="364"/>
+<text class="tick" x="339.4" y="384" text-anchor="middle">15</text>
+<line class="grid" x1="428.6" x2="428.6" y1="24" y2="364"/>
+<text class="tick" x="428.6" y="384" text-anchor="middle">20</text>
+<line class="grid" x1="517.7" x2="517.7" y1="24" y2="364"/>
+<text class="tick" x="517.7" y="384" text-anchor="middle">25</text>
+<line class="grid" x1="606.9" x2="606.9" y1="24" y2="364"/>
+<text class="tick" x="606.9" y="384" text-anchor="middle">30</text>
+<line class="grid" x1="696.0" x2="696.0" y1="24" y2="364"/>
+<text class="tick" x="696.0" y="384" text-anchor="middle">35</text>
+<line class="grid" x1="72" x2="696" y1="364.0" y2="364.0"/>
+<text class="tick" x="62" y="368.0" text-anchor="end">1.58</text>
+<line class="grid" x1="72" x2="696" y1="279.0" y2="279.0"/>
+<text class="tick" x="62" y="283.0" text-anchor="end">1.60</text>
+<line class="grid" x1="72" x2="696" y1="194.0" y2="194.0"/>
+<text class="tick" x="62" y="198.0" text-anchor="end">1.62</text>
+<line class="grid" x1="72" x2="696" y1="109.0" y2="109.0"/>
+<text class="tick" x="62" y="113.0" text-anchor="end">1.64</text>
+<line class="grid" x1="72" x2="696" y1="24.0" y2="24.0"/>
+<text class="tick" x="62" y="28.0" text-anchor="end">1.66</text>
+<line class="axis" x1="72" x2="696" y1="364" y2="364"/>
+<text class="axis-title" x="384.0" y="408" text-anchor="middle">Breaches: decisions whose realized arrears exceeded the cap (of 45)</text>
+<text class="axis-title" transform="translate(18 194.0) rotate(-90)" text-anchor="middle">Mean quarterly margin (pp)</text>
+<path class="path" d="M589.0,56.9 L517.7,69.1 L268.1,180.7 L107.7,303.8"/>
+<g class="point" tabindex="0" data-model="boosting" data-breaches="25" data-margin="1.649638" data-tip="Gradient boosting: 25 breaches of 45, mean margin 1.6496 pp"><circle class="hit" cx="517.7" cy="68.0" r="14"/><circle class="dot" cx="517.7" cy="68.0" r="10" style="fill: var(--series-1)"/><text class="label" x="505.7" y="86.0" text-anchor="end">Gradient boosting</text></g>
+<g class="point" tabindex="0" data-model="carry_forward" data-breaches="29" data-margin="1.652256" data-tip="Carry-forward: 29 breaches of 45, mean margin 1.6523 pp"><circle class="hit" cx="589.0" cy="56.9" r="14"/><circle class="dot" cx="589.0" cy="56.9" r="6" style="fill: var(--series-1)"/><text class="label" x="599.0" y="46.9" text-anchor="start">Carry-forward</text></g>
+<g class="point" tabindex="0" data-model="buffer_expanding_q0.5" data-breaches="25" data-margin="1.649379" data-tip="Carry-forward + median buffer: 25 breaches of 45, mean margin 1.6494 pp"><circle class="hit" cx="517.7" cy="69.1" r="6"/><circle class="dot" cx="517.7" cy="69.1" r="6" style="fill: var(--series-2)"/><text class="label" x="505.7" y="59.1" text-anchor="end">Carry-forward + median buffer</text></g>
+<g class="point" tabindex="0" data-model="buffer_expanding_q0.75" data-breaches="11" data-margin="1.623129" data-tip="Carry-forward + 75th-percentile buffer: 11 breaches of 45, mean margin 1.6231 pp"><circle class="hit" cx="268.1" cy="180.7" r="14"/><circle class="dot" cx="268.1" cy="180.7" r="6" style="fill: var(--series-2)"/><text class="label" x="278.1" y="198.7" text-anchor="start">Carry-forward + 75th-percentile buffer</text></g>
+<g class="point" tabindex="0" data-model="buffer_expanding_q0.9" data-breaches="2" data-margin="1.594155" data-tip="Carry-forward + 90th-percentile buffer: 2 breaches of 45, mean margin 1.5942 pp"><circle class="hit" cx="107.7" cy="303.8" r="14"/><circle class="dot" cx="107.7" cy="303.8" r="6" style="fill: var(--series-2)"/><text class="label" x="119.7" y="307.8" text-anchor="start">Carry-forward + 90th-percentile buffer</text></g>
+<g class="point" tabindex="0" data-model="perfect_foresight" data-breaches="0" data-margin="1.644209" data-tip="Perfect foresight (knows the outcome): 0 breaches of 45, mean margin 1.6442 pp"><circle class="hit" cx="72.0" cy="91.1" r="14"/><circle class="dot" cx="72.0" cy="91.1" r="6" style="fill: var(--series-3)"/><text class="label" x="84.0" y="81.1" text-anchor="start">Perfect foresight (knows the outcome)</text></g>
+</svg>
+<div class="tooltip" role="status"></div>
+</div>
+<p class="note">Up is more margin; left is fewer breaches. The dashed path follows carry-forward as a buffer from its
+own past errors is added: the median, then the 75th and 90th percentiles. Gradient boosting (the ring) and the median buffer land on
+almost the same point: a constant correction for carry-forward's past bias does what boosting does. Perfect foresight
+sits at zero breaches but below carry-forward, because the plans that breach earn their extra margin by holding more
+arrears than the cap allows.
+How to read it: <a href="../learning/09-buffered-benchmark.md#7-reading-the-demo-chart">lesson 9, section 7</a>.</p>
+<table><caption>The plotted values</caption><thead><tr><th>Policy</th><th class="num">Breaches of 45</th><th class="num">Mean quarterly margin (pp)</th></tr></thead><tbody><tr><td><span class="key" style="background: var(--series-1)"></span>Carry-forward</td><td class="num">29</td><td class="num">1.6523</td></tr>
+<tr><td><span class="key" style="background: var(--series-1)"></span>Gradient boosting</td><td class="num">25</td><td class="num">1.6496</td></tr>
+<tr><td><span class="key" style="background: var(--series-2)"></span>Carry-forward + median buffer</td><td class="num">25</td><td class="num">1.6494</td></tr>
+<tr><td><span class="key" style="background: var(--series-2)"></span>Carry-forward + 75th-percentile buffer</td><td class="num">11</td><td class="num">1.6231</td></tr>
+<tr><td><span class="key" style="background: var(--series-2)"></span>Carry-forward + 90th-percentile buffer</td><td class="num">2</td><td class="num">1.5942</td></tr>
+<tr><td><span class="key" style="background: var(--series-3)"></span>Perfect foresight (knows the outcome)</td><td class="num">0</td><td class="num">1.6442</td></tr></tbody></table>
+
+<h2>The Spanish assistant</h2>
+<p class="lede">Each answer reruns the solver on a validated scenario. Every number comes from the solver and every
+citation from a dated public source. The last question shows the limit of the rule-based interpreter and what a
+local language model adds (<a href="../learning/13-llm-evaluation.md#8-the-model-interprets-the-rules-phrase">lesson 13,
+section 8</a>).</p>
+<article class="case"><h3>An answer <span class="qid">q01</span></h3><p class="question"><q lang="es">Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?</q></p><div class="answers n1"><div class="answer ok"><p class="pipeline">Rules (lesson 11)</p><p class="verdict"><span class="badge">✓</span> Interpreted as asked</p><details><summary>Validated scenario</summary><dl><dt>decision</dt><dd>&quot;2023-10-31&quot;</dd><dt>intent</dt><dd>&quot;allocation&quot;</dd><dt>scope</dt><dd>&quot;system&quot;</dd><dt>cap_quantile</dt><dd>&quot;0.75&quot;</dd><dt>models</dt><dd>[&quot;carry_forward&quot;, &quot;ridge&quot;, &quot;boosting&quot;, &quot;gross_only&quot;, &quot;selected&quot;]</dd><dt>product_scope</dt><dd>&quot;matched&quot;</dd><dt>mapping</dt><dd>&quot;by_size&quot;</dd><dt>funding</dt><dd>&quot;average_cuif&quot;</dd><dt>loss</dt><dd>&quot;performing&quot;</dd></dl></details><blockquote lang="es">Decisión del 31 de octubre de 2023, para el sistema, con el límite de mora del percentil 75 (4,91 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,844 pp, empresarial 2,057 pp, pymes 2,071 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 96,8 % empresarial y 3,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0035 pp por punto de mora. Ridge: 96,6 % empresarial y 3,4 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. Boosting: 11 % corporativo y 89 % empresarial; margen estimado de 2,034 pp por trimestre; límite activo, con precio sombra de 0,0756 pp por punto de mora. Gross only: 94,8 % empresarial y 5,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0036 pp por punto de mora. El selector: 95,8 % empresarial y 4,2 % pymes; margen estimado de 2,058 pp por trimestre; límite activo, con precio sombra de 0,0037 pp por punto de mora.</blockquote><div class="sources" lang="es"><p>Fuentes</p><ul><li><q lang="es">Tasas de interés activas por tipo de crédito – Histórico</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/w9zh-vetq">https://www.datos.gov.co/d/w9zh-vetq</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/rvii-eis8">https://www.datos.gov.co/d/rvii-eis8</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/mxk5-ce6w">https://www.datos.gov.co/d/mxk5-ce6w</a>, consultado el 7 de diciembre de 2026</li></ul></div></div></div></article><article class="case"><h3>An answer for one model and another cap <span class="qid">q04</span></h3><p class="question"><q lang="es">¿Qué asignación sugería boosting en marzo de 2024 con el límite del percentil 90?</q></p><div class="answers n1"><div class="answer ok"><p class="pipeline">Rules (lesson 11)</p><p class="verdict"><span class="badge">✓</span> Interpreted as asked</p><details><summary>Validated scenario</summary><dl><dt>decision</dt><dd>&quot;2024-03-31&quot;</dd><dt>intent</dt><dd>&quot;allocation&quot;</dd><dt>scope</dt><dd>&quot;system&quot;</dd><dt>cap_quantile</dt><dd>&quot;0.9&quot;</dd><dt>models</dt><dd>[&quot;boosting&quot;]</dd><dt>product_scope</dt><dd>&quot;matched&quot;</dd><dt>mapping</dt><dd>&quot;by_size&quot;</dd><dt>funding</dt><dd>&quot;average_cuif&quot;</dd><dt>loss</dt><dd>&quot;performing&quot;</dd></dl></details><blockquote lang="es">Decisión del 31 de marzo de 2024, para el sistema, con el límite de mora del percentil 90 (5,48 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,464 pp, empresarial 1,598 pp, pymes 1,552 pp. Boosting: 100 % empresarial; margen estimado de 1,598 pp por trimestre. El límite no está activo: la mora pronosticada de la asignación es 5,21 %, por debajo del límite.</blockquote><div class="sources" lang="es"><p>Fuentes</p><ul><li><q lang="es">Tasas de interés activas por tipo de crédito – Histórico</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/w9zh-vetq">https://www.datos.gov.co/d/w9zh-vetq</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/rvii-eis8">https://www.datos.gov.co/d/rvii-eis8</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/mxk5-ce6w">https://www.datos.gov.co/d/mxk5-ce6w</a>, consultado el 7 de diciembre de 2026</li></ul></div></div></div></article><article class="case"><h3>A refusal <span class="qid">q11</span></h3><p class="question"><q lang="es">¿Qué pasó con la asignación de agosto de 2026?</q></p><div class="answers n1"><div class="answer ok"><p class="pipeline">Rules (lesson 11)</p><p class="verdict"><span class="badge">✓</span> Interpreted as asked</p><p class="status">Refused (<code>resultado_no_publicado</code>)</p><blockquote lang="es">La mora tres meses después de esa decisión aún no está publicada; el último resultado disponible corresponde a la decisión del 30 de junio de 2026.</blockquote></div></div></article><article class="case"><h3>A clarification <span class="qid">q13</span></h3><p class="question"><q lang="es">¿Cuál es la asignación recomendada?</q></p><div class="answers n1"><div class="answer ok"><p class="pipeline">Rules (lesson 11)</p><p class="verdict"><span class="badge">✓</span> Interpreted as asked</p><p class="status">Asks for clarification (<code>falta_fecha</code>)</p><blockquote lang="es">¿Para qué cierre de mes? Las decisiones calibradas van del 31 de octubre de 2022 al 30 de septiembre de 2026.</blockquote></div></div></article><article class="case"><h3>A second author&#x27;s question the rules answer as a different question <span class="qid">s02</span></h3><p class="context">Follow-up to: <q lang="es">Al cierre de marzo de 2024, ¿cómo sugieren repartir la cartera comercial del sistema los distintos modelos, cuánto margen dejan y en cuáles se activa el tope de mora?</q></p><p class="question"><q lang="es">¿Y si hubiéramos sido más exigentes y puesto el tope en la mediana histórica de la mora, donde la mitad de los meses quedó por debajo?</q></p><div class="answers n2"><div class="answer wrong"><p class="pipeline">Rules (lesson 11)</p><p class="verdict"><span class="badge">✗</span> Answered a different question: cap_quantile is &quot;0.75&quot;, the question asks for &quot;0.5&quot;</p><details><summary>Validated scenario</summary><dl><dt>decision</dt><dd>&quot;2024-03-31&quot;</dd><dt>intent</dt><dd>&quot;allocation&quot;</dd><dt>scope</dt><dd>&quot;system&quot;</dd><dt>cap_quantile</dt><dd>&quot;0.75&quot;</dd><dt>models</dt><dd>[&quot;carry_forward&quot;, &quot;ridge&quot;, &quot;boosting&quot;, &quot;gross_only&quot;, &quot;selected&quot;]</dd><dt>product_scope</dt><dd>&quot;matched&quot;</dd><dt>mapping</dt><dd>&quot;by_size&quot;</dd><dt>funding</dt><dd>&quot;average_cuif&quot;</dd><dt>loss</dt><dd>&quot;performing&quot;</dd></dl></details><blockquote lang="es">Decisión del 31 de marzo de 2024, para el sistema, con el límite de mora del percentil 75 (4,89 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,464 pp, empresarial 1,598 pp, pymes 1,552 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 9,5 % corporativo y 90,5 % empresarial; margen estimado de 1,586 pp por trimestre; límite activo, con precio sombra de 0,0371 pp por punto de mora. Ridge: 12,8 % corporativo y 87,2 % empresarial; margen estimado de 1,581 pp por trimestre; límite activo, con precio sombra de 0,0402 pp por punto de mora. Boosting: 9,4 % corporativo y 90,6 % empresarial; margen estimado de 1,586 pp por trimestre; límite activo, con precio sombra de 0,0398 pp por punto de mora. Gross only: 7,7 % corporativo y 92,3 % empresarial; margen estimado de 1,588 pp por trimestre; límite activo, con precio sombra de 0,0373 pp por punto de mora. El selector: 15,2 % corporativo y 84,8 % empresarial; margen estimado de 1,578 pp por trimestre; límite activo, con precio sombra de 0,0403 pp por punto de mora.</blockquote><div class="sources" lang="es"><p>Fuentes</p><ul><li><q lang="es">Tasas de interés activas por tipo de crédito – Histórico</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/w9zh-vetq">https://www.datos.gov.co/d/w9zh-vetq</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/rvii-eis8">https://www.datos.gov.co/d/rvii-eis8</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/mxk5-ce6w">https://www.datos.gov.co/d/mxk5-ce6w</a>, consultado el 7 de diciembre de 2026</li></ul></div></div><div class="answer ok"><p class="pipeline">Hybrid: recorded model interpretation, rules&#x27; phrasing (lesson 13, section 8)</p><p class="verdict"><span class="badge">✓</span> Interpreted as asked</p><details><summary>Validated scenario</summary><dl><dt>decision</dt><dd>&quot;2024-03-31&quot;</dd><dt>intent</dt><dd>&quot;allocation&quot;</dd><dt>scope</dt><dd>&quot;system&quot;</dd><dt>cap_quantile</dt><dd>&quot;0.5&quot;</dd><dt>models</dt><dd>[&quot;carry_forward&quot;, &quot;ridge&quot;, &quot;boosting&quot;, &quot;gross_only&quot;, &quot;selected&quot;]</dd><dt>product_scope</dt><dd>&quot;matched&quot;</dd><dt>mapping</dt><dd>&quot;by_size&quot;</dd><dt>funding</dt><dd>&quot;average_cuif&quot;</dd><dt>loss</dt><dd>&quot;performing&quot;</dd></dl></details><blockquote lang="es">Decisión del 31 de marzo de 2024, para el sistema, con el límite de mora del percentil 50 (4,26 %) y tasas sin sobregiros ni tarjetas de crédito empresariales. Márgenes estimados por trimestre: corporativo 1,464 pp, empresarial 1,598 pp, pymes 1,552 pp. Cuando el límite está activo, su precio sombra es el margen que se pierde, en el margen, por exigir un punto menos de mora. Carry-forward: 26,8 % corporativo y 73,2 % empresarial; margen estimado de 1,562 pp por trimestre; límite activo, con precio sombra de 0,0371 pp por punto de mora. Ridge: 31,4 % corporativo y 68,6 % empresarial; margen estimado de 1,556 pp por trimestre; límite activo, con precio sombra de 0,0402 pp por punto de mora. Boosting: 27,9 % corporativo y 72,1 % empresarial; margen estimado de 1,561 pp por trimestre; límite activo, con precio sombra de 0,0398 pp por punto de mora. Gross only: 25 % corporativo y 75 % empresarial; margen estimado de 1,565 pp por trimestre; límite activo, con precio sombra de 0,0373 pp por punto de mora. El selector: 33,9 % corporativo y 66,1 % empresarial; margen estimado de 1,553 pp por trimestre; límite activo, con precio sombra de 0,0403 pp por punto de mora.</blockquote><div class="sources" lang="es"><p>Fuentes</p><ul><li><q lang="es">Tasas de interés activas por tipo de crédito – Histórico</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/w9zh-vetq">https://www.datos.gov.co/d/w9zh-vetq</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Presenta el saldo mensual de cartera por Entidad, modalidad, producto, altura de mora y calificación de riesgo</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/rvii-eis8">https://www.datos.gov.co/d/rvii-eis8</a>, consultado el 7 de diciembre de 2026</li><li><q lang="es">Información financiera con fines de supervisión – CUIF por moneda Entidades vigiladas</q>, Superintendencia Financiera de Colombia - SUPERFINANCIERA, Bogotá D.C., <a href="https://www.datos.gov.co/d/mxk5-ce6w">https://www.datos.gov.co/d/mxk5-ce6w</a>, consultado el 7 de diciembre de 2026</li></ul></div></div></div></article>
+<p class="note">Built by <code>python3 scripts/demo.py</code> from committed files: <code>allocations-matched-2026-12-07.json</code>,
+<code>assistant-questions-2026-12-07.json</code>, <code>questions-2026-12-08.json</code> and <code>llm-run-2026-12-12.json</code>. No model, network or
+credentials are needed.</p>
+</main>
+<script>
+(function () {
+  var fig = document.querySelector('.figure'), tip = document.querySelector('.tooltip');
+  function show(g, evt) {
+    tip.textContent = g.getAttribute('data-tip'); tip.style.display = 'block';
+    var box = fig.getBoundingClientRect(), r = g.querySelector('.dot').getBoundingClientRect();
+    var x = r.left - box.left + r.width / 2 + 12, y = r.top - box.top - 8;
+    if (x + 290 > box.width) { x = Math.max(0, r.left - box.left - 290); }
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  document.querySelectorAll('.point').forEach(function (g) {
+    g.addEventListener('mouseenter', function (e) { show(g, e); });
+    g.addEventListener('focus', function (e) { show(g, e); });
+    g.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    g.addEventListener('blur', function () { tip.style.display = 'none'; });
+  });
+})();
+</script>
+</body>
+</html>
