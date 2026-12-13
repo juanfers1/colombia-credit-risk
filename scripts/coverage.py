@@ -14,10 +14,12 @@ from urllib.request import urlopen
 
 ENDPOINT = "https://www.datos.gov.co/resource/rvii-eis8.json"
 SEGMENTS = {"19": "corporativo", "20": "empresarial", "21": "pymes"}
-# Reporting window as month indices (year * 12 + month - 1), inclusive. The
-# extraction query, the complete-panel test and the modeling table all use it.
+# Reporting window as month indices (year * 12 + month - 1), inclusive. FIRST_MONTH starts
+# every analysis. LAST_MONTH is only the default end of a new extraction: the analyses read
+# their window's end from the snapshot they are given (`last_month`), so a newer snapshot
+# extends the window and the committed one keeps ending in September 2026.
 FIRST_MONTH = 2015 * 12      # January 2015
-LAST_MONTH = 2026 * 12 + 8   # September 2026
+LAST_MONTH = 2026 * 12 + 8   # September 2026, the end of the 2026-12-03 snapshot
 
 
 def _month_start(index):
@@ -25,10 +27,34 @@ def _month_start(index):
     return f"{year}-{month + 1:02}-01T00:00:00"
 
 
-WHERE = (
-    f"fecha_corte >= '{_month_start(FIRST_MONTH)}' and fecha_corte < '{_month_start(LAST_MONTH + 1)}' "
-    "and tipo_entidad=1 and unicap in(19,20,21)"
-)
+def where(last_month=LAST_MONTH):
+    """The extraction filter for the window January 2015 to `last_month`, inclusive."""
+    return (f"fecha_corte >= '{_month_start(FIRST_MONTH)}' and fecha_corte < '{_month_start(last_month + 1)}' "
+            "and tipo_entidad=1 and unicap in(19,20,21)")
+
+
+WHERE = where()                # the 2026-12-03 snapshot's filter, as recorded in its manifest
+
+
+def last_month(rows):
+    """The newest month-end among a snapshot's reporting rows (line 5), as a month index.
+
+    This is the end of the window every analysis uses: the complete-panel test, the
+    modeling table's labels and the last decision date all follow the snapshot.
+    """
+    months = {date.fromisoformat(r["fecha_corte"][:10]) for r in rows if str(r["renglon"]) == "5"}
+    if not months:
+        raise ValueError("The snapshot has no reporting rows")
+    newest = max(months)
+    return newest.year * 12 + newest.month - 1
+
+
+def parse_month(text):
+    """'2026-10' as a month index."""
+    year, month = (int(x) for x in text.split("-"))
+    if not 1 <= month <= 12:
+        raise ValueError(f"Not a month: {text}")
+    return year * 12 + month - 1
 GROSS = "_1_saldo_de_la_cartera_a"
 CURRENT = "_2_vigente"
 BUCKETS = ("_5_vencida_1_3_meses", "_8_vencida_3_6_meses",
@@ -46,11 +72,11 @@ def revision():
     return read_json(METADATA)["rowsUpdatedAt"]
 
 
-def fetch_rows():
+def fetch_rows(last=LAST_MONTH):
     initial_revision = revision()
     offset = 0
     while True:
-        query = urlencode({"$where": WHERE, "$order": ORDER, "$limit": 1000, "$offset": offset})
+        query = urlencode({"$where": where(last), "$order": ORDER, "$limit": 1000, "$offset": offset})
         page = read_json(f"{ENDPOINT}?{query}")
         if not isinstance(page, list):
             raise ValueError("Unexpected SFC response. Expected a list of reporting rows.")
@@ -74,6 +100,7 @@ def summarize(rows):
     histories = defaultdict(set)
     seen = set()
     excluded, other_lines, missing_buckets = 0, 0, 0
+    newest = None
     differences = []
     for row in rows:
         if str(row["renglon"]) != "5":
@@ -88,6 +115,7 @@ def summarize(rows):
         if key in seen:
             raise ValueError(f"Duplicate bank–segment–month: {key}")
         seen.add(key)
+        newest = month if newest is None else max(newest, month)      # last_month(rows), in one pass
         gross, current = amount(row, GROSS), amount(row, CURRENT)
         if gross is None or current is None or gross <= 0 or not 0 <= current <= gross:
             excluded += 1
@@ -101,7 +129,7 @@ def summarize(rows):
         if gap:
             differences.append((abs(gap) / gross * 10000, bank, segment, period.isoformat(), gap))
 
-    expected_months = set(range(FIRST_MONTH, LAST_MONTH + 1))
+    expected_months = set(range(FIRST_MONTH, newest + 1)) if newest is not None else set()
     segments = {}
     complete_codes = []
     for code, name in SEGMENTS.items():
@@ -143,7 +171,7 @@ def summarize(rows):
     }
 
 
-def save_snapshot(rows, directory):
+def save_snapshot(rows, directory, last=LAST_MONTH):
     data = (json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
     digest = hashlib.sha256(data).hexdigest()
     directory.mkdir(parents=True, exist_ok=True)
@@ -152,7 +180,7 @@ def save_snapshot(rows, directory):
         tmp.write(data)
     Path(tmp.name).replace(dest)
     return {"sha256": digest, "file": dest.name, "rows": len(rows), "endpoint": ENDPOINT,
-            "where": WHERE, "order": ORDER, "retrieved_at": datetime.now(timezone.utc).isoformat()}
+            "where": where(last), "order": ORDER, "retrieved_at": datetime.now(timezone.utc).isoformat()}
 
 
 def load_snapshot(path):
@@ -173,14 +201,16 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--save", type=Path, metavar="DIRECTORY", help="Save the exact audited data and print its manifest")
     modes.add_argument("--replay", type=Path, metavar="FILE", help="Audit a saved snapshot offline")
+    parser.add_argument("--through", type=parse_month, default=LAST_MONTH, metavar="YYYY-MM",
+                        help="Last month to extract (default 2026-09, the committed snapshot's window)")
     args = parser.parse_args()
     if args.replay:
         rows = load_snapshot(args.replay)
     else:
-        rows = list(fetch_rows())
+        rows = list(fetch_rows(args.through))
     report = summarize(rows)
     if args.save:
-        report["snapshot"] = save_snapshot(rows, args.save)
+        report["snapshot"] = save_snapshot(rows, args.save, args.through)
     print(json.dumps(report, indent=2))
 
 

@@ -37,10 +37,12 @@ class CoverageTests(unittest.TestCase):
             summarize([row(0), row(0)])
 
     def test_each_segment_and_numeric_codes(self):
+        # The window is the snapshot's own, January–February 2015: bank 2 reports both months
+        # in corporativo, so it is complete there, but only January in empresarial.
         res = summarize([row(0, bank=2, segment=19), row(1, bank="2"),
                          row(0, bank=3, segment=20), row(0, bank=2, segment=20)])
         self.assertEqual(res["segments"], {
-            "corporativo": {"bank_codes": 1, "bank_months": 2, "complete_codes": 0},
+            "corporativo": {"bank_codes": 1, "bank_months": 2, "complete_codes": 1},
             "empresarial": {"bank_codes": 2, "bank_months": 2, "complete_codes": 0},
             "pymes": {"bank_codes": 0, "bank_months": 0, "complete_codes": 0},
         })

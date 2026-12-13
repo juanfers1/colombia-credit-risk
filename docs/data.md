@@ -31,7 +31,7 @@ python3 -c "import json,urllib.request as u; print(json.load(u.urlopen('https://
 python3 scripts/coverage.py --save "$(mktemp -d)"   # compare the printed snapshot sha256
 ```
 
-When October 2026 appears, the panel query needs a later window than `LAST_MONTH` in `scripts/coverage.py`. That constant also sets the baseline's last decision and the complete-panel test, so the next task makes it a parameter rather than editing it.
+When October 2026 appears, extract it with `python3 scripts/coverage.py --save DIR --through 2026-10`. Every analysis then reads its window from the new snapshot ([the window follows the snapshot](#the-window-follows-the-snapshot)).
 
 ## December 2026 measurement audit
 
@@ -115,6 +115,25 @@ No SFC page lists release dates for this series. The evidence is indirect:
 | Last-modified time inside the archived July 2023 workbook | 2023-07-31 | 2023-10-09 | 70 |
 | Last-modified time inside the archived August 2023 workbook | 2023-08-31 | 2023-11-09 | 70 |
 | datos.gov.co `rowsUpdatedAt`, newest month in the dataset | 2026-09-30 | 2026-11-17 | 48 |
+
+### The window follows the snapshot
+
+Every analysis reads its window from the snapshot it is given. Let $m^*$ be the newest month-end among the snapshot's reporting rows (`coverage.last_month`). Then:
+
+- the window runs from January 2015 to $m^*$;
+- a bank belongs to the balanced panel if it reports every month of that window in all three segments;
+- a label at month $t+h$ is "beyond snapshot" when $t+h>m^*$;
+- the decisions run from December 2017 to $m^*-3$ (`baseline.decision_months`), since the forecast target is three months ahead.
+
+For the committed snapshot $m^*$ is September 2026: 141 months, 18 balanced banks, and 103 decisions ending in June 2026. `LAST_MONTH` in `scripts/coverage.py` only sets the default end of a new extraction. `python3 scripts/coverage.py --save DIR --through 2026-10` extracts through October instead. No other constant needs editing.
+
+**What a newer snapshot can change.** Adding month $m^*+1$ adds labels and decisions. It can also remove a bank from the balanced panel if that bank does not report the new month. Membership is decided over the whole window, so the bank then leaves every decision's balanced-panel score, including old ones. The full panel never loses rows. A refresh therefore compares the balanced-panel membership of the two snapshots and reports any bank that left.
+
+**Worked example.** Take a snapshot ending in October 2015, with bank 1 reporting January–October in all three segments and bank 2 only January–September. The window is January–October, so only bank 1 is balanced. Bank 1's August row has its label in November, after $m^*$, so it is "beyond snapshot". Add November for bank 1 alone: that label becomes "observed", and bank 2 is still out. `tests/test_window.py` runs this case, and also the committed snapshot with September 2026 removed: there the decisions end in May 2026.
+
+**Check.** A snapshot ends in December 2026. (a) What is the last decision date? (b) A bank reports every month through November 2026 but not December. Is it in the balanced panel?
+
+**Solution.** (a) September 2026, three months before December. (b) No. The window runs to December 2026, and the bank lacks that month. Its rows stay in the full panel.
 
 A workbook cannot have been published in its final form before its last modification. The two archives were therefore public no earlier than 70 days after month-end. The open-data portal shows that September 2026 was loaded within 48 days, but it keeps no history of earlier loads.
 

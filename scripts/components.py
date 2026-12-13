@@ -113,7 +113,7 @@ def forecasts(rows, target, lag, panel, decisions=None, unscored=False):
     table, _ = ridge.build(rows, lag, horizon)
     index, labels, moments = prepare(table, panel)
     if decisions is None:
-        decisions = ridge.decision_months()
+        decisions = ridge.decision_months(rows)
     direct, carry, *_ = ridge.evaluate_config(rows, target, lag, panel, decisions=decisions, unscored=unscored)
     dated = {k: {} for k in (*VARIANTS[1:], "selected")}
     choices = []

@@ -293,7 +293,7 @@ def evaluate_config(rows, target, lag, panel, use_system=False, decisions=None, 
         moments_by_month[month] = m
     ridge_by_date, carry_by_date, penalties, fallbacks, short_history = {}, {}, [], 0, 0
     last = None
-    for d in decision_months() if decisions is None else decisions:
+    for d in decision_months(rows) if decisions is None else decisions:
         train, _ = split(table, d, lag)
         train_months = {month_index(r["month_end"]) for r in train}
         penalty, beta, a = choose_and_fit(moments_by_month, train_months, horizon)

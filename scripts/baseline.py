@@ -18,23 +18,23 @@ from collections import defaultdict
 from pathlib import Path
 
 if __package__:
-    from .coverage import LAST_MONTH, SEGMENTS, load_snapshot
+    from .coverage import SEGMENTS, last_month, load_snapshot
     from .modeling_table import build, month_end, month_index, usable_for_training
 else:
-    from coverage import LAST_MONTH, SEGMENTS, load_snapshot
+    from coverage import SEGMENTS, last_month, load_snapshot
     from modeling_table import build, month_end, month_index, usable_for_training
 
 TARGETS = {"forecast_3m": 3, "nowcast": 0}   # months after the decision date
 PRIMARY = "forecast_3m"
 LAGS = (2, 3, 4)
 FIRST_DECISION = 2017 * 12 + 11              # December 2017
-LAST_DECISION = LAST_MONTH - max(TARGETS.values())
 PANELS = ("full", "balanced")
 DIGITS = 6
 
 
-def decision_months():
-    return range(FIRST_DECISION, LAST_DECISION + 1)
+def decision_months(rows):
+    """Decision dates from December 2017 to the last one whose every target is in the snapshot."""
+    return range(FIRST_DECISION, last_month(rows) - max(TARGETS.values()) + 1)
 
 
 def split(table, decision_month, lag):
@@ -171,7 +171,7 @@ def evaluate(rows):
         for lag in LAGS:
             horizon = lag + months_after
             table, _ = build(rows, lag, horizon)
-            by_date = {d: scored_pairs(table, d, lag) for d in decision_months()}
+            by_date = {d: scored_pairs(table, d, lag) for d in decision_months(rows)}
             for panel in PANELS:
                 for segment in ("all", *SEGMENTS.values()):
                     selected = {
@@ -184,8 +184,8 @@ def evaluate(rows):
     return {
         "model": "carry_forward",
         "primary_target": PRIMARY,
-        "decision_dates": [month_end(decision_months()[0]).isoformat(),
-                           month_end(decision_months()[-1]).isoformat()],
+        "decision_dates": [month_end(decision_months(rows)[0]).isoformat(),
+                           month_end(decision_months(rows)[-1]).isoformat()],
         "error_sign": "prediction minus outcome, percentage points",
         "results": results,
     }

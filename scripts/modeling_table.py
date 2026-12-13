@@ -19,10 +19,10 @@ from decimal import Decimal
 from pathlib import Path
 
 if __package__:
-    from .coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, LAST_MONTH, SEGMENTS,
+    from .coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, SEGMENTS,
                            amount, load_snapshot)
 else:
-    from coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, LAST_MONTH, SEGMENTS,
+    from coverage import (BUCKETS, CURRENT, FIRST_MONTH, GROSS, SEGMENTS,
                           amount, load_snapshot)
 
 CLIENTS = "_16_n_mero_de_clientes_mora"
@@ -108,7 +108,8 @@ def build(rows, lag=DEFAULT_LAG, horizon=HORIZON):
     for (bank, segment, month), (_, m) in observations.items():
         if m["valid"]:
             valid_months[bank, segment].add(month)
-    expected = set(range(FIRST_MONTH, LAST_MONTH + 1))
+    last = max(month for _, _, month in observations) if observations else FIRST_MONTH - 1
+    expected = set(range(FIRST_MONTH, last + 1))         # the snapshot's own window
     balanced = {bank for bank, _ in valid_months
                 if all(expected <= valid_months.get((bank, s), set()) for s in SEGMENTS)}
 
@@ -123,7 +124,7 @@ def build(rows, lag=DEFAULT_LAG, horizon=HORIZON):
             status = "observed" if target["valid"] else "invalid_balance"
         else:
             target = None
-            status = "beyond_snapshot" if month + horizon > LAST_MONTH else "not_reported"
+            status = "beyond_snapshot" if month + horizon > last else "not_reported"
         observed = status == "observed"
         gap = previous.get((bank, segment))
         previous[bank, segment] = month

@@ -260,7 +260,7 @@ def evaluate_boosting(rows, target, lag, panel, decisions=None, min_leaf=MIN_LEA
     by_date, choices, short, fallbacks = {}, [], 0, 0
     gains_total = [0.0] * len(ALL_FEATURES if use_system else FEATURES)
     last = None
-    for d in decision_months() if decisions is None else decisions:
+    for d in decision_months(rows) if decisions is None else decisions:
         train, _ = split(table, d, lag)
         train_months = {month_index(r["month_end"]) for r in train}
         chosen = choose(pairs_by_month, train_months, horizon, min_leaf)
@@ -437,7 +437,7 @@ def fit_ablation_dates(args):
 
 def primary_ablation(rows, workers):
     """Refit and retune both feature sets on exactly the same primary forecast pairs."""
-    dates = list(decision_months())
+    dates = list(decision_months(rows))
     chunks = min(workers, len(dates))
     jobs = [(rows, dates[i::chunks], use_system)
             for i in range(chunks) for use_system in (False, True)]
