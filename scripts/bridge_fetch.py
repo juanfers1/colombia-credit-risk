@@ -66,7 +66,7 @@ def product_query(year, month):
 def pages(dataset, queries):
     updated, rows = stamp(dataset), []
     for q in queries:
-        page = query(dataset, q)
+        page = query(dataset, q, updated)
         if len(page) >= 50000:
             raise ValueError(f"{dataset}: a 50,000-row page is full; split the query")
         rows += page

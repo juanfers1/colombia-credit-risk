@@ -36,17 +36,67 @@ def where(last_month=LAST_MONTH):
 WHERE = where()                # the 2026-12-03 snapshot's filter, as recorded in its manifest
 
 
+# A newest month that keeps less of the previous month's gross than history allows is refused
+# until someone explains it here, as "YYYY-MM": "reason with its source".
+EXPLAINED_DROPS = {}
+
+
+class IncompleteRelease(ValueError):
+    """The newest month looks partially published."""
+
+
+def release_check(rows):
+    """The newest month, and for each segment the share of the previous month's gross whose
+    bank still reports in it, beside the lowest share any earlier month of the snapshot kept.
+
+    A partially loaded release drops banks, so it keeps far less than any complete month has.
+    Exits are real (Multibank stopped in January 2020), so the bar is the snapshot's own worst
+    month, not 100%.
+    """
+    gross = defaultdict(dict)
+    for r in rows:
+        if str(r["renglon"]) != "5":
+            continue
+        day = date.fromisoformat(r["fecha_corte"][:10])
+        g = amount(r, GROSS)
+        gross[day.year * 12 + day.month - 1][str(r["codigo_entidad"]), str(r["unicap"])] = (
+            g if g is not None and g > 0 else Decimal(0))
+    if not gross:
+        raise ValueError("The snapshot has no reporting rows")
+    newest = max(gross)
+
+    def kept(month, segment):
+        if month - 1 not in gross:
+            return None
+        before = {k: v for k, v in gross[month - 1].items() if k[1] == segment}
+        total = sum(before.values())
+        return sum(v for k, v in before.items() if k in gross[month]) / total if total else None
+
+    report = {}
+    for code, name in SEGMENTS.items():
+        history = [k for k in (kept(m, code) for m in gross if m != newest) if k is not None]
+        report[name] = {"kept": kept(newest, code), "historical_min": min(history) if history else None}
+    return newest, report
+
+
 def last_month(rows):
     """The newest month-end among a snapshot's reporting rows (line 5), as a month index.
 
-    This is the end of the window every analysis uses: the complete-panel test, the
-    modeling table's labels and the last decision date all follow the snapshot.
+    This is the end of the window every scored analysis uses: the last decision date follows it.
+    It raises IncompleteRelease if, in any segment, the newest month keeps less of the previous
+    month's gross than the snapshot's worst earlier month, unless EXPLAINED_DROPS records why.
     """
-    months = {date.fromisoformat(r["fecha_corte"][:10]) for r in rows if str(r["renglon"]) == "5"}
-    if not months:
-        raise ValueError("The snapshot has no reporting rows")
-    newest = max(months)
-    return newest.year * 12 + newest.month - 1
+    newest, report = release_check(rows)
+    short = {name: r for name, r in report.items()
+             if r["kept"] is not None and r["historical_min"] is not None and r["kept"] < r["historical_min"]}
+    year, month = divmod(newest, 12)
+    label = f"{year}-{month + 1:02}"
+    if short and label not in EXPLAINED_DROPS:
+        detail = "; ".join(f"{name} keeps {float(r['kept']):.4%} of the previous month's gross, "
+                           f"history's lowest is {float(r['historical_min']):.4%}" for name, r in short.items())
+        raise IncompleteRelease(f"{label} looks partially published: {detail}. Wait for the full release, "
+                                f"or record the reason in coverage.EXPLAINED_DROPS.")
+    return newest
 
 
 def parse_month(text):
@@ -209,6 +259,9 @@ def main():
     else:
         rows = list(fetch_rows(args.through))
     report = summarize(rows)
+    newest, kept = release_check(rows)
+    report["newest_month"] = {"month": _month_start(newest)[:7], **{
+        name: {k: None if v is None else round(float(v), 6) for k, v in r.items()} for name, r in kept.items()}}
     if args.save:
         report["snapshot"] = save_snapshot(rows, args.save, args.through)
     print(json.dumps(report, indent=2))

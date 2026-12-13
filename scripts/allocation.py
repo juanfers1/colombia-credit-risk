@@ -21,14 +21,14 @@ from pathlib import Path
 if __package__:
     from . import calibration as cal
     from .baseline import TARGETS, scored_pairs
-    from .coverage import CURRENT, FIRST_MONTH, GROSS, load_snapshot
+    from .coverage import CURRENT, FIRST_MONTH, GROSS, last_month, load_snapshot
     from .modeling_table import build, month_end, month_index
     from .realtime import MODELS, forecasts
     from .ridge import SEGMENT_CODES
 else:
     import calibration as cal
     from baseline import TARGETS, scored_pairs
-    from coverage import CURRENT, FIRST_MONTH, GROSS, load_snapshot
+    from coverage import CURRENT, FIRST_MONTH, GROSS, last_month, load_snapshot
     from modeling_table import build, month_end, month_index
     from realtime import MODELS, forecasts
     from ridge import SEGMENT_CODES
@@ -201,6 +201,8 @@ def evaluate(rows, calibration, snapshot=None, bank=BANK, excluded=None):
     when the calibration report leaves products out."""
     book = balances(rows)
     last = max(m for m, _, _ in book)
+    if last != last_month(rows):                    # also refuses a partially published newest month
+        raise ValueError("The balance book and the snapshot disagree on the newest month")
     dates = sorted(cal.index(x["decision"]) for x in calibration["decisions"])
     inputs, origins = plan_inputs(rows, calibration, dates, snapshot, bank, excluded)
     results, banks, pending, buffer_log = [], [], [], []

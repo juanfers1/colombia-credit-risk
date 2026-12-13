@@ -58,12 +58,17 @@ def read_json(url, timeout=600):
 CACHE = ROOT / "data/raw/calibration-cache"
 
 
-def query(dataset, soql, cache=CACHE, attempts=6):
-    """Rows for one SoQL query. Answers are cached by query hash so an interrupted fetch resumes."""
+def query(dataset, soql, revision, cache=CACHE, attempts=6):
+    """Rows for one SoQL query at the source revision `revision` (the dataset's rowsUpdatedAt,
+    from `stamp`). Answers are cached with that revision so an interrupted fetch resumes. A cached
+    answer from another revision, or one saved without a revision, is fetched again: otherwise
+    old rows could be filed under a new revision stamp."""
     key = hashlib.sha256(f"{dataset}\n{soql}".encode()).hexdigest()[:20]
     path = cache / f"{dataset}-{key}.json"
     if path.exists():
-        return json.loads(path.read_text())
+        saved = json.loads(path.read_text())
+        if isinstance(saved, dict) and saved.get("rows_updated_at") == revision:
+            return saved["rows"]
     url = API.format(dataset) + "?" + urlencode({"$query": soql})
     for attempt in range(attempts):
         try:
@@ -77,7 +82,7 @@ def query(dataset, soql, cache=CACHE, attempts=6):
     if not isinstance(rows, list):
         raise ValueError(f"Unexpected response from {dataset}: {str(rows)[:200]}")
     cache.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rows))
+    path.write_text(json.dumps({"rows_updated_at": revision, "rows": rows}))
     print(f"{dataset}: {len(rows)} rows", flush=True)
     return rows
 
@@ -135,23 +140,27 @@ def fetch_all(workers=1):
     out = {}
     updated = stamp(RATES)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        pages = list(pool.map(lambda ym: query(RATES, rate_query(*ym)), months(RATE_FIRST, RATE_LAST)))
+        pages = list(pool.map(lambda ym: query(RATES, rate_query(*ym), updated), months(RATE_FIRST, RATE_LAST)))
     if stamp(RATES) != updated:
         raise ValueError("Lending-rate dataset changed while fetching; retry")
     out["lending_rates"] = {"dataset": RATES, "rows_updated_at": updated, "retrieved_utc": now(),
                             "query_template": rate_query(2026, 8), "rows": [r for p in pages for r in p]}
     updated, rows, offset = stamp(CUIF), [], 0
     while True:
-        page = query(CUIF, cuif_query(offset))
+        page = query(CUIF, cuif_query(offset), updated)
         rows += page
         offset += len(page)
         if len(page) < 50000:
             break
+    if stamp(CUIF) != updated:
+        raise ValueError("CUIF dataset changed while fetching; retry")
     out["cuif"] = {"dataset": CUIF, "rows_updated_at": updated, "retrieved_utc": now(),
                    "query_template": cuif_query(0), "rows": rows}
     updated = stamp(CDT)
     last_year = datetime.now(timezone.utc).year
-    rows = [r for y in range(CDT_FIRST_YEAR, last_year + 1) for r in query(CDT, cdt_query(y))]
+    rows = [r for y in range(CDT_FIRST_YEAR, last_year + 1) for r in query(CDT, cdt_query(y), updated)]
+    if stamp(CDT) != updated:
+        raise ValueError("CDT dataset changed while fetching; retry")
     out["cdt_rates"] = {"dataset": CDT, "rows_updated_at": updated, "retrieved_utc": now(),
                         "query_template": cdt_query(2026), "rows": rows}
     return out

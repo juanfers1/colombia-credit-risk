@@ -7,13 +7,16 @@ outputs from that snapshot (test_frozen_audit, test_modeling_table, test_baselin
 test_components) check that the change leaves every published result unchanged.
 """
 
+import hashlib
 import json
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from scripts import calibration_fetch as cf
 from scripts import coverage as cov
 from scripts.baseline import decision_months
 from scripts.modeling_table import build, month_index
@@ -44,6 +47,76 @@ class CommittedSnapshotTests(unittest.TestCase):
         full, short = cov.summarize(self.rows), cov.summarize(shorter)
         # A bank complete through September is also complete through August.
         self.assertGreaterEqual(short["complete_codes_all_segments"], full["complete_codes_all_segments"])
+
+
+class PartialReleaseTests(unittest.TestCase):
+    """A newest month that drops reporters is refused before it can enter a score (review of PR #18)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = cov.load_snapshot(ROOT / "data/reference" / (AUDIT["snapshot"]["file"] + ".gz"))
+        cls.september = [r for r in cls.rows if r["fecha_corte"].startswith("2026-09")]
+        cls.before = [r for r in cls.rows if not r["fecha_corte"].startswith("2026-09")]
+
+    def test_the_committed_newest_month_is_complete(self):
+        newest, report = cov.release_check(self.rows)
+        self.assertEqual(newest, SEPTEMBER_2026)
+        self.assertEqual({name: r["kept"] for name, r in report.items()}, {n: 1 for n in report})
+        # The worst earlier month: Multibank (61) stopped after January 2020.
+        self.assertAlmostEqual(float(report["empresarial"]["historical_min"]), 0.99895, places=5)
+
+    def test_a_partly_loaded_month_is_refused(self):
+        partial = self.before + self.september[:1]
+        with self.assertRaisesRegex(cov.IncompleteRelease, "2026-09 looks partially published"):
+            cov.last_month(partial)
+        with self.assertRaises(cov.IncompleteRelease):
+            decision_months(partial)
+
+    def test_one_missing_bank_or_segment_is_refused(self):
+        largest = max(self.september, key=lambda r: float(r[cov.GROSS]))
+        without_bank = self.before + [r for r in self.september if r["codigo_entidad"] != largest["codigo_entidad"]]
+        without_pymes = self.before + [r for r in self.september if str(r["unicap"]) != "21"]
+        for rows in (without_bank, without_pymes):
+            with self.assertRaises(cov.IncompleteRelease):
+                cov.last_month(rows)
+
+    def test_an_explained_drop_is_accepted(self):
+        partial = self.before + self.september[:1]
+        with patch.dict(cov.EXPLAINED_DROPS, {"2026-09": "test only"}):
+            self.assertEqual(cov.last_month(partial), SEPTEMBER_2026)
+
+    def test_the_allocation_refuses_a_partial_month_before_planning(self):
+        from scripts import allocation
+        with self.assertRaises(cov.IncompleteRelease):
+            allocation.evaluate(self.before + self.september[:1], {"decisions": []})
+
+
+class RevisionCacheTests(unittest.TestCase):
+    """A cached answer is reused only under the source revision it was fetched at."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.cache = Path(self.tmp.name)
+        self.path = self.cache / ("rates-" + hashlib.sha256(b"rates\nselect 1").hexdigest()[:20] + ".json")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def fetch(self, revision, answer):
+        with patch("scripts.calibration_fetch.read_json", return_value=answer) as read:
+            rows = cf.query("rates", "select 1", revision, cache=self.cache)
+        return rows, read.call_count
+
+    def test_same_revision_reads_the_cache(self):
+        self.assertEqual(self.fetch("r1", [{"a": "1"}]), ([{"a": "1"}], 1))
+        self.assertEqual(self.fetch("r1", [{"a": "changed"}]), ([{"a": "1"}], 0))
+
+    def test_a_new_revision_or_an_unstamped_cache_is_fetched_again(self):
+        self.fetch("r1", [{"a": "1"}])
+        self.assertEqual(self.fetch("r2", [{"a": "2"}]), ([{"a": "2"}], 1))
+        self.path.write_text(json.dumps([{"a": "old"}]))              # the format before this change
+        self.assertEqual(self.fetch("r2", [{"a": "3"}]), ([{"a": "3"}], 1))
+        self.assertEqual(json.loads(self.path.read_text()), {"rows_updated_at": "r2", "rows": [{"a": "3"}]})
 
 
 class NewerMonthTests(unittest.TestCase):
