@@ -16,6 +16,23 @@ Across the segments: 9,655 unique keys and 29 bank codes. Eighteen codes have al
 
 For later work: [SFC monthly releases](https://www.superfinanciera.gov.co/publicaciones/60950/) and [Banco de la República stability reports](https://www.banrep.gov.co/es/estabilidad-financiera/informes-especiales). Record each document's publication date when using it in a backtest. Public product balances identify arrears on outstanding portfolios. Margins and risk limits must be supplied separately as research assumptions.
 
+## Refresh check, 13 December 2026
+
+Checked on 2026-12-13 at 03:20 UTC, to score the decisions of July–September 2026 (HANDOFF, "refresh to the latest SFC release"). Each needs the arrears ratio three months after it, so the first, July, needs October 2026.
+
+- **Nothing new is published.** The unfiltered dataset still has 113,418 records, and its last month-end is still 30 September 2026. The months June to September 2026 hold 820, 819, 813 and 816 rows.
+- **No month was revised.** The catalog's `rowsUpdatedAt` is 2026-11-17 21:15 UTC, before the snapshot was retrieved on 2026-12-03. Re-running the panel query (`python3 scripts/coverage.py --save DIR`) returned the same 9,655 rows, with SHA-256 `a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c`, the committed snapshot's. Identical bytes mean identical balances, so no ratio changed.
+- **Results are unchanged.** The forecasts, calibration, allocations, findings and demo stay as committed. The three decisions remain in `pending_plans`.
+
+To repeat the check:
+
+```sh
+python3 -c "import json,urllib.request as u; print(json.load(u.urlopen('https://www.datos.gov.co/resource/rvii-eis8.json?%24select=max(fecha_corte),count(*)')))"
+python3 scripts/coverage.py --save "$(mktemp -d)"   # compare the printed snapshot sha256
+```
+
+When October 2026 appears, the panel query needs a later window than `LAST_MONTH` in `scripts/coverage.py`. That constant also sets the baseline's last decision and the complete-panel test, so the next task makes it a parameter rather than editing it.
+
 ## December 2026 measurement audit
 
 The extraction includes every reporting line within the date, bank-type and segment filters. All 9,655 input rows had line 5. The audit selects line 5 (the segment's own reporting line) and counts other lines separately to avoid adding future subtotals. Zero reported rows failed balance validation. A future reported row with an unusable balance is counted separately and excluded from valid calendar pairs.
