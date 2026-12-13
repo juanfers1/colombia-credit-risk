@@ -12,8 +12,9 @@ from unittest import mock
 from scripts import demo
 
 ALLOCATIONS = json.loads(demo.ALLOCATIONS.read_text())
+PASSIVE = {r["cap_quantile"]: r for r in json.loads(demo.PASSIVE.read_text())["summary"]}
 # findings.md, section 2: (breaches of 45, mean quarterly margin to 4 decimals)
-FINDINGS_TABLE = {"carry_forward": (29, 1.6523), "boosting": (25, 1.6496), "buffer_expanding_q0.5": (25, 1.6494),
+FINDINGS_TABLE = {"passive": (0, 1.5542), "carry_forward": (29, 1.6523), "boosting": (25, 1.6496), "buffer_expanding_q0.5": (25, 1.6494),
                   "buffer_expanding_q0.75": (11, 1.6231), "buffer_expanding_q0.9": (2, 1.5942),
                   "perfect_foresight": (0, 1.6442)}
 
@@ -25,6 +26,7 @@ def no_network(*args, **kwargs):
 class ChartTests(unittest.TestCase):
     def test_points_are_the_allocation_summary_at_the_75th_percentile_cap(self):
         rows = {(r["model"], r["cap_quantile"]): r for r in ALLOCATIONS["summary"]}
+        rows["passive", "0.75"] = dict(PASSIVE["0.75"], dates=PASSIVE["0.75"]["decisions"])
         points = demo.chart_points()
         self.assertEqual([p["model"] for p in points], list(FINDINGS_TABLE))
         for p in points:
@@ -39,6 +41,7 @@ class ChartTests(unittest.TestCase):
         plotted = {m: (int(b), float(v)) for m, b, v in
                    re.findall(r'data-model="([^"]+)" data-breaches="(\d+)" data-margin="([\d.]+)"', page)}
         rows = {r["model"]: r for r in ALLOCATIONS["summary"] if r["cap_quantile"] == "0.75"}
+        rows["passive"] = PASSIVE["0.75"]
         self.assertEqual(plotted, {m: (rows[m]["breaches"], rows[m]["mean_margin_pp"]) for m in FINDINGS_TABLE})
 
     def test_points_sit_where_their_values_say(self):

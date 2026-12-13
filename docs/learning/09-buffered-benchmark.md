@@ -69,6 +69,7 @@ System-wide segments, primary margins, cap at the 75th percentile:
 
 | Policy | Breaches | Mean breach (pp) | Mean margin (pp/quarter) | Frozen breaches | Infeasible |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Passive mix, not optimized (section 8) | 0 | 0 | 1.5542 | not computed | 0 |
 | Carry-forward | 29 | 0.2947 | 1.6523 | 35 | 0 |
 | Boosting | 25 | 0.2860 | 1.6496 | 31 | 0 |
 | Buffer, expanding median | 25 | 0.2756 | 1.6494 | 29 | 0 |
@@ -113,8 +114,8 @@ The larger buffers buy far fewer breaches at a real cost: the expanding 75th giv
 
 ## 6. What this shows and what it cannot
 
-- **Boosting's advantage is matched by a constant correction.** Over these 45 decisions, a rule anyone could have computed from carry-forward's own published errors matches boosting's breaches and margin. For the system it breaches exactly as often at every cap; for Bancolombia it breaches one or two times more. This holds under both product scopes. There is no evidence that boosting learned *when* to be cautious beyond being slightly higher on average.
-- **It does not show that boosting learned nothing.** With 45 overlapping decisions in a single arrears cycle, the standard errors are 0.03–0.05 on breach rates. They cannot separate a constant shift from a small amount of timing. Earlier decisions from a different cycle would help, but lesson 10 showed that Formato 88 cannot supply them for three segments.
+- **Boosting's advantage is matched by a common shift re-estimated each month.** The median buffer is the same for all three segments, but it moves over time: from −0.015 to +0.106 pp across the 48 decisions. Frozen at its first value, 0.020005 pp, it gives 27 breaches and 1.6512 pp instead of 25 and 1.6494 (`tests/test_passive.py` re-solves this). Over these 45 decisions, a rule anyone could have computed from carry-forward's own published errors matches boosting's breaches and margin. For the system it breaches exactly as often at every cap; for Bancolombia it breaches one or two times more. This holds under both product scopes. There is no evidence that boosting learned *when* to be cautious beyond being slightly higher on average.
+- **It does not show that boosting learned nothing.** With 45 overlapping decisions in a single arrears cycle, the standard errors are 0.03–0.05 on breach rates. They cannot separate a common shift from a small amount of timing. Earlier decisions from a different cycle would help, but lesson 10 showed that Formato 88 cannot supply them for three segments.
 - **The recent window is the risky choice.** Its median was negative at first, below carry-forward, because arrears had fallen in 2020–2022. It became cautious only after 2024 errors were published. For the system it did slightly better than the expanding median at the 75th percentile (23 breaches against 25). For Bancolombia it did worse (26 against 23), and the rule would have hurt if the cycle had turned the other way.
 - **Choices fixed in advance, and their limits.** The three quantiles and both windows were fixed before the run, and all six results are reported. The rule itself was written after lesson 8 showed a downward bias in 2022–2026. The buffer only uses errors public at each decision, so that knowledge cannot enter a plan. It may still have shaped the question.
 
@@ -126,7 +127,7 @@ The larger buffers buy far fewer breaches at a real cost: the expanding 75th giv
 
 ## 7. Reading the demo chart
 
-`python3 scripts/demo.py` draws section 5's main rows in [the demo page](../demo/index.html): one point per policy at the 75th-percentile cap.
+`python3 scripts/demo.py` draws section 5's main rows in [the demo page](../demo/index.html): one point per policy at the 75th-percentile cap. The hollow point is section 8's passive mix, which does not solve the program; at 0 breaches and 1.5542 pp it sits below perfect foresight, as the proposition below requires.
 
 **The axes.** The horizontal position is the number of the 45 decisions whose realized arrears exceeded the cap, so left is safer. The vertical position is the mean over those decisions of the modeled quarterly margin, in percentage points, so up earns more. Both are computed per decision, then counted or averaged: a point is a whole policy, not a decision.
 
@@ -155,5 +156,33 @@ Carry-forward earns $2.057720-2.037670=0.020050$ pp more than perfect foresight 
 **Check.** (a) From the shares and realized ratios above, compute carry-forward's realized arrears and perfect foresight's margin. (b) A policy with 0 breaches over the 45 decisions shows a mean margin of 1.6500 pp. What does the proposition say about it?
 
 **Solution.** (a) $0.968035 \times 5.240170 + 0.031965 \times 9.347046 = 5.072668 + 0.298778 = 5.371446\%$, above $c = 4.911214\%$. The table's 5.371445 differs in the last digit because the file rounds shares and ratios to six decimals, but the solver used them unrounded. Perfect foresight earns $0.091963 \times 1.843938 + 0.908037 \times 2.057290 = 0.169574 + 1.868095 = 2.037669$ pp, the table's 2.037670 up to the same rounding. (b) It is impossible. Each of its plans lies within the cap, so each earns at most perfect foresight's margin on that date, and the mean is at most 1.6442. A report showing it has an error: its margins or its breaches were computed on different inputs.
+
+## 8. A plan that does not optimize
+
+Every policy above solves the linear program, so each moves the book wherever margin is highest until the forecast reaches the cap. An outside review (2026-12-13) pointed out that this table had no policy that does not move at all. The simplest is the **passive mix**: at decision $d$, keep the system's own segment shares in the newest public report, month $d-3$. It needs no forecast and no solver. `python3 scripts/passive.py > docs/passive-2026-12-13.json` scores it from committed files, with the same margins, realized arrears and caps.
+
+| Cap | Passive mix: breaches, margin (pp) | Carry-forward | 90th-percentile buffer | Perfect foresight |
+| --- | --- | --- | --- | --- |
+| 50th percentile | 3, 1.5542 | 31, 1.6132 | 2, 1.5499 | 0, 1.6013 |
+| 75th percentile | 0, 1.5542 | 29, 1.6523 | 2, 1.5942 | 0, 1.6442 |
+| 90th percentile | 0, 1.5542 | 29, 1.6818 | 2, 1.6286 | 0, 1.6767 |
+
+The passive mix earns the same at every cap, because the cap never changes it. At the 75th percentile its realized arrears stayed at least 0.66 pp under the cap on every date. Carry-forward moved on average 49% of the book away from it (half the sum of absolute share changes), and up to 86%.
+
+**Why an optimized plan breaches so often.** When the cap binds, the plan sits exactly on it: $x\cdot\hat r=c$, where $\hat r$ is the forecast the policy used (with its buffer, if any).
+
+*Proposition.* If $x\cdot\hat r=c$, the plan breaches if and only if $x\cdot(\rho-\hat r)>0$, where $\rho$ is the realized ratio. That is, it breaches exactly when the forecast was too low on the plan's own mix.
+
+*Proof.* $x\cdot\rho-c=x\cdot\rho-x\cdot\hat r=x\cdot(\rho-\hat r)$. ∎
+
+So an optimizer that fills the cap turns every shortfall on its chosen mix, however small, into a breach. The breach count then measures how often the forecast was too low on that mix, not by how much. In the file, the cap binds for 44 of carry-forward's 45 plans, and all 44 breach exactly when this sign is positive. The same holds for boosting and the 90th-percentile buffer. The remaining plan of each (April 2023, all empresarial) left room on its own forecast, 1.20 pp for carry-forward and boosting and 0.20 pp for the 90th-percentile buffer, whose buffer added 1.00 pp, and did not breach. In a period of rising arrears, forecasts that do not anticipate the rise come in low on more than half the dates, hence 29 of 45. A buffer $b$ breaches only when the shortfall exceeds $b$. The passive mix breaches only when the shortfall exceeds its room, $c-x\cdot\hat r$.
+
+**What this changes.** The "caution" of section 5 is room left under the cap. A buffer leaves room by tightening the cap. The passive mix leaves room by not moving. Optimizing buys margin with that room: carry-forward earns 0.098 pp more than the passive mix for 29 breaches, and the 90th-percentile buffer earns 0.040 pp more for 2. Whether any of that is worth it depends on how far a real book can move in a month. A real book usually cannot shift half its corporate loans into pymes within a month, yet this simulation allows it. HANDOFF queues that question.
+
+**Worked decision: 31 October 2023, cap 4.911214%.** The newest report, July 2023, gives the system mix 0.678347 corporativo, 0.131757 empresarial and 0.189896 pymes. With section 7's margins and realized ratios, the passive plan earns $0.678347(1.843938)+0.131757(2.057290)+0.189896(2.070746)=1.915119$ pp. Its realized arrears are $0.678347(1.663123)+0.131757(5.240170)+0.189896(9.347046)=3.593570\%$, 1.317644 pp under the cap. Carry-forward earned 2.057720 pp and breached by 0.460231. To get from the passive mix to its plan, carry-forward moved 0.836278 of the book.
+
+**Check.** A plan fills a cap of 5.0%: $x=(0,0.9,0.1)$ with forecast $\hat r=(2.0,4.8,6.8)$. The realized ratios are $\rho=(1.9,4.9,7.0)$. (a) Does it breach, and by how much? (b) The passive mix is $(0.68,0.13,0.19)$. What is its room under the cap on the forecast, and on the outcome?
+
+**Solution.** (a) $x\cdot\hat r=0.9(4.8)+0.1(6.8)=5.0$, so the cap binds. $x\cdot(\rho-\hat r)=0.9(0.1)+0.1(0.2)=0.11>0$: it breaches by 0.11 pp, even though corporativo's ratio fell. (b) $0.68(2.0)+0.13(4.8)+0.19(6.8)=3.276$, so its forecast room is 1.724 pp. On the outcome, $0.68(1.9)+0.13(4.9)+0.19(7.0)=3.259$, so its room is 1.741 pp. The same forecast errors that broke the binding plan leave it far from the cap.
 
 Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-matched-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes). Add `--calibration docs/calibration-2026-12-05.json` for the all-products report.

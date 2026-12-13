@@ -3,7 +3,8 @@
 The page has two parts:
 
 1. A chart of breaches against mean quarterly margin for the policies of the findings page
-   (section 2), at the 75th-percentile cap, read from docs/allocations-matched-2026-12-07.json.
+   (section 2), at the 75th-percentile cap, read from docs/allocations-matched-2026-12-07.json and,
+   for the passive mix, docs/passive-2026-12-13.json.
 2. The Spanish assistant on a few committee questions: lesson 11's rules on three of its own
    questions (an answer, a refusal, a clarification), and one of the second author's questions
    that the rules answer as a different question, beside the hybrid's answer (lesson 13,
@@ -31,14 +32,16 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOCATIONS = ROOT / "docs" / "allocations-matched-2026-12-07.json"
+PASSIVE = ROOT / "docs" / "passive-2026-12-13.json"
 FIXTURES = ROOT / "docs" / "assistant-questions-2026-12-07.json"
 SECOND_AUTHOR = ROOT / "docs" / "second-author" / "questions-2026-12-08.json"
 RUN = ROOT / "docs" / "llm-run-2026-12-12.json"
 OUT = ROOT / "docs" / "demo" / "index.html"
 CAP = "0.75"
 
-# The six rows of the findings table, in its order: (model key, label, group)
+# The seven rows of the findings table, in its order: (model key, label, group)
 POLICIES = [
+    ("passive", "Keep the latest published mix", "passive"),
     ("carry_forward", "Carry-forward", "forecast"),
     ("boosting", "Gradient boosting", "forecast"),
     ("buffer_expanding_q0.5", "Carry-forward + median buffer", "buffer"),
@@ -46,7 +49,9 @@ POLICIES = [
     ("buffer_expanding_q0.9", "Carry-forward + 90th-percentile buffer", "buffer"),
     ("perfect_foresight", "Perfect foresight (knows the outcome)", "foresight"),
 ]
-GROUPS = {"forecast": ("Forecast, no buffer", "--series-1"),
+# The passive mix is a reference, not a forecast: drawn hollow in a neutral ink, so it needs no fourth hue.
+GROUPS = {"passive": ("Keep the latest published mix: no optimization", None),
+          "forecast": ("Forecast, no buffer", "--series-1"),
           "buffer": ("Carry-forward plus a buffer from its past errors", "--series-2"),
           "foresight": ("Perfect foresight: a benchmark no plan can reach", "--series-3")}
 # Committee questions shown: (file, id, why it is shown)
@@ -55,10 +60,12 @@ FIXTURE_IDS = [("q01", "An answer"), ("q04", "An answer for one model and anothe
 TRANSFER_ID = "s02"
 
 
-def chart_points(allocations=None):
+def chart_points(allocations=None, passive=None):
     """One point per policy: breaches of the decisions and mean quarterly margin, at the cap."""
     data = allocations or json.loads(ALLOCATIONS.read_text())
     rows = {(r["model"], r["cap_quantile"]): r for r in data["summary"]}
+    for r in (passive or json.loads(PASSIVE.read_text()))["summary"]:
+        rows[("passive", r["cap_quantile"])] = dict(r, dates=r["decisions"])
     points = []
     for key, label, group in POLICIES:
         r = rows[(key, CAP)]
@@ -67,16 +74,23 @@ def chart_points(allocations=None):
     return points
 
 
+def key(group):
+    """The swatch for a group: its series color, or a hollow ring for the passive reference."""
+    var = GROUPS[group][1]
+    return '<span class="key hollow"></span>' if var is None else f'<span class="key" style="background: var({var})"></span>'
+
+
 # ---------- chart ----------
 
 W, H = 720, 420
 LEFT, RIGHT, TOP, BOTTOM = 72, 24, 24, 56
 X_MAX = 35                                    # breaches axis, 0..35 of 45 decisions
-Y_MIN, Y_MAX = 1.58, 1.66                     # mean quarterly margin, pp
+Y_MIN, Y_MAX = 1.54, 1.66                     # mean quarterly margin, pp
 LABEL_OFFSETS = {                             # direct-label placement, chosen so labels do not collide
     "carry_forward": (10, -10, "start"), "boosting": (-12, 18, "end"),
     "buffer_expanding_q0.5": (-12, -10, "end"), "buffer_expanding_q0.75": (10, 18, "start"),
-    "buffer_expanding_q0.9": (12, 4, "start"), "perfect_foresight": (12, -10, "start")}
+    "buffer_expanding_q0.9": (12, 4, "start"), "perfect_foresight": (12, -10, "start"),
+    "passive": (12, 4, "start")}
 
 
 def sx(breaches):
@@ -115,8 +129,8 @@ def svg(points):
     path = [by[k] for k in ("carry_forward", "buffer_expanding_q0.5", "buffer_expanding_q0.75", "buffer_expanding_q0.9")]
     d = " ".join(f'{"M" if i == 0 else "L"}{sx(p["breaches"]):.1f},{sy(p["mean_margin_pp"]):.1f}' for i, p in enumerate(path))
     out.append(f'<path class="path" d="{d}"/>')
-    # Boosting and the median buffer nearly coincide (the finding: a constant bias correction matches
-    # boosting). Draw boosting first and larger, so its color stays visible as a ring around the other.
+    # Boosting and the median buffer nearly coincide (the finding: a common shift re-estimated each month
+    # matches boosting). Draw boosting first and larger, so its color stays visible as a ring around the other.
     for p in sorted(points, key=lambda p: p["model"] != "boosting"):
         x, y = sx(p["breaches"]), sy(p["mean_margin_pp"])
         r = 10 if p["model"] == "boosting" else 6
@@ -126,14 +140,15 @@ def svg(points):
         out.append(f'<g class="point" tabindex="0" data-model="{e(p["model"])}" data-breaches="{p["breaches"]}" '
                    f'data-margin="{p["mean_margin_pp"]}" data-tip="{e(tip)}">'
                    f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="{hit}"/>'
-                   f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill: var({GROUPS[p["group"]][1]})"/>'
-                   f'<text class="label" x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{e(p["label"])}</text></g>')
+                   + (f'<circle class="dot hollow" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>' if GROUPS[p["group"]][1] is None else
+                      f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill: var({GROUPS[p["group"]][1]})"/>')
+                   + f'<text class="label" x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{e(p["label"])}</text></g>')
     out.append("</svg>")
     return "\n".join(out)
 
 
 def table(points):
-    rows = "\n".join(f'<tr><td><span class="key" style="background: var({GROUPS[p["group"]][1]})"></span>{html.escape(p["label"])}</td>'
+    rows = "\n".join(f'<tr><td>{key(p["group"])}{html.escape(p["label"])}</td>'
                      f'<td class="num">{p["breaches"]}</td><td class="num">{fmt(p["mean_margin_pp"], 4)}</td></tr>'
                      for p in points)
     return ('<table><caption>The plotted values</caption><thead><tr><th>Policy</th><th class="num">Breaches of '
@@ -143,8 +158,7 @@ def table(points):
 
 def legend():
     return '<ul class="legend">' + "".join(
-        f'<li><span class="key" style="background: var({var})"></span>{html.escape(name)}</li>'
-        for name, var in GROUPS.values()) + "</ul>"
+        f'<li>{key(group)}{html.escape(name)}</li>' for group, (name, _) in GROUPS.items()) + "</ul>"
 
 
 # ---------- assistant ----------
@@ -274,6 +288,8 @@ h3 { font-size: 1rem; margin: 0 0 8px; } .lede, .note { color: var(--text-second
 .tick, .label, .axis-title { fill: var(--text-secondary); font-size: 12px; } .label { fill: var(--text-primary); }
 .path { fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-dasharray: 4 4; }
 .dot { stroke: var(--surface-1); stroke-width: 2; } .hit { fill: transparent; }
+.dot.hollow { fill: var(--surface-1); stroke: var(--text-secondary); }
+.key.hollow { background: transparent; border: 2px solid var(--text-secondary); box-sizing: border-box; }
 .point { cursor: default; outline: none; } .point:hover .dot, .point:focus .dot { stroke: var(--text-primary); }
 .tooltip { position: absolute; pointer-events: none; background: var(--surface-2); color: var(--text-primary);
   border: 1px solid var(--grid); border-radius: 6px; padding: 6px 10px; font-size: 13px; display: none; max-width: 280px; }
@@ -331,10 +347,11 @@ def page(points, cases):
 </head>
 <body class="viz-root">
 <main>
-<h1>Caution, not forecast skill, reduces breaches</h1>
+<h1>Room under the cap, not forecast skill, decides breaches</h1>
 <p class="lede">A hypothetical commercial loan portfolio is split each month between corporativo, empresarial and pymes
 to maximize modeled quarterly margin, subject to a cap on forecast arrears at the 75th percentile of the system's
-history. Each plan is then scored on the arrears the SFC published three months later. {points[0]["decisions"]} monthly
+history. Each plan is then scored on the arrears at the month-end three months after its decision, which the SFC
+publishes about three months after that. {points[0]["decisions"]} monthly
 decisions, {html.escape(first)} to {html.escape(last)}. Public data; the portfolio is a simulation.</p>
 
 <h2 id="chart-title">Breaches against margin, by policy</h2>
@@ -345,9 +362,11 @@ decisions, {html.escape(first)} to {html.escape(last)}. Public data; the portfol
 </div>
 <p class="note">Up is more margin; left is fewer breaches. The dashed path follows carry-forward as a buffer from its
 own past errors is added: the median, then the 75th and 90th percentiles. Gradient boosting (the ring) and the median buffer land on
-almost the same point: a constant correction for carry-forward's past bias does what boosting does. Perfect foresight
-sits at zero breaches but below carry-forward, because the plans that breach earn their extra margin by holding more
-arrears than the cap allows.
+almost the same point: a common correction for carry-forward's past bias, re-estimated each month, does what boosting does.
+Perfect foresight sits at zero breaches but below carry-forward, because the plans that breach earn their extra margin by
+holding more arrears than the cap allows. The hollow point keeps the system's latest published mix and never optimizes:
+it never breached, and earns the least. Every optimized plan moves the book until its forecast sits on the cap, so any
+forecast that comes in low on its mix becomes a breach.
 How to read it: <a href="../learning/09-buffered-benchmark.md#7-reading-the-demo-chart">lesson 9, section 7</a>.</p>
 {table(points)}
 
@@ -358,7 +377,7 @@ local language model adds (<a href="../learning/13-llm-evaluation.md#8-the-model
 section 8</a>).</p>
 {"".join(render_case(c) for c in cases)}
 <p class="note">Built by <code>python3 scripts/demo.py</code> from committed files: <code>{ALLOCATIONS.name}</code>,
-<code>{FIXTURES.name}</code>, <code>{SECOND_AUTHOR.name}</code> and <code>{RUN.name}</code>. No model, network or
+<code>{PASSIVE.name}</code>, <code>{FIXTURES.name}</code>, <code>{SECOND_AUTHOR.name}</code> and <code>{RUN.name}</code>. No model, network or
 credentials are needed.</p>
 </main>
 <script>{SCRIPT}</script>

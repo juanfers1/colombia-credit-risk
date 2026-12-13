@@ -1,11 +1,11 @@
 # Colombian commercial credit-risk simulator
 
-Can a three-month forecast of commercial arrears improve how a hypothetical Colombian loan portfolio is split between three company-size segments? The project solves the same linear program with a carry-forward forecast and with learned forecasts, and scores each plan on the arrears the SFC published three months later. A Spanish assistant reruns scenarios and explains them, with checks that every number comes from the solver and every citation from a dated public source.
+Can a three-month forecast of commercial arrears improve how a hypothetical Colombian loan portfolio is split between three company-size segments? The project solves the same linear program with a carry-forward forecast and with learned forecasts, and scores each plan on the arrears at the month-end three months after the decision, which the SFC publishes about three months after that. A Spanish assistant reruns scenarios and explains them, with checks that every number comes from the solver and every citation from a dated public source.
 
 **What it found** ([one page](docs/findings.md)):
 
-1. No learned model forecasts arrears better than carry-forward, which assumes they stay where they are.
-2. Caution matters more than forecast skill. At the 75th-percentile cap, carry-forward breached the cap on 29 of 45 decisions. Carry-forward plus the 90th percentile of its own past errors breached on 2, for 0.058 points of quarterly margin.
+1. No learned model forecasts arrears reliably better than carry-forward, which assumes they stay where they are. Two variants picked or tested after the fact are slightly ahead on one error measure, and breach the cap more often.
+2. Room under the cap matters more than forecast skill. At the 75th-percentile cap, carry-forward breached the cap on 29 of 45 decisions, because optimizing moves the book until the forecast sits on the cap. Carry-forward plus the 90th percentile of its own past errors breached on 2, for 0.058 points of quarterly margin. Simply keeping the current system mix breached on none, for 0.098 points less than carry-forward.
 3. The rule-based assistant interprets its own 30 questions correctly. On a second author's 20 it gets 9 right, and 9 others it answers as a different question.
 4. A local language model (Qwen4) interprets all 20 of the second author's questions correctly and answers 18 as asked, a significant gain over the rules. It also wrote a number or source the checks could not verify in 10 of its 30 explanations. Letting the model interpret and the rules explain answers all 20 as asked.
 
