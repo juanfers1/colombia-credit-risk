@@ -185,4 +185,113 @@ So an optimizer that fills the cap turns every shortfall on its chosen mix, howe
 
 **Solution.** (a) $x\cdot\hat r=0.9(4.8)+0.1(6.8)=5.0$, so the cap binds. $x\cdot(\rho-\hat r)=0.9(0.1)+0.1(0.2)=0.11>0$: it breaches by 0.11 pp, even though corporativo's ratio fell. (b) $0.68(2.0)+0.13(4.8)+0.19(6.8)=3.276$, so its forecast room is 1.724 pp. On the outcome, $0.68(1.9)+0.13(4.9)+0.19(7.0)=3.259$, so its room is 1.741 pp. The same forecast errors that broke the binding plan leave it far from the cap.
 
+## 9. A book that can only move so fast
+
+Every plan so far may move the whole book at every decision: carry-forward moved up to 78% in one month. A bank cannot sell most of its corporate loans and lend the proceeds to small firms within a month. This section adds that limit and re-solves the 45 decisions. Prerequisites: section 8 and the linear program of lesson 7.
+
+**The limit.** Let $p$ be the plan of the previous month. The share of the book that moves is $\tfrac12\lVert x-p\rVert_1=\tfrac12\sum_s|x_s-p_s|$: what leaves some segments, which equals what enters the others, since both plans sum to one. The new program is
+
+$$\max_x \sum_s m_s x_s \quad\text{s.t.}\quad \sum_s x_s=1,\ x\ge0,\ \sum_s r_s x_s\le c,\ \tfrac12\sum_s|x_s-p_s|\le\delta .$$
+
+The first plan starts from the system mix published at the first decision, section 8's passive mix for 31 October 2022: 0.638874, 0.151312 and 0.209814. Each later plan starts from the one before.
+
+**The absolute values are linear constraints.** *Claim.* For any $z\in\mathbb R^3$, $\sum_s|z_s|\le t$ holds exactly when $\sigma\cdot z\le t$ for all eight sign vectors $\sigma\in\{-1,1\}^3$. *Proof.* $\sigma\cdot z\le\sum_s|\sigma_s z_s|=\sum_s|z_s|$ for every $\sigma$, with equality when $\sigma_s$ is the sign of $z_s$. So the largest $\sigma\cdot z$ is $\sum_s|z_s|$, and it is at most $t$ exactly when all eight are. ∎ The program therefore stays linear, with eight more rows.
+
+**Solving it exactly.** Substitute $x_{19}=1-x_{20}-x_{21}$. Every constraint becomes a half-plane in $(x_{20},x_{21})$: two signs, the budget, the cap and the eight mobility rows, twelve lines in all. The feasible set is a bounded polygon, and a linear objective over a nonempty bounded polygon attains its maximum at a corner (Bertsimas and Tsitsiklis, 1997, section 2.6). A corner is where two of the lines cross and every constraint holds (section 2.2). `scripts/mobility.py` enumerates the 66 crossings in exact fractions, keeps the feasible ones, and takes the best. Ties go to the least forecast arrears, as in lesson 7's solver. With $\delta$ removed, it reproduces all 18 unrestricted policy-and-cap results of the file, plan by plan.
+
+**When no plan within $\delta$ meets the cap.** If the forecast rises or the cap falls, the previous plan may be above the cap with no plan within $\delta$ below it. The plan then moves as far toward safety as $\delta$ allows: it minimizes $\sum_s r_s x_s$ within $\delta$. The decision is marked infeasible. This is a choice: the alternative, refusing to plan, does not describe a book that already exists.
+
+**Calibrating $\delta$ from public data.** A real bank's mix does move: loans mature, new ones are made, and firms change size band. The Formato 453 snapshot gives each bank's gross balance by segment every month. For each bank and report month $t$, take $\tfrac12\lVert w_t-w_{t-1}\rVert_1$, where $w_t$ is the bank's own mix. Weight it by the bank's gross balance at $t-1$, so large banks count more. To use only what was public at the first decision, use report months January 2015 to July 2022: 2,090 bank-months.
+
+| Weighted quantile | $\delta$ (share of the book per month) |
+| --- | ---: |
+| Median | 0.005716 |
+| 90th percentile (primary) | 0.018763 |
+| 99th percentile | 0.054956 |
+
+These changes include firms moving between size bands, which is not a lending decision. They overstate how much a bank chooses to move, so the limits are generous rather than strict. The 90th percentile is primary: a pace that a bank reaches in one month in ten.
+
+**Worked decision: 31 October 2022, carry-forward, $\delta=0.018763$.** The margins are 1.917803, 2.208635 and 2.451220 pp, the forecasts 1.368534, 3.673318 and 7.579272%, and the cap 4.950049%. At the starting mix the forecast is 3.020375%, 1.93 pp under the cap, so the cap is not the obstacle. The highest-margin move is out of corporativo, the lowest margin, into pymes, the highest. *Claim:* with the cap slack, no plan within $\delta$ gains more than $\delta(m_{\max}-m_{\min})$, provided the lowest-margin segment holds at least $\delta$. *Proof:* write $z=x-p$. The positive parts sum to some $u\le\delta$ and the negative parts sum to $-u$, so $\sum_s m_s z_s\le u\,m_{\max}-u\,m_{\min}\le\delta(m_{\max}-m_{\min})$. Equality holds when $\delta$ moves from the lowest to the highest margin. ∎ So $x=(0.638874-0.018763,\ 0.151312,\ 0.209814+0.018763)=(0.620111,\ 0.151312,\ 0.228577)$. The margin rises by $0.018763\times(2.451220-1.917803)=0.010009$, from 2.073728 to 2.083736 pp. The forecast rises to 3.136907%. Without the limit, the same decision moved to 0, 0.673132 and 0.326868: 64% of the book in one month.
+
+**Results at the 75th-percentile cap.** Breaches of 45, then mean quarterly margin in pp:
+
+| Policy | $\delta$ = median | 90th percentile | 99th percentile | No limit |
+| --- | --- | --- | --- | --- |
+| Carry-forward | 13, 1.5954 | 21, 1.6042 | 30, 1.6239 | 29, 1.6523 |
+| Gradient boosting | 10, 1.5934 | 19, 1.6015 | 27, 1.6212 | 25, 1.6496 |
+| Median buffer | 11, 1.5933 | 19, 1.6016 | 26, 1.6213 | 25, 1.6494 |
+| 75th-percentile buffer | 2, 1.5790 | 2, 1.5825 | 12, 1.6011 | 11, 1.6231 |
+| 90th-percentile buffer | 0, 1.5615 | 0, 1.5637 | 2, 1.5773 | 2, 1.5942 |
+| Perfect foresight | 9, 1.5960 | 8, 1.6037 | 2, 1.6217 | 0, 1.6442 |
+| Passive mix (section 8) | 0, 1.5542 | | | |
+
+Three results:
+- **A speed limit reduces breaches but does not remove them.** At the primary pace, carry-forward breaches 21 times instead of 29. The plan still moves toward the cap every month. It gets there more slowly, then cannot retreat in time when the forecast or the cap turns. Of its 21 breaches, 7 come in months where no plan within $\delta$ met the cap.
+- **The buffer still decides.** The 90th-percentile buffer breaches 0 times at the median and primary pace, and earns 0.0095 pp more than the passive mix at the primary pace. Boosting and the median buffer stay within one breach of each other at every pace.
+- **Perfect foresight now breaches.** *Claim:* a perfect-foresight plan breaches exactly at the decisions marked infeasible. *Proof:* it plans with the realized ratios $\rho$. If some plan within $\delta$ has $\rho\cdot x\le c$, the chosen plan is one of them and does not breach. If none does, every plan within $\delta$, the chosen one included, has $\rho\cdot x>c$. ∎ Knowing one quarter ahead is not enough when the book cannot move fast: a planner who chases each month's best plan can be trapped by the next.
+
+**Limits.**
+- Each plan optimizes one month at a time. A planner aware of the speed limit would keep room for months when it must retreat. Section 10 measures what that is worth.
+- The starting mix and the pace are the system's, not a particular bank's.
+- All of section 8's limits apply.
+
+**Check.** Margins $m=(1,2,3)$, forecasts $r=(2,5,9)\%$, previous plan $p=(0.6,0.2,0.2)$, $\delta=0.1$. (a) Solve with cap $c=5\%$. (b) Solve with $c=3\%$. (c) With $c=5\%$ and no limit, what is the best plan?
+
+**Solution.** (a) At $p$ the forecast is $1.2+1.0+1.8=4.0\%$, 1 pp of room. Moving $\delta$ from corporativo to pymes adds $0.1\times(9-2)=0.7$ pp of forecast, which fits. By the claim it is the best move: $x=(0.5,0.2,0.3)$, margin $1.6+0.1\times2=1.8$, forecast 4.7%. (b) The safest move within $\delta$ takes 0.1 from pymes, the riskiest, to corporativo, the safest. It gives $x=(0.7,0.2,0.1)$ with forecast $1.4+1.0+0.9=3.3\%>3\%$, so the decision is infeasible and the plan is $(0.7,0.2,0.1)$. (c) All empresarial: forecast exactly 5%, margin 2. Mixing corporativo and pymes to reach the cap gives $x_{21}=(5-2)/(9-2)=3/7$ and margin $4/7+9/7=13/7<2$. `tests/test_mobility.py` checks all three.
+
+## 10. What planning ahead is worth
+
+Section 9's plans look one month ahead and get trapped near the cap. This section measures how much a planner who sees further could earn. It is an upper bound on the value of information under the speed limit, not a policy anyone can run. Prerequisites: section 9.
+
+**Two benchmarks that need no forecast.**
+- **Fixed mix.** Hold the mix published at the first decision, 0.638874, 0.151312 and 0.209814, for all 45 decisions. It never moves. At the 75th-percentile cap it breaches 0 times with 1.570457 pp: more than the 90th-percentile buffer under the primary pace (1.5637) and more than the updated passive mix (1.5542, which follows the system toward corporativo). This depends on the cap. At the 50th-percentile cap the same mix breaches 25 times.
+- **The full-horizon oracle.** Plan all 45 months at once, knowing every realized ratio, under the same limit $\delta$ from the same start.
+
+**The multi-period program.** With shares $x_1,\dots,x_T$ and $x_0$ the starting mix:
+
+$$\max \sum_{t=1}^T m_t\cdot x_t \quad\text{s.t., for each }t:\quad \mathbf 1\cdot x_t=1,\ x_t\ge0,\ \rho_t\cdot x_t\le c_t+v_t,\ v_t\ge0,\ \tfrac12\lVert x_t-x_{t-1}\rVert_1\le\delta .$$
+
+The excess $v_t$ lets a month exceed its cap when no path can avoid it. The program is solved twice: first for the least total excess $v^*=\min\sum_t v_t$, then for the most margin subject to $\sum_t v_t\le v^*$. With section 9's substitution and its eight rows per month, the 45-month program has 135 variables and 450 rows. That is too many corners to enumerate.
+
+**The simplex method.** It walks from corner to corner, always uphill, until no neighbour is better.
+- Write each row as an equation with a *slack*, $a\cdot x+s=b$, $s\ge0$.
+- A *basis* is one variable per row. Set the others to zero and solve: if every basic value is nonnegative, the point is a corner (Bertsimas and Tsitsiklis, 1997, section 2.3).
+- Express the objective in the nonbasic variables, $z=z_0+\sum_j d_jx_j$. If every *reduced cost* $d_j\le0$, no move improves $z$, and the corner is optimal (section 3.1).
+- Otherwise, raise one $x_e$ with $d_e>0$. It can rise until the first basic variable reaches zero: the *ratio test*, the smallest $b_r/a_{re}$ over rows with $a_{re}>0$. That variable leaves the basis and $x_e$ enters: a *pivot*.
+- Choosing the lowest-numbered improving column, and breaking ties in the ratio test by lowest number, is *Bland's rule*. It cannot cycle, so the method ends (section 3.4).
+- When some $b<0$, the all-slack basis is not a corner. Phase 1 first maximizes minus the sum of artificial variables added to those rows. It reaches zero exactly when the program is feasible (section 3.5).
+
+`scripts/lp.py` does this in exact fractions. `tests/test_mobility.py` checks it on a textbook problem, on a problem that needs phase 1, on an infeasible one, and against section 9's corner enumeration on 300 random single-month problems. The full oracle takes under two seconds.
+
+**Example by hand.** Maximize $3x+5y$ subject to $x\le4$, $2y\le12$, $3x+2y\le18$. Start with the slacks basic: $x=y=0$, $z=0$. Both reduced costs are positive. Bland enters $x$. The ratio test gives $\min(4/1,\ 18/3)=4$: $x=4$, and the first slack leaves. Now $z=12+5y$, and $y$ enters. The ratios are $12/2=6$ and $(18-12)/2=3$, so $y=3$, $z=27$. In terms of the nonbasic slacks, $z=27+\tfrac92s_1-\tfrac52s_3$, so $s_1$ enters. Raising it lowers $x=4-s_1$ and $s_2=6-3s_1+s_3$, so the ratios are $\min(4/1,\ 6/3)=2$ and $s_2$ leaves. Then $x=2$, $y=6$ and $z=36-\tfrac32s_2-s_3$. Every reduced cost is negative, so $z=36$ is optimal.
+
+**A theorem that makes the bound meaningful.** *Claim.* Suppose the oracle's least total excess is zero. Then no policy that starts from $x_0$, moves at most $\delta$ a month and never breaches earns more total margin than the oracle, whatever information it uses. *Proof.* Such a policy's path satisfies every row with $v_t=0$. So it is feasible for the second solve, whose maximum is the oracle's margin. ∎ Here the least excess is zero at every pace and cap, so the oracle bounds every breach-free policy.
+
+**Results under the primary pace, $\delta=0.018763$.** Perfect foresight over a rolling window of $H$ decisions plans months $t,\dots,t+H-1$, implements month $t$, and re-plans. $H=1$ is section 9's one-month plan, and it reproduces those results at every pace and cap.
+
+| Cap | Fixed mix | $H=1$ | $H=3$ | $H=6$ | $H=12$ | Full horizon |
+| --- | --- | --- | --- | --- | --- | --- |
+| 50th percentile | 25, 1.5705 | 9, 1.5731 | 0, 1.5717 | 0, 1.5722 | 0, 1.5730 | 0, 1.5758 |
+| 75th percentile | 0, 1.5705 | 8, 1.6037 | 0, 1.6042 | 0, 1.6049 | 0, 1.6053 | 0, 1.6074 |
+| 90th percentile | 0, 1.5705 | 5, 1.6286 | 0, 1.6297 | 0, 1.6301 | 0, 1.6297 | 0, 1.6315 |
+
+Breaches of 45, then mean quarterly margin in pp. The median and 99th-percentile paces are in `docs/mobility-2026-12-13.json`. At the median pace, three decisions of lookahead are not enough: 4 breaches remain at the 75th-percentile cap, and the 50th needs the full horizon.
+
+What it shows:
+- **The value of information here is small.** At the 75th-percentile cap, the oracle earns $1.607382-1.570457=0.036925$ pp a quarter over the fixed mix. That is 3.7 basis points, the most any breach-free policy could add from that start at this pace.
+- **Lookahead matters more than precision.** Knowing the outcomes of the next three decisions removes every breach at the primary pace. Perfect knowledge of one decision leaves eight.
+- **The rolling margins are not monotone in $H$.** $H=1$ earns more than $H=3$ at the 50th-percentile cap by breaching nine times. Only breach-free policies are bounded by the claim.
+- **No implementable policy in this project reaches the fixed mix at this cap without breaching.** The best breach-free one, the 90th-percentile buffer, earns 0.0068 pp less. At the 50th-percentile cap the fixed mix fails badly, so "hold still" is not a rule either.
+
+**Limits.**
+- Every number assumes section 9's starting mix and pace, the primary margins, and one cycle.
+- With $H$ decisions of lookahead, perfect foresight sees outcomes up to $H+2$ months past the decision. It is an unreachable benchmark, not a target.
+- An implementable multi-period planner needs forecasts for several future months and for the cap. HANDOFF queues it.
+
+**Check.** Margins $m=(1,2,3)$ and forecasts $r=(2,5,9)\%$ in both months, start $p=(0.6,0.2,0.2)$, $\delta=0.1$. The cap is 5% in month 1 and 3.4% in month 2. (a) Section 9's one-month planner moves to $(0.5,0.2,0.3)$ in month 1. Show that month 2 must breach. (b) Show that month 1's forecast must be at most 4.1% for month 2 to meet its cap. (c) The solver's two-month plan is $x_1=(37/70,\ 3/10,\ 6/35)$ and $x_2=(22/35,\ 3/10,\ 1/14)$. Check that it moves at most $\delta$ each month and meets both caps. Compare its total margin with the plan that holds $p$ in month 1, then moves $3/35$ from pymes to corporativo.
+
+**Solution.** (a) The fastest way to lower the forecast moves from pymes (9%) to corporativo (2%), 7 pp per unit of book. From $(0.5,0.2,0.3)$, at 4.7%, the lowest reachable forecast is $4.7-0.7=4.0\%>3.4\%$. (b) By the same rate, month 2's forecast is at least month 1's minus $0.7$, so month 1's must be at most $3.4+0.7=4.1\%$. (c) Month 1 moves $1/10$ into empresarial, from corporativo ($5/70$) and pymes ($2/70$). Month 2 moves $7/70=1/10$ from pymes to corporativo. The forecasts are $(74+105+108)/70=4.1\%$, within 5%, and $(88+105+45)/70=3.4\%$, exactly the cap. The margins are $115/70$ and $101/70$, a total of $216/70=3.0857$. Holding $p$ earns $1.6$, then $1.6-2\cdot\tfrac{3}{35}=1.4286$, a total of $3.0286$. The oracle earns more in total because it does not use month 1's room on pymes, which it would have to unwind. `tests/test_mobility.py` checks that this plan is optimal.
+
+Run `python3 scripts/mobility.py data/reference/a167fe89745890093fe0ed6f3ea21a9f2c50c1e35991b1fa5cf7115aa4f1f06c.json.gz > docs/mobility-2026-12-13.json` to regenerate sections 9 and 10 (about 40 seconds). The default tests regenerate everything except the rolling lookahead, which `FULL_REGENERATION=1` adds.
+
 Run `python3 scripts/allocation.py "$snapshot" > docs/allocations-matched-2026-12-07.json` to regenerate the plans, buffers and scores offline (about five minutes). Add `--calibration docs/calibration-2026-12-05.json` for the all-products report.
