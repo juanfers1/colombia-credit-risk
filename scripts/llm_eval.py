@@ -16,7 +16,8 @@ For each question:
   recorded scenario, and the text is checked as in lesson 11 (every number some solver value,
   citations to pinned passages), and each structured claim at its key (scripts/claims.py).
 
-The rule-based pipeline is scored on the same questions for comparison. Run:
+The hybrid (the model's interpretation, phrased by lesson 11's rules) and the rule-based pipeline
+are scored on the same questions for comparison. Run:
     python3 scripts/llm_eval.py docs/llm-run-....json QUESTIONS.json [...] > docs/llm-eval-....json
 See docs/learning/13-llm-evaluation.md.
 """
@@ -68,7 +69,9 @@ def score_phrasing(phrasing, result, sources):
             "claims": len(claims)}
 
 
-def evaluate(run, questions=None, inputs=None, sources=None):
+def evaluate(run, questions=None, inputs=None, sources=None, rule_phrasing=False):
+    """Score a run. With rule_phrasing, the hybrid: the model's interpretation, validated and
+    solved as usual, then phrased by lesson 11's explain.explain instead of the model's text."""
     questions = questions or json.loads(ae.QUESTIONS.read_text())["questions"]
     inputs = inputs or sc.Inputs()
     sources = sources or json.loads(ex.SOURCES.read_text())
@@ -81,7 +84,9 @@ def evaluate(run, questions=None, inputs=None, sources=None):
                "interpretation_correct": (status, reason) == (q["status"], q["reason"])
                and (q["status"] != "ok" or scenario == q["scenario"])}
         if status == "ok":
-            row.update(score_phrasing(o.get("phrasing"), sc.run(scenario, inputs), sources))
+            result = sc.run(scenario, inputs)
+            phrasing = ex.explain(result) if rule_phrasing else o.get("phrasing")
+            row.update(score_phrasing(phrasing, result, sources))
         rows.append(row)
     return rows
 
@@ -108,15 +113,16 @@ def sign_test(a_only, b_only):
     return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
 
 
-def paired(llm_rows, base_rows):
-    """Per split, how the two pipelines' end_to_end outcomes pair up on the same questions."""
-    base = {r["id"]: answered_as_asked(r) for r in base_rows}
+def paired(rows_a, rows_b, names=("language_model", "rule_based")):
+    """Per split, how two pipelines' end_to_end outcomes pair up on the same questions."""
+    other = {r["id"]: answered_as_asked(r) for r in rows_b}
+    a_only, b_only = names[0] + "_only", names[1] + "_only"
     out = {}
-    for split in sorted({r["split"] for r in llm_rows}):
-        pairs = [(answered_as_asked(r), base[r["id"]]) for r in llm_rows if r["split"] == split]
-        c = {"both": sum(a and b for a, b in pairs), "language_model_only": sum(a and not b for a, b in pairs),
-             "rule_based_only": sum(b and not a for a, b in pairs), "neither": sum(not a and not b for a, b in pairs)}
-        c["sign_test_p"] = round(sign_test(c["language_model_only"], c["rule_based_only"]), 6)
+    for split in sorted({r["split"] for r in rows_a}):
+        pairs = [(answered_as_asked(r), other[r["id"]]) for r in rows_a if r["split"] == split]
+        c = {"both": sum(a and b for a, b in pairs), a_only: sum(a and not b for a, b in pairs),
+             b_only: sum(b and not a for a, b in pairs), "neither": sum(not a and not b for a, b in pairs)}
+        c["sign_test_p"] = round(sign_test(c[a_only], c[b_only]), 6)
         out[split] = c
     return out
 
@@ -160,12 +166,16 @@ def report(run, questions_paths=(ae.QUESTIONS,)):
                  for q in json.loads(Path(path).read_text())["questions"]]
     inputs, sources = sc.Inputs(), json.loads(ex.SOURCES.read_text())
     llm = evaluate(run, questions, inputs, sources)
+    hybrid = evaluate(run, questions, inputs, sources, rule_phrasing=True)
     base = rule_based(questions, inputs, sources)
     return {"run": {k: run[k] for k in ("provider", "model", "weights", "recorded_utc", "settings") if k in run},
             "questions_files": [Path(p).name for p in questions_paths],
-            "summary": {"language_model": summarize(llm), "rule_based": summarize(base)},
-            "paired_end_to_end": paired(llm, base),
-            "rows": {"language_model": llm, "rule_based": base}}
+            "summary": {"language_model": summarize(llm), "hybrid": summarize(hybrid), "rule_based": summarize(base)},
+            "paired_end_to_end": {
+                "language_model_vs_rule_based": paired(llm, base),
+                "hybrid_vs_rule_based": paired(hybrid, base, ("hybrid", "rule_based")),
+                "hybrid_vs_language_model": paired(hybrid, llm, ("hybrid", "language_model"))},
+            "rows": {"language_model": llm, "hybrid": hybrid, "rule_based": base}}
 
 
 def main():

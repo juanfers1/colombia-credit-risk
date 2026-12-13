@@ -20,18 +20,19 @@
 12. Backward two-segment experiment: closed, no public source splits arrears by credit type. [Lesson 10, section 8](docs/learning/10-bridging-sources.md#8-closing-the-backward-extension).
 13. Policy rate and first-published ISE as predictors: the gain is mostly the heavier penalty, and the allocation breaches more. [Lesson 12](docs/learning/12-macro-predictors.md).
 14. A local language model scored on the 50 questions: on the second author's 20 it answers 18 as asked against the rules' 9 (sign test $p = 0.0039$), with two silent wrong answers on the project's own questions and unverifiable text in 10 of 30 explanations. [Lesson 13, section 7](docs/learning/13-llm-evaluation.md#7-the-first-recorded-run-qwen4-against-the-rules). How the run was made is below.
+15. The hybrid, with the model interpreting and the rules phrasing, scored from the same run: it answers all 20 of the second author's questions as asked (rules 9, sign test $p = 0.00098$) and 28 of the project's 30, losing only the model's two silent wrong answers. A proof in lesson 13 predicted these counts before they were computed. [Lesson 13, section 8](docs/learning/13-llm-evaluation.md#8-the-model-interprets-the-rules-phrase).
 
-## Next — let the model interpret and the rules phrase
+## Next — demonstrate
 
-Lesson 13, section 7 found the two pipelines fail in opposite places. The language model interpreted all 20 of the second author's questions correctly, against the rules' 9. But in 10 of its 30 explanations it wrote a number or a source the checks could not verify, while the rule-based phraser passes every check by construction. Score the combination: the model's recorded interpretation, validated and solved as now, then phrased by `explain.explain`. The model's interpretations are already recorded in `docs/llm-run-2026-12-12.json`, so this needs no new model run.
+Publish a reproducible local demo: a chart of the risk limit against the margin, for carry-forward and the buffered policies of lesson 9 over the 45 decisions, and the Spanish assistant answering a few of the committee questions through the rule-based pipeline.
 
 **Acceptance criteria.**
-- `scripts/llm_eval.py` scores a third pipeline, `hybrid`, from the same run file, with the same per-split summary and the paired sign test against both other pipelines.
-- `docs/llm-eval-2026-12-12.json` is regenerated with the three pipelines, and a test asserts the hybrid's summary.
-- Lesson 13 gets a section that derives what the hybrid can score before computing it. Its interpretation counts equal the model's, and its phrasing passes whenever the rules' would. The section then reports the result and quotes the hybrid's silent wrong answers, which are q05 and q24.
-- The findings page and README state the result. The full suite passes.
+- One command builds the demo offline from committed files. It needs no model, network or credentials, and it writes a static HTML page under `docs/demo/`.
+- The chart plots breaches against mean quarterly margin for each policy in findings section 2. Every point is read from `docs/allocations-matched-2026-12-07.json`, and a test checks the plotted values against that file.
+- The assistant part shows at least three questions with their validated scenario and the rule-based answer. It shows at least one question from the second author that the rules get wrong, with the hybrid's answer from the recorded run. It labels which pipeline produced each answer.
+- A lesson or a section of the guide explains how to read the chart: what moves along each axis, and why perfect foresight is not the top right corner. The full suite passes.
 
-Any change to the prompts makes the second author's questions development questions. A further model run would then need a third set of questions, written and fixed before any pipeline sees them.
+The language-model work is complete for now. A further model run, or any change to its prompts or to the rule phraser, needs a third question set written and fixed before any pipeline sees it (lesson 13, section 8).
 
 ## Real-data principle
 
@@ -62,10 +63,10 @@ python3 scripts/llm_eval.py docs/llm-run-2026-12-12.json docs/assistant-question
 
 ## Following milestones
 
-1. **Demonstrate.** Publish a reproducible local demo with a risk-limit versus margin chart and both allocation policies.
+None queued after the demo. Candidates: a third question set for a fair rerun of the language model, and extending the decisions past June 2026 as the SFC publishes.
 
 ## Verification and blockers
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 210 tests in about 110 seconds (204 pass, 6 skipped on 2026-12-12). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes), bridge and ISE extract results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No private data or previous chat history is required. The language-model tests read the recorded run in `docs/` and need no model, credentials or network.
+Run `python3 -m unittest discover -s tests -v` from the checkout. It runs 212 tests in about 110 seconds (206 pass, 6 skipped on 2026-12-12). The skipped tests regenerate the full boosting, archived-release, allocation (both product scopes), bridge and ISE extract results only when `FULL_REGENERATION=1` is set. On 2026-12-07 `FULL_REGENERATION=1 python3 -m unittest tests.test_allocation tests.test_bridge tests.test_calibration` passed 46 tests in about ten minutes. The networked coverage command needs access to datos.gov.co. No private data or previous chat history is required. The language-model tests read the recorded run in `docs/` and need no model, credentials or network.
 
 `python3 scripts/archives.py replay` downloads 33.8 MB of archived SFC workbooks once into the ignored `data/raw/sfc-archive/`; the tests and the backtest read the committed panel and need no network. `python3 scripts/macro_fetch.py docs/macro-manifest-2026-12-07.json data/reference/macro-2026-12-07.json.gz` reads the BIS policy rate from the committed `data/reference/bis-ws-cbpol-d-co-2026-12-07.csv.gz`, downloads DANE's ISE archive (396 files) once into the ignored `data/raw/ise-archive/`, then rebuilds the committed extract from the pinned files; DANE needs TLS 1.3, which the fetcher reaches through the system curl. `python3 scripts/calibration_fetch.py` queries three datos.gov.co datasets and needs network access; answers are cached under the ignored `data/raw/calibration-cache/`, and the committed snapshot makes everything else offline.

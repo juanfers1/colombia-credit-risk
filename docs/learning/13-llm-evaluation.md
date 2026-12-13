@@ -172,6 +172,37 @@ Both are «¿se superó el límite?» questions. The rules answer both correctly
 
 **What this shows.** On a second way of writing, the model interprets far better than the rules: 20 of 20 against 9, and no silent wrong answer against nine. The difference is significant even on twenty questions. The model is also less reliable at what the rules do by construction: in 10 of its 30 phrased answers it wrote a number or source the checks could not verify. The two failure types point to different fixes. The interpretation errors are rare, and quotable to a reviewer. The phrasing failures come from asking a model for text the rules already produce exactly.
 
+## 8. The model interprets, the rules phrase
+
+Section 7's two pipelines fail in opposite places. The model reads new phrasing well and writes text the checks cannot always verify. The rules write text that always checks out and read only the phrasing they were written for. The **hybrid** takes the model's interpretation, validates it and runs the solver exactly as before, then phrases the result with lesson 11's `explain.explain` instead of the model's text. `llm_eval.evaluate(..., rule_phrasing=True)` scores it from the recorded run, so no model is run again.
+
+**What the hybrid can score, derived before computing it.** For a question $q$, write $I(q) = 1$ when the model's interpretation is correct: its status and reason are the expected ones and, when it answers, its validated scenario $s_q$ equals the expected scenario $s^*_q$. Write $P(s) = 1$ when the rule phraser's text for scenario $s$ passes the four phrasing checks. The hybrid answers $q$ as asked when
+
+$$E_{\text{hybrid}}(q) = I(q) \wedge \big(\text{status}_q \ne \text{ok} \;\vee\; P(s_q)\big).$$
+
+**Proposition.** If $P(s^*_q) = 1$ for every answerable question, then $E_{\text{hybrid}}(q) = I(q)$ for every question. The hybrid's `silent_wrong` also equals the model's.
+
+*Proof.* If $I(q) = 0$, both sides are 0. If $I(q) = 1$ and the expected status is not `ok`, the hybrid's status is not `ok` either, so $E_{\text{hybrid}}(q) = 1$. If $I(q) = 1$ and the status is `ok`, then $s_q = s^*_q$, so $E_{\text{hybrid}}(q) = P(s^*_q) = 1$. `silent_wrong` counts answered questions with $I(q) = 0$. Status and interpretation are the model's in both pipelines, so the count is the same. ∎
+
+The hypothesis is checked, not assumed: `test_the_rule_phraser_passes_on_every_expected_scenario` runs the rule phraser on all 30 answerable expected scenarios (20 fixtures and 10 from the second author), and every text passes. The proposition therefore predicts the hybrid's `end_to_end` before it is computed. It is the model's correct-interpretation count: 19 development, 9 held out, 20 second author. It also predicts that the hybrid's silent wrong answers are the model's, q05 and q24.
+
+**The result** (`docs/llm-eval-2026-12-12.json`) matches the prediction exactly:
+
+| Questions | Model alone | Hybrid | Rules |
+| --- | ---: | ---: | ---: |
+| Development (20) | 15 | 19 | 20 |
+| Held out (10) | 6 | 9 | 10 |
+| Second author (20) | 18 | **20** | 9 |
+
+| Paired comparison, second author | Both | First only | Second only | Neither | Two-sided $p$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hybrid vs rules | 9 | 11 | 0 | 0 | $2 \cdot 2^{-11} = 0.00098$ |
+| Hybrid vs model alone | 18 | 2 | 0 | 0 | 0.5 |
+
+On the project's own 30 questions the hybrid loses exactly two questions to the rules, q05 and q24. They are the model's two silent wrong answers, quoted in section 7, and the rules' phrasing cannot repair a wrong scenario. With one discordant question per split the sign test gives $p = 1$. On the second author's 20 the hybrid answers all 20 as asked, with exact two-sided 95% interval $[0.832, 1]$ and one-sided lower bound $0.05^{1/20} = 0.861$. The ten phrasing failures of section 7 disappear, because none of them came from the scenario. Against the model alone, the hybrid wins every discordant question, but there are too few to be significant on any split.
+
+**What this does and does not show.** The hybrid inherits each component's strength, and the proposition says why. It is not a new experiment: it reuses the recorded interpretations, so it cannot fail in ways that run did not. Its limits are the model's interpretation errors, which here are two questions of one kind («¿se superó el límite?»), and the rule phraser's fixed template, which explains only what lesson 11 wrote it to explain. The comparison is honest only because neither the prompt nor the phraser was changed after the second author's questions were scored. Any change from now on makes them development questions, and a fair comparison would need a third set of questions, written and fixed before any pipeline sees them.
+
 ## Check your understanding
 
 For the same decision (31 October 2023, system, cap p75, product scope `matched`), the solver gives ridge a margin of 2.057749 pp and a shadow price of 0.003637; boosting's margin is 2.033871 pp. Score these three claims and the text «Ridge: margen de 2,06 pp; boosting: 2,034 pp.»
@@ -180,13 +211,13 @@ For the same decision (31 October 2023, system, cap p75, product scope `matched`
 2. `(matched, boosting, null, margin_pp, 2.058, 3)`
 3. `(matched, ridge, null, shadow_price_pp_per_pp, 0.004, 3)`
 
-Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy? (d) A pipeline answers 12 of 20 questions (status `ok`); 8 of those have the expected scenario and all 12 pass the four phrasing checks. Of the 8 it did not answer, 5 have the expected status and reason. What are `claims_correct`, `silent_wrong` and `end_to_end`? (e) On the development questions, section 7 has 15 questions both pipelines answer as asked, 0 only the model does and 5 only the rules do. What is the exact two-sided sign-test $p$-value, and is the difference significant at 5%?
+Then answer: (a) Does lesson 11's text check accept the text? (b) Is the text covered by the claims? (c) If a pipeline answers 20 of 20 held-out questions correctly, what is the 95% lower bound on its accuracy? (d) A pipeline answers 12 of 20 questions (status `ok`); 8 of those have the expected scenario and all 12 pass the four phrasing checks. Of the 8 it did not answer, 5 have the expected status and reason. What are `claims_correct`, `silent_wrong` and `end_to_end`? (e) On the development questions, section 7 has 15 questions both pipelines answer as asked, 0 only the model does and 5 only the rules do. What is the exact two-sided sign-test $p$-value, and is the difference significant at 5%? (f) Suppose the rule phraser failed a check on the expected scenario of one answerable second-author question that the model interprets correctly. Using section 8's proposition, what would the hybrid's `end_to_end` on that set be, and its sign-test $p$ against the rules?
 
 ### Solution
 
 Claim 1: $\rho_3(2.057749) = 2.058$, correct. Claim 2: boosting's margin is $\rho_3(2.033871) = 2.034$, so «boosting/-/margin_pp is 2.034, not 2.058»; the value is ridge's, at the wrong key. Claim 3: $\rho_3(0.003637) = 0.004$, correct at three decimals, even though the phraser would normally show four; the precision is part of the claim.
 
-(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$. (d) `claims_correct` is 12: every answered question states only true claims. `silent_wrong` is $12 - 8 = 4$. `end_to_end` is $8 + 5 = 13$: the 8 correct answers pass the phrasing checks, and the 5 correct refusals or clarifications have no phrasing to check. (e) Only the $0 + 5 = 5$ discordant questions count, and all five favor the rules, so $p = 2 \cdot 2^{-5} = 0.0625$. That is above 0.05, so the difference is not significant: five discordant questions can never reach 5%, since the smallest possible $p$ is 0.0625.
+(a) Yes. 2,06 is $\rho_2(2.057749)$ and 2,034 is $\rho_3(2.033871)$, both solver values. (b) No. «2,06» is covered by claim 1 at two decimals ($\rho_2(2.058) = 2.06$), but «2,034» equals no claim value at three decimals: 2.058 and 0.004 do not round to it. The text checker reports «2,034». (c) $0.05^{1/20} = e^{-0.1498} = 0.861$. (d) `claims_correct` is 12: every answered question states only true claims. `silent_wrong` is $12 - 8 = 4$. `end_to_end` is $8 + 5 = 13$: the 8 correct answers pass the phrasing checks, and the 5 correct refusals or clarifications have no phrasing to check. (e) Only the $0 + 5 = 5$ discordant questions count, and all five favor the rules, so $p = 2 \cdot 2^{-5} = 0.0625$. That is above 0.05, so the difference is not significant: five discordant questions can never reach 5%, since the smallest possible $p$ is 0.0625. (f) The proposition's hypothesis fails for that question only, so $E_{\text{hybrid}}$ equals $I$ everywhere else and is 0 there. `end_to_end` is $20 - 1 = 19$. The rules answer that question either wrongly or rightly. If wrongly, it was one of the 11 the hybrid alone answered and now neither does, leaving 10 discordant questions all favoring the hybrid: $p = 2 \cdot 2^{-10} = 0.00195$. If rightly, it was one of the 9 both answered and now only the rules do, so the split is 11 to 1 over 12: $p = 2 \cdot (1 + 12)/2^{12} = 0.00635$. Either way, it is still significant at 5%.
 
 ## Commands
 

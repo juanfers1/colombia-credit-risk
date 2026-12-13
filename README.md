@@ -7,7 +7,7 @@ Can a three-month forecast of commercial arrears improve how a hypothetical Colo
 1. No learned model forecasts arrears better than carry-forward, which assumes they stay where they are.
 2. Caution matters more than forecast skill. At the 75th-percentile cap, carry-forward breached the cap on 29 of 45 decisions. Carry-forward plus the 90th percentile of its own past errors breached on 2, for 0.058 points of quarterly margin.
 3. The rule-based assistant interprets its own 30 questions correctly. On a second author's 20 it gets 9 right, and 9 others it answers as a different question.
-4. A local language model (Qwen4) interprets all 20 of the second author's questions correctly and answers 18 as asked, a significant gain over the rules. It also wrote a number or source the checks could not verify in 10 of its 30 explanations.
+4. A local language model (Qwen4) interprets all 20 of the second author's questions correctly and answers 18 as asked, a significant gain over the rules. It also wrote a number or source the checks could not verify in 10 of its 30 explanations. Letting the model interpret and the rules explain answers all 20 as asked.
 
 This is independent personal research on public Colombian data. The portfolio, margins, funding costs and risk limits are simulation assumptions. No customer records or internal bank materials belong here.
 

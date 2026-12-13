@@ -215,7 +215,7 @@ class SecondAuthorTests(unittest.TestCase):
 
 
 class CommittedRunTests(unittest.TestCase):
-    """Lesson 13, section 7: rescore the recorded Qwen4 run from its file, offline."""
+    """Lesson 13, sections 7 and 8: rescore the recorded Qwen4 run and the hybrid from the file, offline."""
 
     @classmethod
     def setUpClass(cls):
@@ -237,12 +237,33 @@ class CommittedRunTests(unittest.TestCase):
         llm = self.report["summary"]["language_model"]
         self.assertEqual({k: (v["end_to_end"], v["silent_wrong"], v["interpretation_correct"]) for k, v in llm.items()},
                          {"development": (15, 1, 19), "held_out": (6, 1, 9), "second_author": (18, 0, 20)})
-        self.assertEqual(self.report["paired_end_to_end"]["second_author"],
+        self.assertEqual(self.report["paired_end_to_end"]["language_model_vs_rule_based"]["second_author"],
                          {"both": 9, "language_model_only": 9, "rule_based_only": 0, "neither": 2,
                           "sign_test_p": 0.003906})
         silent = [r["id"] for r in self.report["rows"]["language_model"]
                   if r["status"] == "ok" and not r["interpretation_correct"]]
         self.assertEqual(silent, ["q05", "q24"])
+
+    def test_the_hybrid_scores_what_section_8_derives(self):
+        # end_to_end equals the model's correct interpretations, because the rule phraser passes on
+        # every expected scenario; silent_wrong equals the model's.
+        llm, hybrid = self.report["summary"]["language_model"], self.report["summary"]["hybrid"]
+        for split in llm:
+            self.assertEqual(hybrid[split]["end_to_end"], llm[split]["interpretation_correct"])
+            self.assertEqual(hybrid[split]["silent_wrong"], llm[split]["silent_wrong"])
+        self.assertEqual({k: v["end_to_end"] for k, v in hybrid.items()},
+                         {"development": 19, "held_out": 9, "second_author": 20})
+        self.assertEqual(self.report["paired_end_to_end"]["hybrid_vs_rule_based"]["second_author"],
+                         {"both": 9, "hybrid_only": 11, "rule_based_only": 0, "neither": 0, "sign_test_p": 0.000977})
+
+    def test_the_rule_phraser_passes_on_every_expected_scenario(self):
+        path = ae.QUESTIONS.parent / "second-author" / "questions-2026-12-08.json"
+        expected = QUESTIONS + json.loads(path.read_text())["questions"]
+        answerable = [q for q in expected if q["status"] == "ok"]
+        self.assertEqual(len(answerable), 30)
+        for q in answerable:
+            result = sc.run(q["scenario"], INPUTS)
+            self.assertTrue(le.phrasing_passes(le.score_phrasing(ex.explain(result), result, SOURCES)), q["id"])
 
 
 class RecorderTests(unittest.TestCase):
