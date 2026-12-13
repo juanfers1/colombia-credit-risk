@@ -1,0 +1,6243 @@
+{
+ "policy": "the allocation LP plus a monthly limit on the share of the book that moves",
+ "margins": "by_size/average_cuif/performing",
+ "start": {
+  "decision": "2022-10-31",
+  "mix": {
+   "19": 0.638874,
+   "20": 0.151312,
+   "21": 0.209814
+  }
+ },
+ "delta_calibration": {
+  "measure": "half the L1 change of each bank's corporativo/empresarial/pymes mix between consecutive report months, weighted by the previous month's gross balance (Formato 453, renglon 5)",
+  "report_months": [
+   "2015-01",
+   "2022-07"
+  ],
+  "observations": 2090,
+  "deltas": {
+   "median": 0.005716,
+   "p90": 0.018763,
+   "p99": 0.054956
+  }
+ },
+ "summary": [
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 21,
+   "infeasible": 22,
+   "mean_margin_pp": 1.573409,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 20,
+   "infeasible": 23,
+   "mean_margin_pp": 1.568619,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 20,
+   "infeasible": 23,
+   "mean_margin_pp": 1.57184,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 8,
+   "infeasible": 30,
+   "mean_margin_pp": 1.556143,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 1,
+   "infeasible": 36,
+   "mean_margin_pp": 1.547901,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 21,
+   "infeasible": 21,
+   "mean_margin_pp": 1.571508,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 13,
+   "infeasible": 11,
+   "mean_margin_pp": 1.595448,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 10,
+   "infeasible": 12,
+   "mean_margin_pp": 1.593433,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 11,
+   "infeasible": 12,
+   "mean_margin_pp": 1.593349,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 16,
+   "mean_margin_pp": 1.578958,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 24,
+   "mean_margin_pp": 1.561481,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 9,
+   "infeasible": 9,
+   "mean_margin_pp": 1.596008,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 1,
+   "infeasible": 3,
+   "mean_margin_pp": 1.611315,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 5,
+   "mean_margin_pp": 1.609552,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 5,
+   "mean_margin_pp": 1.608727,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 11,
+   "mean_margin_pp": 1.596537,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 15,
+   "mean_margin_pp": 1.582344,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 2,
+   "mean_margin_pp": 1.614466,
+   "mean_moved": 0.005716,
+   "largest_moved": 0.005716
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 12,
+   "mean_margin_pp": 1.574926,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 13,
+   "mean_margin_pp": 1.571556,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 24,
+   "infeasible": 12,
+   "mean_margin_pp": 1.572246,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 5,
+   "infeasible": 15,
+   "mean_margin_pp": 1.553846,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 1,
+   "infeasible": 17,
+   "mean_margin_pp": 1.533199,
+   "mean_moved": 0.018647,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 9,
+   "infeasible": 9,
+   "mean_margin_pp": 1.573121,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 21,
+   "infeasible": 11,
+   "mean_margin_pp": 1.604168,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 19,
+   "infeasible": 9,
+   "mean_margin_pp": 1.601474,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 19,
+   "infeasible": 12,
+   "mean_margin_pp": 1.601574,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 10,
+   "mean_margin_pp": 1.58252,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 13,
+   "mean_margin_pp": 1.563689,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 8,
+   "infeasible": 8,
+   "mean_margin_pp": 1.603728,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 19,
+   "infeasible": 7,
+   "mean_margin_pp": 1.627458,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 13,
+   "infeasible": 5,
+   "mean_margin_pp": 1.624506,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 13,
+   "infeasible": 9,
+   "mean_margin_pp": 1.624792,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 8,
+   "mean_margin_pp": 1.607091,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 8,
+   "mean_margin_pp": 1.587876,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 5,
+   "infeasible": 5,
+   "mean_margin_pp": 1.628624,
+   "mean_moved": 0.018763,
+   "largest_moved": 0.018763
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 1,
+   "mean_margin_pp": 1.593568,
+   "mean_moved": 0.04322,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 28,
+   "infeasible": 2,
+   "mean_margin_pp": 1.59001,
+   "mean_moved": 0.045897,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 28,
+   "infeasible": 1,
+   "mean_margin_pp": 1.590793,
+   "mean_moved": 0.043305,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 10,
+   "infeasible": 1,
+   "mean_margin_pp": 1.566863,
+   "mean_moved": 0.040199,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 3,
+   "mean_margin_pp": 1.542109,
+   "mean_moved": 0.03557,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 3,
+   "infeasible": 3,
+   "mean_margin_pp": 1.586474,
+   "mean_moved": 0.04086,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 30,
+   "infeasible": 2,
+   "mean_margin_pp": 1.623867,
+   "mean_moved": 0.049023,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 27,
+   "infeasible": 3,
+   "mean_margin_pp": 1.621228,
+   "mean_moved": 0.05061,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 2,
+   "mean_margin_pp": 1.621348,
+   "mean_moved": 0.048794,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 12,
+   "infeasible": 2,
+   "mean_margin_pp": 1.60114,
+   "mean_moved": 0.04619,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 1,
+   "mean_margin_pp": 1.577274,
+   "mean_moved": 0.042481,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 2,
+   "mean_margin_pp": 1.621733,
+   "mean_moved": 0.046264,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 1,
+   "mean_margin_pp": 1.646119,
+   "mean_moved": 0.052969,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 2,
+   "mean_margin_pp": 1.643565,
+   "mean_moved": 0.053767,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 1,
+   "mean_margin_pp": 1.643704,
+   "mean_moved": 0.052816,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 11,
+   "infeasible": 1,
+   "mean_margin_pp": 1.626397,
+   "mean_moved": 0.049216,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 1,
+   "mean_margin_pp": 1.605701,
+   "mean_moved": 0.046639,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 0,
+   "mean_margin_pp": 1.646606,
+   "mean_moved": 0.049597,
+   "largest_moved": 0.054956
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 31,
+   "infeasible": 0,
+   "mean_margin_pp": 1.613163,
+   "mean_moved": 0.139327,
+   "largest_moved": 0.85932
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 0,
+   "mean_margin_pp": 1.609489,
+   "mean_moved": 0.147143,
+   "largest_moved": 0.85932
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 0,
+   "mean_margin_pp": 1.610238,
+   "mean_moved": 0.138223,
+   "largest_moved": 0.85697
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 10,
+   "infeasible": 0,
+   "mean_margin_pp": 1.582537,
+   "mean_moved": 0.128392,
+   "largest_moved": 0.992274
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 0,
+   "mean_margin_pp": 1.54994,
+   "mean_moved": 0.111334,
+   "largest_moved": 0.906688
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.5",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 0,
+   "mean_margin_pp": 1.601332,
+   "mean_moved": 0.109145,
+   "largest_moved": 0.921926
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 0,
+   "mean_margin_pp": 1.652256,
+   "mean_moved": 0.160672,
+   "largest_moved": 0.782632
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 25,
+   "infeasible": 0,
+   "mean_margin_pp": 1.649638,
+   "mean_moved": 0.168523,
+   "largest_moved": 0.774428
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 25,
+   "infeasible": 0,
+   "mean_margin_pp": 1.649379,
+   "mean_moved": 0.159576,
+   "largest_moved": 0.769467
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 11,
+   "infeasible": 0,
+   "mean_margin_pp": 1.623129,
+   "mean_moved": 0.14612,
+   "largest_moved": 0.822577
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 0,
+   "mean_margin_pp": 1.594155,
+   "mean_moved": 0.136664,
+   "largest_moved": 0.99332
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.75",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 0,
+   "mean_margin_pp": 1.644209,
+   "mean_moved": 0.119316,
+   "largest_moved": 0.903388
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "carry_forward",
+   "decisions": 45,
+   "breaches": 29,
+   "infeasible": 0,
+   "mean_margin_pp": 1.681753,
+   "mean_moved": 0.182754,
+   "largest_moved": 0.946868
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "boosting",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 0,
+   "mean_margin_pp": 1.680221,
+   "mean_moved": 0.187393,
+   "largest_moved": 0.944942
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.5",
+   "decisions": 45,
+   "breaches": 26,
+   "infeasible": 0,
+   "mean_margin_pp": 1.679097,
+   "mean_moved": 0.181058,
+   "largest_moved": 0.933703
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.75",
+   "decisions": 45,
+   "breaches": 11,
+   "infeasible": 0,
+   "mean_margin_pp": 1.655911,
+   "mean_moved": 0.161642,
+   "largest_moved": 0.792821
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "buffer_expanding_q0.9",
+   "decisions": 45,
+   "breaches": 2,
+   "infeasible": 0,
+   "mean_margin_pp": 1.628636,
+   "mean_moved": 0.14835,
+   "largest_moved": 0.823004
+  },
+  {
+   "delta": "unbounded",
+   "cap_quantile": "0.9",
+   "model": "perfect_foresight",
+   "decisions": 45,
+   "breaches": 0,
+   "infeasible": 0,
+   "mean_margin_pp": 1.676707,
+   "mean_moved": 0.129536,
+   "largest_moved": 0.835753
+  }
+ ],
+ "fixed_start": [
+  {
+   "cap_quantile": "0.5",
+   "breaches": 25,
+   "mean_margin_pp": 1.570457
+  },
+  {
+   "cap_quantile": "0.75",
+   "breaches": 0,
+   "mean_margin_pp": 1.570457
+  },
+  {
+   "cap_quantile": "0.9",
+   "breaches": 0,
+   "mean_margin_pp": 1.570457
+  }
+ ],
+ "perfect_foresight_lookahead": [
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "horizon_months": 1,
+   "breaches": 21,
+   "mean_margin_pp": 1.571508
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "horizon_months": 3,
+   "breaches": 17,
+   "mean_margin_pp": 1.568832
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "horizon_months": 6,
+   "breaches": 4,
+   "mean_margin_pp": 1.565698
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "horizon_months": 12,
+   "breaches": 3,
+   "mean_margin_pp": 1.564747
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.5",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.561966
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "horizon_months": 1,
+   "breaches": 9,
+   "mean_margin_pp": 1.596008
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "horizon_months": 3,
+   "breaches": 4,
+   "mean_margin_pp": 1.594739
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "horizon_months": 6,
+   "breaches": 1,
+   "mean_margin_pp": 1.593123
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.592922
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.75",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.594648
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "horizon_months": 1,
+   "breaches": 2,
+   "mean_margin_pp": 1.614466
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.614667
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.615151
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.615688
+  },
+  {
+   "delta": "median",
+   "cap_quantile": "0.9",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.615888
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "horizon_months": 1,
+   "breaches": 9,
+   "mean_margin_pp": 1.573121
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.571712
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.572246
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.573042
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.5",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.575761
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "horizon_months": 1,
+   "breaches": 8,
+   "mean_margin_pp": 1.603728
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.604226
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.604878
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.605286
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.75",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.607382
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "horizon_months": 1,
+   "breaches": 5,
+   "mean_margin_pp": 1.628624
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.629654
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.63007
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.629747
+  },
+  {
+   "delta": "p90",
+   "cap_quantile": "0.9",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.631549
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "horizon_months": 1,
+   "breaches": 3,
+   "mean_margin_pp": 1.586474
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.589466
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.590084
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.590165
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.5",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.590165
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "horizon_months": 1,
+   "breaches": 2,
+   "mean_margin_pp": 1.621733
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.623393
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.624501
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.625248
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.75",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.625295
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "horizon_months": 1,
+   "breaches": 0,
+   "mean_margin_pp": 1.646606
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "horizon_months": 3,
+   "breaches": 0,
+   "mean_margin_pp": 1.650276
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "horizon_months": 6,
+   "breaches": 0,
+   "mean_margin_pp": 1.651079
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "horizon_months": 12,
+   "breaches": 0,
+   "mean_margin_pp": 1.652127
+  },
+  {
+   "delta": "p99",
+   "cap_quantile": "0.9",
+   "horizon_months": "full",
+   "breaches": 0,
+   "mean_margin_pp": 1.65246
+  }
+ ],
+ "paths": [
+  {
+   "delta": "median",
+   "model": "carry_forward",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.633158,
+      "20": 0.151312,
+      "21": 0.21553
+     },
+     "margin_pp": 2.076777,
+     "realized_arrears_pct": 3.000508,
+     "cap_pct": 4.950049,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.627442,
+      "20": 0.151312,
+      "21": 0.221246
+     },
+     "margin_pp": 2.209649,
+     "realized_arrears_pct": 3.063753,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.621726,
+      "20": 0.151312,
+      "21": 0.226962
+     },
+     "margin_pp": 2.268278,
+     "realized_arrears_pct": 3.355147,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.616011,
+      "20": 0.151312,
+      "21": 0.232677
+     },
+     "margin_pp": 2.523728,
+     "realized_arrears_pct": 3.649914,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.610295,
+      "20": 0.151312,
+      "21": 0.238393
+     },
+     "margin_pp": 2.561789,
+     "realized_arrears_pct": 3.761988,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.604579,
+      "20": 0.151312,
+      "21": 0.244109
+     },
+     "margin_pp": 2.581645,
+     "realized_arrears_pct": 3.842197,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.598863,
+      "20": 0.157028,
+      "21": 0.244109
+     },
+     "margin_pp": 2.55498,
+     "realized_arrears_pct": 4.247886,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.593147,
+      "20": 0.157028,
+      "21": 0.249825
+     },
+     "margin_pp": 2.363293,
+     "realized_arrears_pct": 4.01505,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.587431,
+      "20": 0.157028,
+      "21": 0.255541
+     },
+     "margin_pp": 2.11316,
+     "realized_arrears_pct": 4.010721,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.581716,
+      "20": 0.157028,
+      "21": 0.261257
+     },
+     "margin_pp": 1.977116,
+     "realized_arrears_pct": 4.259114,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.576,
+      "20": 0.157028,
+      "21": 0.266972
+     },
+     "margin_pp": 1.917921,
+     "realized_arrears_pct": 4.395578,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.570284,
+      "20": 0.157028,
+      "21": 0.272688
+     },
+     "margin_pp": 1.985388,
+     "realized_arrears_pct": 4.140985,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.564568,
+      "20": 0.157028,
+      "21": 0.278404
+     },
+     "margin_pp": 1.940584,
+     "realized_arrears_pct": 4.364054,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.558852,
+      "20": 0.162744,
+      "21": 0.278404
+     },
+     "margin_pp": 1.873402,
+     "realized_arrears_pct": 4.30702,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.553136,
+      "20": 0.162744,
+      "21": 0.28412
+     },
+     "margin_pp": 1.793875,
+     "realized_arrears_pct": 4.497424,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.547421,
+      "20": 0.16846,
+      "21": 0.28412
+     },
+     "margin_pp": 1.683133,
+     "realized_arrears_pct": 4.822965,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.541705,
+      "20": 0.174175,
+      "21": 0.28412
+     },
+     "margin_pp": 1.643357,
+     "realized_arrears_pct": 4.774462,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.535989,
+      "20": 0.179891,
+      "21": 0.28412
+     },
+     "margin_pp": 1.512979,
+     "realized_arrears_pct": 4.694177,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.530273,
+      "20": 0.179891,
+      "21": 0.289836
+     },
+     "margin_pp": 1.383223,
+     "realized_arrears_pct": 4.919341,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.524557,
+      "20": 0.179891,
+      "21": 0.295552
+     },
+     "margin_pp": 1.354268,
+     "realized_arrears_pct": 5.035235,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.518841,
+      "20": 0.179891,
+      "21": 0.301267
+     },
+     "margin_pp": 1.343134,
+     "realized_arrears_pct": 5.151963,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.524557,
+      "20": 0.179891,
+      "21": 0.295552
+     },
+     "margin_pp": 1.316089,
+     "realized_arrears_pct": 5.231644,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.530273,
+      "20": 0.179891,
+      "21": 0.289836
+     },
+     "margin_pp": 1.290415,
+     "realized_arrears_pct": 5.235159,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.524557,
+      "20": 0.179891,
+      "21": 0.295552
+     },
+     "margin_pp": 1.271791,
+     "realized_arrears_pct": 4.883138,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.530273,
+      "20": 0.179891,
+      "21": 0.289836
+     },
+     "margin_pp": 1.227424,
+     "realized_arrears_pct": 4.975246,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.535989,
+      "20": 0.179891,
+      "21": 0.28412
+     },
+     "margin_pp": 1.192823,
+     "realized_arrears_pct": 4.891126,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.541705,
+      "20": 0.179891,
+      "21": 0.278404
+     },
+     "margin_pp": 1.126575,
+     "realized_arrears_pct": 4.981131,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.547421,
+      "20": 0.179891,
+      "21": 0.272688
+     },
+     "margin_pp": 1.074226,
+     "realized_arrears_pct": 5.042054,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.553136,
+      "20": 0.179891,
+      "21": 0.266972
+     },
+     "margin_pp": 1.118253,
+     "realized_arrears_pct": 4.752285,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.547421,
+      "20": 0.179891,
+      "21": 0.272688
+     },
+     "margin_pp": 1.132887,
+     "realized_arrears_pct": 4.777438,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.553136,
+      "20": 0.179891,
+      "21": 0.266972
+     },
+     "margin_pp": 1.189439,
+     "realized_arrears_pct": 4.774114,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.554926,
+      "20": 0.174175,
+      "21": 0.270898
+     },
+     "margin_pp": 1.228071,
+     "realized_arrears_pct": 4.841927,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.560642,
+      "20": 0.174175,
+      "21": 0.265183
+     },
+     "margin_pp": 1.22621,
+     "realized_arrears_pct": 4.622234,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.566358,
+      "20": 0.174175,
+      "21": 0.259467
+     },
+     "margin_pp": 1.211519,
+     "realized_arrears_pct": 4.437536,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.560642,
+      "20": 0.174175,
+      "21": 0.265183
+     },
+     "margin_pp": 1.162054,
+     "realized_arrears_pct": 4.432323,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.554926,
+      "20": 0.174175,
+      "21": 0.270898
+     },
+     "margin_pp": 1.162493,
+     "realized_arrears_pct": 4.401715,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.557527,
+      "20": 0.16846,
+      "21": 0.274014
+     },
+     "margin_pp": 1.156238,
+     "realized_arrears_pct": 4.523318,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.563242,
+      "20": 0.16846,
+      "21": 0.268298
+     },
+     "margin_pp": 1.176616,
+     "realized_arrears_pct": 4.406597,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.557527,
+      "20": 0.16846,
+      "21": 0.274014
+     },
+     "margin_pp": 1.181359,
+     "realized_arrears_pct": 4.458845,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.551811,
+      "20": 0.16846,
+      "21": 0.27973
+     },
+     "margin_pp": 1.218652,
+     "realized_arrears_pct": 4.520614,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.546095,
+      "20": 0.16846,
+      "21": 0.285446
+     },
+     "margin_pp": 1.255861,
+     "realized_arrears_pct": 4.512683,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.540379,
+      "20": 0.16846,
+      "21": 0.291161
+     },
+     "margin_pp": 1.354006,
+     "realized_arrears_pct": 4.518667,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.542511,
+      "20": 0.162744,
+      "21": 0.294745
+     },
+     "margin_pp": 1.488232,
+     "realized_arrears_pct": 4.579932,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.536795,
+      "20": 0.162744,
+      "21": 0.300461
+     },
+     "margin_pp": 1.650262,
+     "realized_arrears_pct": 4.700854,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.536325,
+      "20": 0.157498,
+      "21": 0.306177
+     },
+     "margin_pp": 1.721987,
+     "realized_arrears_pct": 4.572664,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "median",
+   "model": "buffer_expanding_q0.9",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.633158,
+      "20": 0.151312,
+      "21": 0.21553
+     },
+     "margin_pp": 2.076777,
+     "realized_arrears_pct": 3.000508,
+     "cap_pct": 4.950049,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.627442,
+      "20": 0.151312,
+      "21": 0.221246
+     },
+     "margin_pp": 2.209649,
+     "realized_arrears_pct": 3.063753,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.621726,
+      "20": 0.151312,
+      "21": 0.226962
+     },
+     "margin_pp": 2.268278,
+     "realized_arrears_pct": 3.355147,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.616011,
+      "20": 0.151312,
+      "21": 0.232677
+     },
+     "margin_pp": 2.523728,
+     "realized_arrears_pct": 3.649914,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.610295,
+      "20": 0.151312,
+      "21": 0.238393
+     },
+     "margin_pp": 2.561789,
+     "realized_arrears_pct": 3.761988,
+     "cap_pct": 4.931144,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.604579,
+      "20": 0.151312,
+      "21": 0.244109
+     },
+     "margin_pp": 2.581645,
+     "realized_arrears_pct": 3.842197,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.598863,
+      "20": 0.157028,
+      "21": 0.244109
+     },
+     "margin_pp": 2.55498,
+     "realized_arrears_pct": 4.247886,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.593147,
+      "20": 0.157028,
+      "21": 0.249825
+     },
+     "margin_pp": 2.363293,
+     "realized_arrears_pct": 4.01505,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.587431,
+      "20": 0.157028,
+      "21": 0.255541
+     },
+     "margin_pp": 2.11316,
+     "realized_arrears_pct": 4.010721,
+     "cap_pct": 4.925788,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.581716,
+      "20": 0.157028,
+      "21": 0.261257
+     },
+     "margin_pp": 1.977116,
+     "realized_arrears_pct": 4.259114,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.581272,
+      "20": 0.162744,
+      "21": 0.255984
+     },
+     "margin_pp": 1.916095,
+     "realized_arrears_pct": 4.336867,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.586988,
+      "20": 0.162744,
+      "21": 0.250268
+     },
+     "margin_pp": 1.981367,
+     "realized_arrears_pct": 4.000293,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.592704,
+      "20": 0.162744,
+      "21": 0.244552
+     },
+     "margin_pp": 1.934126,
+     "realized_arrears_pct": 4.124387,
+     "cap_pct": 4.911214,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.59842,
+      "20": 0.162744,
+      "21": 0.238837
+     },
+     "margin_pp": 1.86531,
+     "realized_arrears_pct": 4.004245,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.604136,
+      "20": 0.162744,
+      "21": 0.233121
+     },
+     "margin_pp": 1.784381,
+     "realized_arrears_pct": 4.08362,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.609851,
+      "20": 0.162744,
+      "21": 0.227405
+     },
+     "margin_pp": 1.675574,
+     "realized_arrears_pct": 4.344787,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.615567,
+      "20": 0.162744,
+      "21": 0.221689
+     },
+     "margin_pp": 1.635117,
+     "realized_arrears_pct": 4.209513,
+     "cap_pct": 4.894957,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.609851,
+      "20": 0.16846,
+      "21": 0.221689
+     },
+     "margin_pp": 1.505915,
+     "realized_arrears_pct": 4.12929,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.615567,
+      "20": 0.16846,
+      "21": 0.215973
+     },
+     "margin_pp": 1.365353,
+     "realized_arrears_pct": 4.264825,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.615706,
+      "20": 0.174036,
+      "21": 0.210257
+     },
+     "margin_pp": 1.329843,
+     "realized_arrears_pct": 4.319822,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.621422,
+      "20": 0.174036,
+      "21": 0.204542
+     },
+     "margin_pp": 1.30996,
+     "realized_arrears_pct": 4.330192,
+     "cap_pct": 4.891187,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.627138,
+      "20": 0.174036,
+      "21": 0.198826
+     },
+     "margin_pp": 1.284997,
+     "realized_arrears_pct": 4.418195,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.632854,
+      "20": 0.174036,
+      "21": 0.19311
+     },
+     "margin_pp": 1.256887,
+     "realized_arrears_pct": 4.462498,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.63857,
+      "20": 0.174036,
+      "21": 0.187394
+     },
+     "margin_pp": 1.227679,
+     "realized_arrears_pct": 4.075389,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.644286,
+      "20": 0.174036,
+      "21": 0.181678
+     },
+     "margin_pp": 1.18117,
+     "realized_arrears_pct": 4.18052,
+     "cap_pct": 4.806477,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.650001,
+      "20": 0.174036,
+      "21": 0.175962
+     },
+     "margin_pp": 1.145545,
+     "realized_arrears_pct": 4.11665,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.655717,
+      "20": 0.174036,
+      "21": 0.170247
+     },
+     "margin_pp": 1.081431,
+     "realized_arrears_pct": 4.229911,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.661433,
+      "20": 0.174036,
+      "21": 0.164531
+     },
+     "margin_pp": 1.037862,
+     "realized_arrears_pct": 4.301932,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.667149,
+      "20": 0.174036,
+      "21": 0.158815
+     },
+     "margin_pp": 1.085177,
+     "realized_arrears_pct": 4.000442,
+     "cap_pct": 4.799278,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.672865,
+      "20": 0.174036,
+      "21": 0.153099
+     },
+     "margin_pp": 1.093072,
+     "realized_arrears_pct": 3.967248,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.678581,
+      "20": 0.174036,
+      "21": 0.147383
+     },
+     "margin_pp": 1.138846,
+     "realized_arrears_pct": 3.95124,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.684296,
+      "20": 0.174036,
+      "21": 0.141667
+     },
+     "margin_pp": 1.166206,
+     "realized_arrears_pct": 4.000887,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.690012,
+      "20": 0.174036,
+      "21": 0.135952
+     },
+     "margin_pp": 1.166297,
+     "realized_arrears_pct": 3.837657,
+     "cap_pct": 4.7774,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.695728,
+      "20": 0.174036,
+      "21": 0.130236
+     },
+     "margin_pp": 1.152998,
+     "realized_arrears_pct": 3.627661,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.701444,
+      "20": 0.174036,
+      "21": 0.12452
+     },
+     "margin_pp": 1.106235,
+     "realized_arrears_pct": 3.561447,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.70716,
+      "20": 0.170498,
+      "21": 0.122342
+     },
+     "margin_pp": 1.104781,
+     "realized_arrears_pct": 3.481212,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.712497,
+      "20": 0.164782,
+      "21": 0.122721
+     },
+     "margin_pp": 1.097285,
+     "realized_arrears_pct": 3.531168,
+     "cap_pct": 4.776074,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.718213,
+      "20": 0.164782,
+      "21": 0.117005
+     },
+     "margin_pp": 1.109384,
+     "realized_arrears_pct": 3.395958,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.723929,
+      "20": 0.164782,
+      "21": 0.111289
+     },
+     "margin_pp": 1.107313,
+     "realized_arrears_pct": 3.356185,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.718213,
+      "20": 0.164782,
+      "21": 0.117005
+     },
+     "margin_pp": 1.145604,
+     "realized_arrears_pct": 3.396301,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.712497,
+      "20": 0.164782,
+      "21": 0.122721
+     },
+     "margin_pp": 1.18188,
+     "realized_arrears_pct": 3.39665,
+     "cap_pct": 4.658122,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.706782,
+      "20": 0.164782,
+      "21": 0.128436
+     },
+     "margin_pp": 1.271813,
+     "realized_arrears_pct": 3.440116,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.701066,
+      "20": 0.164782,
+      "21": 0.134152
+     },
+     "margin_pp": 1.400337,
+     "realized_arrears_pct": 3.528255,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.69535,
+      "20": 0.164782,
+      "21": 0.139868
+     },
+     "margin_pp": 1.557732,
+     "realized_arrears_pct": 3.622159,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.689634,
+      "20": 0.164782,
+      "21": 0.145584
+     },
+     "margin_pp": 1.632653,
+     "realized_arrears_pct": 3.529099,
+     "cap_pct": 4.633642,
+     "moved": 0.005716,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "p90",
+   "model": "carry_forward",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.620111,
+      "20": 0.151312,
+      "21": 0.228577
+     },
+     "margin_pp": 2.083736,
+     "realized_arrears_pct": 3.07731,
+     "cap_pct": 4.950049,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.601348,
+      "20": 0.151312,
+      "21": 0.24734
+     },
+     "margin_pp": 2.222954,
+     "realized_arrears_pct": 3.222927,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.582585,
+      "20": 0.151312,
+      "21": 0.266103
+     },
+     "margin_pp": 2.285663,
+     "realized_arrears_pct": 3.58622,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.563822,
+      "20": 0.151312,
+      "21": 0.284866
+     },
+     "margin_pp": 2.54769,
+     "realized_arrears_pct": 3.98266,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.545059,
+      "20": 0.151312,
+      "21": 0.303629
+     },
+     "margin_pp": 2.588028,
+     "realized_arrears_pct": 4.184345,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.526296,
+      "20": 0.151312,
+      "21": 0.322392
+     },
+     "margin_pp": 2.614255,
+     "realized_arrears_pct": 4.347814,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.507533,
+      "20": 0.170075,
+      "21": 0.322392
+     },
+     "margin_pp": 2.577815,
+     "realized_arrears_pct": 4.769316,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.488769,
+      "20": 0.170075,
+      "21": 0.341155
+     },
+     "margin_pp": 2.390852,
+     "realized_arrears_pct": 4.670163,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.470006,
+      "20": 0.170075,
+      "21": 0.359919
+     },
+     "margin_pp": 2.139896,
+     "realized_arrears_pct": 4.765957,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.451243,
+      "20": 0.170075,
+      "21": 0.378682
+     },
+     "margin_pp": 2.007468,
+     "realized_arrears_pct": 5.130294,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.43248,
+      "20": 0.170075,
+      "21": 0.397445
+     },
+     "margin_pp": 1.952789,
+     "realized_arrears_pct": 5.383748,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.418678,
+      "20": 0.188838,
+      "21": 0.392484
+     },
+     "margin_pp": 2.018171,
+     "realized_arrears_pct": 5.119004,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.437441,
+      "20": 0.188838,
+      "21": 0.373721
+     },
+     "margin_pp": 1.96899,
+     "realized_arrears_pct": 5.210249,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.435377,
+      "20": 0.207601,
+      "21": 0.357022
+     },
+     "margin_pp": 1.898672,
+     "realized_arrears_pct": 5.069871,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.420854,
+      "20": 0.226364,
+      "21": 0.352782
+     },
+     "margin_pp": 1.816866,
+     "realized_arrears_pct": 5.299056,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.439617,
+      "20": 0.226364,
+      "21": 0.334019
+     },
+     "margin_pp": 1.69679,
+     "realized_arrears_pct": 5.439364,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.45838,
+      "20": 0.226364,
+      "21": 0.315256
+     },
+     "margin_pp": 1.654142,
+     "realized_arrears_pct": 5.244392,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.439617,
+      "20": 0.245127,
+      "21": 0.315256
+     },
+     "margin_pp": 1.524526,
+     "realized_arrears_pct": 5.207186,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.438851,
+      "20": 0.26389,
+      "21": 0.297259
+     },
+     "margin_pp": 1.401314,
+     "realized_arrears_pct": 5.332595,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.420087,
+      "20": 0.280478,
+      "21": 0.299435
+     },
+     "margin_pp": 1.376203,
+     "realized_arrears_pct": 5.473576,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.438851,
+      "20": 0.280478,
+      "21": 0.280672
+     },
+     "margin_pp": 1.356888,
+     "realized_arrears_pct": 5.411686,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.457614,
+      "20": 0.280478,
+      "21": 0.261909
+     },
+     "margin_pp": 1.321957,
+     "realized_arrears_pct": 5.395555,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.476377,
+      "20": 0.280478,
+      "21": 0.243146
+     },
+     "margin_pp": 1.288788,
+     "realized_arrears_pct": 5.29425,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.478822,
+      "20": 0.261715,
+      "21": 0.259463
+     },
+     "margin_pp": 1.272162,
+     "realized_arrears_pct": 4.943142,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.497585,
+      "20": 0.261715,
+      "21": 0.2407
+     },
+     "margin_pp": 1.224625,
+     "realized_arrears_pct": 4.954684,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.508902,
+      "20": 0.269161,
+      "21": 0.221937
+     },
+     "margin_pp": 1.187551,
+     "realized_arrears_pct": 4.79883,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.527665,
+      "20": 0.250437,
+      "21": 0.221898
+     },
+     "margin_pp": 1.118026,
+     "realized_arrears_pct": 4.878333,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.543366,
+      "20": 0.2535,
+      "21": 0.203135
+     },
+     "margin_pp": 1.065772,
+     "realized_arrears_pct": 4.875915,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.544802,
+      "20": 0.270827,
+      "21": 0.184371
+     },
+     "margin_pp": 1.109414,
+     "realized_arrears_pct": 4.553165,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.526039,
+      "20": 0.270827,
+      "21": 0.203135
+     },
+     "margin_pp": 1.125833,
+     "realized_arrears_pct": 4.67971,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.526647,
+      "20": 0.252064,
+      "21": 0.22129
+     },
+     "margin_pp": 1.182581,
+     "realized_arrears_pct": 4.742503,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.528196,
+      "20": 0.233301,
+      "21": 0.238503
+     },
+     "margin_pp": 1.22249,
+     "realized_arrears_pct": 4.839087,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.546959,
+      "20": 0.233301,
+      "21": 0.21974
+     },
+     "margin_pp": 1.216121,
+     "realized_arrears_pct": 4.550709,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.565722,
+      "20": 0.233301,
+      "21": 0.200977
+     },
+     "margin_pp": 1.19627,
+     "realized_arrears_pct": 4.273818,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.546959,
+      "20": 0.233301,
+      "21": 0.21974
+     },
+     "margin_pp": 1.155845,
+     "realized_arrears_pct": 4.366464,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.528196,
+      "20": 0.233301,
+      "21": 0.238503
+     },
+     "margin_pp": 1.162714,
+     "realized_arrears_pct": 4.419228,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.537609,
+      "20": 0.214538,
+      "21": 0.247853
+     },
+     "margin_pp": 1.15606,
+     "realized_arrears_pct": 4.540089,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.556372,
+      "20": 0.214538,
+      "21": 0.22909
+     },
+     "margin_pp": 1.169199,
+     "realized_arrears_pct": 4.318515,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.537609,
+      "20": 0.214538,
+      "21": 0.247853
+     },
+     "margin_pp": 1.178481,
+     "realized_arrears_pct": 4.452018,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.518846,
+      "20": 0.214538,
+      "21": 0.266616
+     },
+     "margin_pp": 1.221087,
+     "realized_arrears_pct": 4.61112,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.512732,
+      "20": 0.201888,
+      "21": 0.285379
+     },
+     "margin_pp": 1.2626,
+     "realized_arrears_pct": 4.639655,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.51332,
+      "20": 0.183125,
+      "21": 0.303555
+     },
+     "margin_pp": 1.363288,
+     "realized_arrears_pct": 4.654669,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.532083,
+      "20": 0.183125,
+      "21": 0.284792
+     },
+     "margin_pp": 1.487129,
+     "realized_arrears_pct": 4.589739,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.529285,
+      "20": 0.16716,
+      "21": 0.303555
+     },
+     "margin_pp": 1.652879,
+     "realized_arrears_pct": 4.738727,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.540464,
+      "20": 0.148397,
+      "21": 0.311139
+     },
+     "margin_pp": 1.722996,
+     "realized_arrears_pct": 4.573259,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "p90",
+   "model": "buffer_expanding_q0.9",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.620111,
+      "20": 0.151312,
+      "21": 0.228577
+     },
+     "margin_pp": 2.083736,
+     "realized_arrears_pct": 3.07731,
+     "cap_pct": 4.950049,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.601348,
+      "20": 0.151312,
+      "21": 0.24734
+     },
+     "margin_pp": 2.222954,
+     "realized_arrears_pct": 3.222927,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.582585,
+      "20": 0.151312,
+      "21": 0.266103
+     },
+     "margin_pp": 2.285663,
+     "realized_arrears_pct": 3.58622,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.563822,
+      "20": 0.151312,
+      "21": 0.284866
+     },
+     "margin_pp": 2.54769,
+     "realized_arrears_pct": 3.98266,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.545059,
+      "20": 0.151312,
+      "21": 0.303629
+     },
+     "margin_pp": 2.588028,
+     "realized_arrears_pct": 4.184345,
+     "cap_pct": 4.931144,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.526296,
+      "20": 0.151312,
+      "21": 0.322392
+     },
+     "margin_pp": 2.614255,
+     "realized_arrears_pct": 4.347814,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.507533,
+      "20": 0.170075,
+      "21": 0.322392
+     },
+     "margin_pp": 2.577815,
+     "realized_arrears_pct": 4.769316,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.488769,
+      "20": 0.170075,
+      "21": 0.341155
+     },
+     "margin_pp": 2.390852,
+     "realized_arrears_pct": 4.670163,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.507533,
+      "20": 0.170075,
+      "21": 0.322392
+     },
+     "margin_pp": 2.131164,
+     "realized_arrears_pct": 4.509251,
+     "cap_pct": 4.925788,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.526296,
+      "20": 0.170075,
+      "21": 0.303629
+     },
+     "margin_pp": 1.989267,
+     "realized_arrears_pct": 4.601889,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.545059,
+      "20": 0.170075,
+      "21": 0.284866
+     },
+     "margin_pp": 1.924538,
+     "realized_arrears_pct": 4.571597,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.563822,
+      "20": 0.170075,
+      "21": 0.266103
+     },
+     "margin_pp": 1.986267,
+     "realized_arrears_pct": 4.140917,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.582585,
+      "20": 0.170075,
+      "21": 0.24734
+     },
+     "margin_pp": 1.936323,
+     "realized_arrears_pct": 4.172032,
+     "cap_pct": 4.911214,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.601348,
+      "20": 0.170075,
+      "21": 0.228577
+     },
+     "margin_pp": 1.864715,
+     "realized_arrears_pct": 3.952093,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.600536,
+      "20": 0.188838,
+      "21": 0.210626
+     },
+     "margin_pp": 1.78438,
+     "realized_arrears_pct": 4.00139,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.619299,
+      "20": 0.188838,
+      "21": 0.191863
+     },
+     "margin_pp": 1.674769,
+     "realized_arrears_pct": 4.154958,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.638062,
+      "20": 0.188838,
+      "21": 0.1731
+     },
+     "margin_pp": 1.633729,
+     "realized_arrears_pct": 3.911465,
+     "cap_pct": 4.894957,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.619299,
+      "20": 0.207601,
+      "21": 0.1731
+     },
+     "margin_pp": 1.506892,
+     "realized_arrears_pct": 3.876272,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.600536,
+      "20": 0.22137,
+      "21": 0.178095
+     },
+     "margin_pp": 1.36775,
+     "realized_arrears_pct": 4.175666,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.581772,
+      "20": 0.238036,
+      "21": 0.180191
+     },
+     "margin_pp": 1.334945,
+     "realized_arrears_pct": 4.334852,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.592168,
+      "20": 0.246404,
+      "21": 0.161428
+     },
+     "margin_pp": 1.310502,
+     "realized_arrears_pct": 4.283963,
+     "cap_pct": 4.891187,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.610931,
+      "20": 0.246404,
+      "21": 0.142665
+     },
+     "margin_pp": 1.279261,
+     "realized_arrears_pct": 4.275797,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.629695,
+      "20": 0.245067,
+      "21": 0.125238
+     },
+     "margin_pp": 1.243937,
+     "realized_arrears_pct": 4.23426,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.621355,
+      "20": 0.234644,
+      "21": 0.144001
+     },
+     "margin_pp": 1.22132,
+     "realized_arrears_pct": 3.99895,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.640118,
+      "20": 0.234644,
+      "21": 0.125238
+     },
+     "margin_pp": 1.170759,
+     "realized_arrears_pct": 4.022379,
+     "cap_pct": 4.806477,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.656173,
+      "20": 0.237352,
+      "21": 0.106475
+     },
+     "margin_pp": 1.131035,
+     "realized_arrears_pct": 3.874663,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.672303,
+      "20": 0.218589,
+      "21": 0.109109
+     },
+     "margin_pp": 1.06569,
+     "realized_arrears_pct": 3.993634,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.689741,
+      "20": 0.219914,
+      "21": 0.090346
+     },
+     "margin_pp": 1.022549,
+     "realized_arrears_pct": 3.994065,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.703689,
+      "20": 0.224728,
+      "21": 0.071583
+     },
+     "margin_pp": 1.068038,
+     "realized_arrears_pct": 3.611905,
+     "cap_pct": 4.799278,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.684926,
+      "20": 0.224728,
+      "21": 0.090346
+     },
+     "margin_pp": 1.081356,
+     "realized_arrears_pct": 3.754954,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.693997,
+      "20": 0.205965,
+      "21": 0.100037
+     },
+     "margin_pp": 1.124554,
+     "realized_arrears_pct": 3.755585,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.700061,
+      "20": 0.187202,
+      "21": 0.112737
+     },
+     "margin_pp": 1.154571,
+     "realized_arrears_pct": 3.859003,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.718824,
+      "20": 0.187202,
+      "21": 0.093974
+     },
+     "margin_pp": 1.149286,
+     "realized_arrears_pct": 3.628431,
+     "cap_pct": 4.7774,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.737587,
+      "20": 0.187202,
+      "21": 0.075211
+     },
+     "margin_pp": 1.130591,
+     "realized_arrears_pct": 3.328147,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.718824,
+      "20": 0.187202,
+      "21": 0.093974
+     },
+     "margin_pp": 1.096751,
+     "realized_arrears_pct": 3.420386,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.700802,
+      "20": 0.186461,
+      "21": 0.112737
+     },
+     "margin_pp": 1.104511,
+     "realized_arrears_pct": 3.480692,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.711237,
+      "20": 0.167698,
+      "21": 0.121065
+     },
+     "margin_pp": 1.097274,
+     "realized_arrears_pct": 3.532229,
+     "cap_pct": 4.776074,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.73,
+      "20": 0.167698,
+      "21": 0.102302
+     },
+     "margin_pp": 1.103547,
+     "realized_arrears_pct": 3.309842,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.734904,
+      "20": 0.148935,
+      "21": 0.116162
+     },
+     "margin_pp": 1.106444,
+     "realized_arrears_pct": 3.330925,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.716141,
+      "20": 0.148935,
+      "21": 0.134925
+     },
+     "margin_pp": 1.150732,
+     "realized_arrears_pct": 3.456644,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.697711,
+      "20": 0.148601,
+      "21": 0.153688
+     },
+     "margin_pp": 1.192541,
+     "realized_arrears_pct": 3.544691,
+     "cap_pct": 4.658122,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.700062,
+      "20": 0.129838,
+      "21": 0.1701
+     },
+     "margin_pp": 1.285316,
+     "realized_arrears_pct": 3.58191,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.717342,
+      "20": 0.111075,
+      "21": 0.171583
+     },
+     "margin_pp": 1.409407,
+     "realized_arrears_pct": 3.576294,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.712266,
+      "20": 0.097388,
+      "21": 0.190346
+     },
+     "margin_pp": 1.574309,
+     "realized_arrears_pct": 3.705124,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.72215,
+      "20": 0.078625,
+      "21": 0.199225
+     },
+     "margin_pp": 1.645972,
+     "realized_arrears_pct": 3.579145,
+     "cap_pct": 4.633642,
+     "moved": 0.018763,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "p99",
+   "model": "carry_forward",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.583918,
+      "20": 0.151312,
+      "21": 0.26477
+     },
+     "margin_pp": 2.103042,
+     "realized_arrears_pct": 3.290358,
+     "cap_pct": 4.950049,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.528962,
+      "20": 0.151312,
+      "21": 0.319726
+     },
+     "margin_pp": 2.259862,
+     "realized_arrears_pct": 3.664472,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.474006,
+      "20": 0.151312,
+      "21": 0.374682
+     },
+     "margin_pp": 2.333889,
+     "realized_arrears_pct": 4.227213,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.419051,
+      "20": 0.151312,
+      "21": 0.429637
+     },
+     "margin_pp": 2.614158,
+     "realized_arrears_pct": 4.905689,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.364095,
+      "20": 0.151312,
+      "21": 0.484593
+     },
+     "margin_pp": 2.660815,
+     "realized_arrears_pct": 5.355955,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.309139,
+      "20": 0.151312,
+      "21": 0.539549
+     },
+     "margin_pp": 2.704717,
+     "realized_arrears_pct": 5.750383,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.273026,
+      "20": 0.206268,
+      "21": 0.520706
+     },
+     "margin_pp": 2.636493,
+     "realized_arrears_pct": 6.097947,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.259492,
+      "20": 0.261224,
+      "21": 0.479284
+     },
+     "margin_pp": 2.450581,
+     "realized_arrears_pct": 5.88575,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.271889,
+      "20": 0.303783,
+      "21": 0.424328
+     },
+     "margin_pp": 2.179985,
+     "realized_arrears_pct": 5.628958,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.326845,
+      "20": 0.303783,
+      "21": 0.369373
+     },
+     "margin_pp": 2.024436,
+     "realized_arrears_pct": 5.520261,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.31426,
+      "20": 0.358739,
+      "21": 0.327001
+     },
+     "margin_pp": 1.965857,
+     "realized_arrears_pct": 5.554171,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.296621,
+      "20": 0.413694,
+      "21": 0.289685
+     },
+     "margin_pp": 2.035734,
+     "realized_arrears_pct": 5.194777,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.313907,
+      "20": 0.451364,
+      "21": 0.234729
+     },
+     "margin_pp": 1.993476,
+     "realized_arrears_pct": 5.081313,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.276508,
+      "20": 0.50632,
+      "21": 0.217172
+     },
+     "margin_pp": 1.931296,
+     "realized_arrears_pct": 5.07357,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.240606,
+      "20": 0.561276,
+      "21": 0.198118
+     },
+     "margin_pp": 1.841813,
+     "realized_arrears_pct": 5.331289,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.269109,
+      "20": 0.587729,
+      "21": 0.143162
+     },
+     "margin_pp": 1.721787,
+     "realized_arrears_pct": 5.238786,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.263267,
+      "20": 0.642685,
+      "21": 0.094048
+     },
+     "margin_pp": 1.69054,
+     "realized_arrears_pct": 5.091827,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.208311,
+      "20": 0.697641,
+      "21": 0.094048
+     },
+     "margin_pp": 1.565944,
+     "realized_arrears_pct": 5.120971,
+     "cap_pct": 4.891187,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.177648,
+      "20": 0.752597,
+      "21": 0.069755
+     },
+     "margin_pp": 1.449324,
+     "realized_arrears_pct": 5.513926,
+     "cap_pct": 4.891187,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.140624,
+      "20": 0.807553,
+      "21": 0.051823
+     },
+     "margin_pp": 1.418225,
+     "realized_arrears_pct": 5.597354,
+     "cap_pct": 4.891187,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.136298,
+      "20": 0.862509,
+      "21": 0.001194
+     },
+     "margin_pp": 1.383479,
+     "realized_arrears_pct": 5.59404,
+     "cap_pct": 4.891187,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.191253,
+      "20": 0.808747,
+      "21": 0.0
+     },
+     "margin_pp": 1.326219,
+     "realized_arrears_pct": 5.56217,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.240642,
+      "20": 0.753791,
+      "21": 0.005567
+     },
+     "margin_pp": 1.275084,
+     "realized_arrears_pct": 5.434021,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.245397,
+      "20": 0.698835,
+      "21": 0.055768
+     },
+     "margin_pp": 1.269803,
+     "realized_arrears_pct": 5.184607,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.280278,
+      "20": 0.71891,
+      "21": 0.000812
+     },
+     "margin_pp": 1.223407,
+     "realized_arrears_pct": 5.086929,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.28585,
+      "20": 0.71415,
+      "21": 0.0
+     },
+     "margin_pp": 1.198624,
+     "realized_arrears_pct": 4.950956,
+     "cap_pct": 4.799278,
+     "moved": 0.005573,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.330733,
+      "20": 0.659194,
+      "21": 0.010073
+     },
+     "margin_pp": 1.115457,
+     "realized_arrears_pct": 5.060881,
+     "cap_pct": 4.799278,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.366461,
+      "20": 0.633539,
+      "21": 0.0
+     },
+     "margin_pp": 1.072933,
+     "realized_arrears_pct": 5.05163,
+     "cap_pct": 4.799278,
+     "moved": 0.035728,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.387827,
+      "20": 0.612173,
+      "21": 0.0
+     },
+     "margin_pp": 1.113503,
+     "realized_arrears_pct": 4.652681,
+     "cap_pct": 4.799278,
+     "moved": 0.021366,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.348238,
+      "20": 0.596806,
+      "21": 0.054956
+     },
+     "margin_pp": 1.133379,
+     "realized_arrears_pct": 4.995057,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.400666,
+      "20": 0.54185,
+      "21": 0.057484
+     },
+     "margin_pp": 1.163184,
+     "realized_arrears_pct": 4.746926,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.413548,
+      "20": 0.486895,
+      "21": 0.099558
+     },
+     "margin_pp": 1.198556,
+     "realized_arrears_pct": 4.826904,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.467129,
+      "20": 0.431939,
+      "21": 0.100932
+     },
+     "margin_pp": 1.197916,
+     "realized_arrears_pct": 4.515857,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.509427,
+      "20": 0.376983,
+      "21": 0.11359
+     },
+     "margin_pp": 1.183995,
+     "realized_arrears_pct": 4.218868,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.476483,
+      "20": 0.354971,
+      "21": 0.168546
+     },
+     "margin_pp": 1.159853,
+     "realized_arrears_pct": 4.492787,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.499541,
+      "20": 0.300015,
+      "21": 0.200444
+     },
+     "margin_pp": 1.162386,
+     "realized_arrears_pct": 4.429793,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.524416,
+      "20": 0.245059,
+      "21": 0.230525
+     },
+     "margin_pp": 1.155942,
+     "realized_arrears_pct": 4.551198,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.575571,
+      "20": 0.190103,
+      "21": 0.234326
+     },
+     "margin_pp": 1.1663,
+     "realized_arrears_pct": 4.26271,
+     "cap_pct": 4.658122,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.568464,
+      "20": 0.142254,
+      "21": 0.289282
+     },
+     "margin_pp": 1.18317,
+     "realized_arrears_pct": 4.465335,
+     "cap_pct": 4.658122,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.570469,
+      "20": 0.087298,
+      "21": 0.342233
+     },
+     "margin_pp": 1.231895,
+     "realized_arrears_pct": 4.629985,
+     "cap_pct": 4.658122,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.582492,
+      "20": 0.032342,
+      "21": 0.385165
+     },
+     "margin_pp": 1.273178,
+     "realized_arrears_pct": 4.669173,
+     "cap_pct": 4.658122,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.587239,
+      "20": 0.0,
+      "21": 0.412761
+     },
+     "margin_pp": 1.37945,
+     "realized_arrears_pct": 4.683639,
+     "cap_pct": 4.633642,
+     "moved": 0.032342,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.603773,
+      "20": 0.0,
+      "21": 0.396227
+     },
+     "margin_pp": 1.509147,
+     "realized_arrears_pct": 4.646737,
+     "cap_pct": 4.633642,
+     "moved": 0.016535,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.602772,
+      "20": 0.0,
+      "21": 0.397228
+     },
+     "margin_pp": 1.675755,
+     "realized_arrears_pct": 4.73119,
+     "cap_pct": 4.633642,
+     "moved": 0.001002,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.607959,
+      "20": 0.0,
+      "21": 0.392041
+     },
+     "margin_pp": 1.739443,
+     "realized_arrears_pct": 4.582946,
+     "cap_pct": 4.633642,
+     "moved": 0.005187,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "p99",
+   "model": "buffer_expanding_q0.9",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.583918,
+      "20": 0.151312,
+      "21": 0.26477
+     },
+     "margin_pp": 2.103042,
+     "realized_arrears_pct": 3.290358,
+     "cap_pct": 4.950049,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.528962,
+      "20": 0.151312,
+      "21": 0.319726
+     },
+     "margin_pp": 2.259862,
+     "realized_arrears_pct": 3.664472,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.474006,
+      "20": 0.151312,
+      "21": 0.374682
+     },
+     "margin_pp": 2.333889,
+     "realized_arrears_pct": 4.227213,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.511507,
+      "20": 0.096356,
+      "21": 0.392137
+     },
+     "margin_pp": 2.588675,
+     "realized_arrears_pct": 4.51652,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.472129,
+      "20": 0.151312,
+      "21": 0.376559
+     },
+     "margin_pp": 2.617362,
+     "realized_arrears_pct": 4.656515,
+     "cap_pct": 4.931144,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.417173,
+      "20": 0.170633,
+      "21": 0.412194
+     },
+     "margin_pp": 2.657244,
+     "realized_arrears_pct": 4.984873,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.454184,
+      "20": 0.188578,
+      "21": 0.357238
+     },
+     "margin_pp": 2.591341,
+     "realized_arrears_pct": 5.032562,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.434127,
+      "20": 0.243534,
+      "21": 0.32234
+     },
+     "margin_pp": 2.404419,
+     "realized_arrears_pct": 4.774881,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.457852,
+      "20": 0.274764,
+      "21": 0.267384
+     },
+     "margin_pp": 2.13802,
+     "realized_arrears_pct": 4.463675,
+     "cap_pct": 4.925788,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.488273,
+      "20": 0.299298,
+      "21": 0.212428
+     },
+     "margin_pp": 1.985731,
+     "realized_arrears_pct": 4.400017,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.471854,
+      "20": 0.354254,
+      "21": 0.173892
+     },
+     "margin_pp": 1.926704,
+     "realized_arrears_pct": 4.433498,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.458114,
+      "20": 0.40921,
+      "21": 0.132676
+     },
+     "margin_pp": 1.999511,
+     "realized_arrears_pct": 4.047967,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.504894,
+      "20": 0.417386,
+      "21": 0.07772
+     },
+     "margin_pp": 1.950616,
+     "realized_arrears_pct": 3.753326,
+     "cap_pct": 4.911214,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.453391,
+      "20": 0.472342,
+      "21": 0.074267
+     },
+     "margin_pp": 1.895109,
+     "realized_arrears_pct": 3.857897,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.418378,
+      "20": 0.527298,
+      "21": 0.054324
+     },
+     "margin_pp": 1.809592,
+     "realized_arrears_pct": 4.033964,
+     "cap_pct": 4.894957,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.429829,
+      "20": 0.570171,
+      "21": 0.0
+     },
+     "margin_pp": 1.702291,
+     "realized_arrears_pct": 4.02017,
+     "cap_pct": 4.894957,
+     "moved": 0.054324,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.46554,
+      "20": 0.53446,
+      "21": 0.0
+     },
+     "margin_pp": 1.66506,
+     "realized_arrears_pct": 3.872394,
+     "cap_pct": 4.894957,
+     "moved": 0.035712,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.410584,
+      "20": 0.589416,
+      "21": 0.0
+     },
+     "margin_pp": 1.543038,
+     "realized_arrears_pct": 3.916466,
+     "cap_pct": 4.891187,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.396062,
+      "20": 0.603938,
+      "21": 0.0
+     },
+     "margin_pp": 1.405332,
+     "realized_arrears_pct": 4.317615,
+     "cap_pct": 4.891187,
+     "moved": 0.014523,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.378403,
+      "20": 0.621597,
+      "21": 0.0
+     },
+     "margin_pp": 1.365525,
+     "realized_arrears_pct": 4.424927,
+     "cap_pct": 4.891187,
+     "moved": 0.017659,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.412791,
+      "20": 0.587209,
+      "21": 0.0
+     },
+     "margin_pp": 1.326806,
+     "realized_arrears_pct": 4.409018,
+     "cap_pct": 4.891187,
+     "moved": 0.034389,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.467747,
+      "20": 0.532253,
+      "21": 0.0
+     },
+     "margin_pp": 1.281273,
+     "realized_arrears_pct": 4.358259,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": true
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.510614,
+      "20": 0.477297,
+      "21": 0.012089
+     },
+     "margin_pp": 1.238369,
+     "realized_arrears_pct": 4.329276,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.521123,
+      "20": 0.422341,
+      "21": 0.056536
+     },
+     "margin_pp": 1.220307,
+     "realized_arrears_pct": 4.102634,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.535602,
+      "20": 0.462818,
+      "21": 0.00158
+     },
+     "margin_pp": 1.168513,
+     "realized_arrears_pct": 4.060309,
+     "cap_pct": 4.806477,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.549163,
+      "20": 0.450837,
+      "21": 0.0
+     },
+     "margin_pp": 1.136348,
+     "realized_arrears_pct": 3.947646,
+     "cap_pct": 4.799278,
+     "moved": 0.013561,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.586886,
+      "20": 0.395881,
+      "21": 0.017233
+     },
+     "margin_pp": 1.064575,
+     "realized_arrears_pct": 4.072812,
+     "cap_pct": 4.799278,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.611061,
+      "20": 0.388939,
+      "21": 0.0
+     },
+     "margin_pp": 1.025734,
+     "realized_arrears_pct": 4.072215,
+     "cap_pct": 4.799278,
+     "moved": 0.024175,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.642743,
+      "20": 0.357257,
+      "21": 0.0
+     },
+     "margin_pp": 1.069625,
+     "realized_arrears_pct": 3.650543,
+     "cap_pct": 4.799278,
+     "moved": 0.031682,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.615257,
+      "20": 0.329787,
+      "21": 0.054956
+     },
+     "margin_pp": 1.087801,
+     "realized_arrears_pct": 3.937966,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.664059,
+      "20": 0.274831,
+      "21": 0.06111
+     },
+     "margin_pp": 1.119945,
+     "realized_arrears_pct": 3.756636,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.68529,
+      "20": 0.219875,
+      "21": 0.094835
+     },
+     "margin_pp": 1.151487,
+     "realized_arrears_pct": 3.857434,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.732905,
+      "20": 0.164919,
+      "21": 0.102176
+     },
+     "margin_pp": 1.148953,
+     "realized_arrears_pct": 3.601239,
+     "cap_pct": 4.7774,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.772416,
+      "20": 0.109963,
+      "21": 0.117621
+     },
+     "margin_pp": 1.135123,
+     "realized_arrears_pct": 3.329086,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.744497,
+      "20": 0.082926,
+      "21": 0.172577
+     },
+     "margin_pp": 1.107089,
+     "realized_arrears_pct": 3.527001,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.763923,
+      "20": 0.02797,
+      "21": 0.208107
+     },
+     "margin_pp": 1.107189,
+     "realized_arrears_pct": 3.485849,
+     "cap_pct": 4.776074,
+     "moved": 0.054956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.783725,
+      "20": 0.0,
+      "21": 0.216275
+     },
+     "margin_pp": 1.097921,
+     "realized_arrears_pct": 3.471191,
+     "cap_pct": 4.776074,
+     "moved": 0.02797,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.820743,
+      "20": 0.0,
+      "21": 0.179257
+     },
+     "margin_pp": 1.101667,
+     "realized_arrears_pct": 3.197179,
+     "cap_pct": 4.658122,
+     "moved": 0.037018,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.799064,
+      "20": 0.0,
+      "21": 0.200936
+     },
+     "margin_pp": 1.115842,
+     "realized_arrears_pct": 3.354448,
+     "cap_pct": 4.658122,
+     "moved": 0.021679,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.771088,
+      "20": 0.0,
+      "21": 0.228912
+     },
+     "margin_pp": 1.165819,
+     "realized_arrears_pct": 3.516082,
+     "cap_pct": 4.658122,
+     "moved": 0.027975,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.758853,
+      "20": 0.0,
+      "21": 0.241147
+     },
+     "margin_pp": 1.201812,
+     "realized_arrears_pct": 3.570562,
+     "cap_pct": 4.658122,
+     "moved": 0.012235,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.752471,
+      "20": 0.0,
+      "21": 0.247529
+     },
+     "margin_pp": 1.296775,
+     "realized_arrears_pct": 3.60245,
+     "cap_pct": 4.633642,
+     "moved": 0.006382,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.759155,
+      "20": 0.0,
+      "21": 0.240845
+     },
+     "margin_pp": 1.423681,
+     "realized_arrears_pct": 3.62189,
+     "cap_pct": 4.633642,
+     "moved": 0.006684,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.755079,
+      "20": 0.0,
+      "21": 0.244921
+     },
+     "margin_pp": 1.587637,
+     "realized_arrears_pct": 3.700733,
+     "cap_pct": 4.633642,
+     "moved": 0.004075,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.757911,
+      "20": 0.0,
+      "21": 0.242089
+     },
+     "margin_pp": 1.654687,
+     "realized_arrears_pct": 3.584277,
+     "cap_pct": 4.633642,
+     "moved": 0.002831,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "unbounded",
+   "model": "carry_forward",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.673132,
+      "21": 0.326868
+     },
+     "margin_pp": 2.287928,
+     "realized_arrears_pct": 4.879608,
+     "cap_pct": 4.950049,
+     "moved": 0.638874,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.0,
+      "20": 0.658814,
+      "21": 0.341186
+     },
+     "margin_pp": 2.378384,
+     "realized_arrears_pct": 5.125479,
+     "cap_pct": 4.931144,
+     "moved": 0.014318,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.651986,
+      "21": 0.348014
+     },
+     "margin_pp": 2.418479,
+     "realized_arrears_pct": 5.40147,
+     "cap_pct": 4.931144,
+     "moved": 0.006828,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.403801,
+      "20": 0.0,
+      "21": 0.596199
+     },
+     "margin_pp": 2.667873,
+     "realized_arrears_pct": 5.55445,
+     "cap_pct": 4.931144,
+     "moved": 0.651986,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.0,
+      "20": 0.689624,
+      "21": 0.310376
+     },
+     "margin_pp": 2.698437,
+     "realized_arrears_pct": 5.721896,
+     "cap_pct": 4.931144,
+     "moved": 0.689624,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.57872,
+      "21": 0.42128
+     },
+     "margin_pp": 2.778879,
+     "realized_arrears_pct": 6.248508,
+     "cap_pct": 4.925788,
+     "moved": 0.110904,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.0,
+      "20": 1.0,
+      "21": 0.0
+     },
+     "margin_pp": 2.717777,
+     "realized_arrears_pct": 4.789792,
+     "cap_pct": 4.925788,
+     "moved": 0.42128,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.716212,
+      "21": 0.283788
+     },
+     "margin_pp": 2.513642,
+     "realized_arrears_pct": 6.003503,
+     "cap_pct": 4.925788,
+     "moved": 0.283788,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.0,
+      "20": 0.798631,
+      "21": 0.201369
+     },
+     "margin_pp": 2.221013,
+     "realized_arrears_pct": 5.667021,
+     "cap_pct": 4.925788,
+     "moved": 0.082419,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.882795,
+      "21": 0.117205
+     },
+     "margin_pp": 2.046539,
+     "realized_arrears_pct": 5.717418,
+     "cap_pct": 4.911214,
+     "moved": 0.084165,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.908774,
+      "21": 0.091226
+     },
+     "margin_pp": 1.996327,
+     "realized_arrears_pct": 5.831704,
+     "cap_pct": 4.911214,
+     "moved": 0.025979,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.0,
+      "20": 0.960136,
+      "21": 0.039864
+     },
+     "margin_pp": 2.078418,
+     "realized_arrears_pct": 5.378918,
+     "cap_pct": 4.911214,
+     "moved": 0.051363,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.968035,
+      "21": 0.031965
+     },
+     "margin_pp": 2.05772,
+     "realized_arrears_pct": 5.371445,
+     "cap_pct": 4.911214,
+     "moved": 0.007899,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.029802,
+      "20": 0.970198,
+      "21": 0.0
+     },
+     "margin_pp": 1.981958,
+     "realized_arrears_pct": 5.079316,
+     "cap_pct": 4.894957,
+     "moved": 0.031965,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.009717,
+      "20": 0.990283,
+      "21": 0.0
+     },
+     "margin_pp": 1.87377,
+     "realized_arrears_pct": 5.372577,
+     "cap_pct": 4.894957,
+     "moved": 0.020085,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.116407,
+      "20": 0.883593,
+      "21": 0.0
+     },
+     "margin_pp": 1.743824,
+     "realized_arrears_pct": 5.180128,
+     "cap_pct": 4.894957,
+     "moved": 0.10669,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.16869,
+      "20": 0.83131,
+      "21": 0.0
+     },
+     "margin_pp": 1.707683,
+     "realized_arrears_pct": 5.074015,
+     "cap_pct": 4.894957,
+     "moved": 0.052284,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.095169,
+      "20": 0.904831,
+      "21": 0.0
+     },
+     "margin_pp": 1.585548,
+     "realized_arrears_pct": 5.14182,
+     "cap_pct": 4.891187,
+     "moved": 0.073522,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.097562,
+      "20": 0.902438,
+      "21": 0.0
+     },
+     "margin_pp": 1.464044,
+     "realized_arrears_pct": 5.569523,
+     "cap_pct": 4.891187,
+     "moved": 0.002393,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.082135,
+      "20": 0.917865,
+      "21": 0.0
+     },
+     "margin_pp": 1.42702,
+     "realized_arrears_pct": 5.62326,
+     "cap_pct": 4.891187,
+     "moved": 0.015427,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.134971,
+      "20": 0.865029,
+      "21": 0.0
+     },
+     "margin_pp": 1.3836,
+     "realized_arrears_pct": 5.594964,
+     "cap_pct": 4.891187,
+     "moved": 0.052836,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.217368,
+      "20": 0.782632,
+      "21": 0.0
+     },
+     "margin_pp": 1.321974,
+     "realized_arrears_pct": 5.448463,
+     "cap_pct": 4.806477,
+     "moved": 0.082397,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.627163,
+      "20": 0.0,
+      "21": 0.372837
+     },
+     "margin_pp": 1.293157,
+     "realized_arrears_pct": 5.12561,
+     "cap_pct": 4.806477,
+     "moved": 0.782632,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.61858,
+      "20": 0.0,
+      "21": 0.38142
+     },
+     "margin_pp": 1.273575,
+     "realized_arrears_pct": 4.798571,
+     "cap_pct": 4.806477,
+     "moved": 0.008583,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.279499,
+      "20": 0.720501,
+      "21": 0.0
+     },
+     "margin_pp": 1.223412,
+     "realized_arrears_pct": 5.087548,
+     "cap_pct": 4.806477,
+     "moved": 0.720501,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.28585,
+      "20": 0.71415,
+      "21": 0.0
+     },
+     "margin_pp": 1.198624,
+     "realized_arrears_pct": 4.950956,
+     "cap_pct": 4.799278,
+     "moved": 0.006351,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.648322,
+      "20": 0.0,
+      "21": 0.351678
+     },
+     "margin_pp": 1.1196,
+     "realized_arrears_pct": 4.76649,
+     "cap_pct": 4.799278,
+     "moved": 0.71415,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.366461,
+      "20": 0.633539,
+      "21": 0.0
+     },
+     "margin_pp": 1.072933,
+     "realized_arrears_pct": 5.05163,
+     "cap_pct": 4.799278,
+     "moved": 0.633539,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.387827,
+      "20": 0.612173,
+      "21": 0.0
+     },
+     "margin_pp": 1.113503,
+     "realized_arrears_pct": 4.652681,
+     "cap_pct": 4.799278,
+     "moved": 0.021366,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.621498,
+      "20": 0.0,
+      "21": 0.378502
+     },
+     "margin_pp": 1.136527,
+     "realized_arrears_pct": 4.761631,
+     "cap_pct": 4.7774,
+     "moved": 0.612173,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.636228,
+      "20": 0.0,
+      "21": 0.363772
+     },
+     "margin_pp": 1.199454,
+     "realized_arrears_pct": 4.738656,
+     "cap_pct": 4.7774,
+     "moved": 0.01473,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.63367,
+      "20": 0.0,
+      "21": 0.36633
+     },
+     "margin_pp": 1.244509,
+     "realized_arrears_pct": 4.850295,
+     "cap_pct": 4.7774,
+     "moved": 0.002558,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.646531,
+      "20": 0.0,
+      "21": 0.353469
+     },
+     "margin_pp": 1.234809,
+     "realized_arrears_pct": 4.556383,
+     "cap_pct": 4.7774,
+     "moved": 0.012861,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.658563,
+      "20": 0.0,
+      "21": 0.341437
+     },
+     "margin_pp": 1.215553,
+     "realized_arrears_pct": 4.354064,
+     "cap_pct": 4.776074,
+     "moved": 0.012032,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.624297,
+      "20": 0.0,
+      "21": 0.375703
+     },
+     "margin_pp": 1.171085,
+     "realized_arrears_pct": 4.481876,
+     "cap_pct": 4.776074,
+     "moved": 0.034266,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.619024,
+      "20": 0.0,
+      "21": 0.380976
+     },
+     "margin_pp": 1.167455,
+     "realized_arrears_pct": 4.439554,
+     "cap_pct": 4.776074,
+     "moved": 0.005272,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.630344,
+      "20": 0.0,
+      "21": 0.369656
+     },
+     "margin_pp": 1.156889,
+     "realized_arrears_pct": 4.462002,
+     "cap_pct": 4.776074,
+     "moved": 0.01132,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.662875,
+      "20": 0.0,
+      "21": 0.337125
+     },
+     "margin_pp": 1.171003,
+     "realized_arrears_pct": 4.237555,
+     "cap_pct": 4.658122,
+     "moved": 0.032531,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.629746,
+      "20": 0.0,
+      "21": 0.370254
+     },
+     "margin_pp": 1.192147,
+     "realized_arrears_pct": 4.487803,
+     "cap_pct": 4.658122,
+     "moved": 0.033128,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.610002,
+      "20": 0.0,
+      "21": 0.389998
+     },
+     "margin_pp": 1.237479,
+     "realized_arrears_pct": 4.614857,
+     "cap_pct": 4.658122,
+     "moved": 0.019745,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.5958,
+      "20": 0.0,
+      "21": 0.4042
+     },
+     "margin_pp": 1.275196,
+     "realized_arrears_pct": 4.674803,
+     "cap_pct": 4.658122,
+     "moved": 0.014202,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.587239,
+      "20": 0.0,
+      "21": 0.412761
+     },
+     "margin_pp": 1.37945,
+     "realized_arrears_pct": 4.683639,
+     "cap_pct": 4.633642,
+     "moved": 0.008561,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.603773,
+      "20": 0.0,
+      "21": 0.396227
+     },
+     "margin_pp": 1.509147,
+     "realized_arrears_pct": 4.646737,
+     "cap_pct": 4.633642,
+     "moved": 0.016535,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.602772,
+      "20": 0.0,
+      "21": 0.397228
+     },
+     "margin_pp": 1.675755,
+     "realized_arrears_pct": 4.73119,
+     "cap_pct": 4.633642,
+     "moved": 0.001002,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.607959,
+      "20": 0.0,
+      "21": 0.392041
+     },
+     "margin_pp": 1.739443,
+     "realized_arrears_pct": 4.582946,
+     "cap_pct": 4.633642,
+     "moved": 0.005187,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  },
+  {
+   "delta": "unbounded",
+   "model": "buffer_expanding_q0.9",
+   "plans": [
+    {
+     "decision": "2022-10-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.945803,
+      "21": 0.054197
+     },
+     "margin_pp": 2.221782,
+     "realized_arrears_pct": 3.913977,
+     "cap_pct": 4.950049,
+     "moved": 0.794491,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-11-30",
+     "shares": {
+      "19": 0.0,
+      "20": 0.927408,
+      "21": 0.072592
+     },
+     "margin_pp": 2.298369,
+     "realized_arrears_pct": 4.191033,
+     "cap_pct": 4.931144,
+     "moved": 0.018394,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2022-12-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.913873,
+      "21": 0.086127
+     },
+     "margin_pp": 2.352601,
+     "realized_arrears_pct": 4.551981,
+     "cap_pct": 4.931144,
+     "moved": 0.013536,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-01-31",
+     "shares": {
+      "19": 0.564412,
+      "20": 0.0,
+      "21": 0.435588
+     },
+     "margin_pp": 2.594132,
+     "realized_arrears_pct": 4.530428,
+     "cap_pct": 4.931144,
+     "moved": 0.913873,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-02-28",
+     "shares": {
+      "19": 0.0,
+      "20": 0.99332,
+      "21": 0.00668
+     },
+     "margin_pp": 2.637042,
+     "realized_arrears_pct": 4.598471,
+     "cap_pct": 4.931144,
+     "moved": 0.99332,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-03-31",
+     "shares": {
+      "19": 0.0,
+      "20": 0.880048,
+      "21": 0.119952
+     },
+     "margin_pp": 2.740373,
+     "realized_arrears_pct": 5.192017,
+     "cap_pct": 4.925788,
+     "moved": 0.113272,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-04-30",
+     "shares": {
+      "19": 0.0,
+      "20": 1.0,
+      "21": 0.0
+     },
+     "margin_pp": 2.717777,
+     "realized_arrears_pct": 4.789792,
+     "cap_pct": 4.925788,
+     "moved": 0.119952,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-05-31",
+     "shares": {
+      "19": 0.006267,
+      "20": 0.993733,
+      "21": 0.0
+     },
+     "margin_pp": 2.508396,
+     "realized_arrears_pct": 4.969034,
+     "cap_pct": 4.925788,
+     "moved": 0.006267,
+     "breach": true,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-06-30",
+     "shares": {
+      "19": 0.131789,
+      "20": 0.868211,
+      "21": 0.0
+     },
+     "margin_pp": 2.187223,
+     "realized_arrears_pct": 4.509322,
+     "cap_pct": 4.925788,
+     "moved": 0.125521,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-07-31",
+     "shares": {
+      "19": 0.204752,
+      "20": 0.795248,
+      "21": 0.0
+     },
+     "margin_pp": 2.005528,
+     "realized_arrears_pct": 4.593987,
+     "cap_pct": 4.911214,
+     "moved": 0.072963,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-08-31",
+     "shares": {
+      "19": 0.240076,
+      "20": 0.759924,
+      "21": 0.0
+     },
+     "margin_pp": 1.949177,
+     "realized_arrears_pct": 4.638189,
+     "cap_pct": 4.911214,
+     "moved": 0.035324,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-09-30",
+     "shares": {
+      "19": 0.300584,
+      "20": 0.699416,
+      "21": 0.0
+     },
+     "margin_pp": 2.022179,
+     "realized_arrears_pct": 4.145761,
+     "cap_pct": 4.911214,
+     "moved": 0.060509,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-10-31",
+     "shares": {
+      "19": 0.384573,
+      "20": 0.615427,
+      "21": 0.0
+     },
+     "margin_pp": 1.975241,
+     "realized_arrears_pct": 3.864534,
+     "cap_pct": 4.911214,
+     "moved": 0.083989,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-11-30",
+     "shares": {
+      "19": 0.369024,
+      "20": 0.630976,
+      "21": 0.0
+     },
+     "margin_pp": 1.912434,
+     "realized_arrears_pct": 3.859862,
+     "cap_pct": 4.894957,
+     "moved": 0.015549,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2023-12-31",
+     "shares": {
+      "19": 0.355068,
+      "20": 0.644932,
+      "21": 0.0
+     },
+     "margin_pp": 1.818354,
+     "realized_arrears_pct": 4.045286,
+     "cap_pct": 4.894957,
+     "moved": 0.013956,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-01-31",
+     "shares": {
+      "19": 0.429829,
+      "20": 0.570171,
+      "21": 0.0
+     },
+     "margin_pp": 1.702291,
+     "realized_arrears_pct": 4.02017,
+     "cap_pct": 4.894957,
+     "moved": 0.07476,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-02-29",
+     "shares": {
+      "19": 0.46554,
+      "20": 0.53446,
+      "21": 0.0
+     },
+     "margin_pp": 1.66506,
+     "realized_arrears_pct": 3.872394,
+     "cap_pct": 4.894957,
+     "moved": 0.035712,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-03-31",
+     "shares": {
+      "19": 0.389406,
+      "20": 0.610594,
+      "21": 0.0
+     },
+     "margin_pp": 1.545892,
+     "realized_arrears_pct": 3.998742,
+     "cap_pct": 4.891187,
+     "moved": 0.076134,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-04-30",
+     "shares": {
+      "19": 0.396062,
+      "20": 0.603938,
+      "21": 0.0
+     },
+     "margin_pp": 1.405332,
+     "realized_arrears_pct": 4.317615,
+     "cap_pct": 4.891187,
+     "moved": 0.006656,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-05-31",
+     "shares": {
+      "19": 0.378403,
+      "20": 0.621597,
+      "21": 0.0
+     },
+     "margin_pp": 1.365525,
+     "realized_arrears_pct": 4.424927,
+     "cap_pct": 4.891187,
+     "moved": 0.017659,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-06-30",
+     "shares": {
+      "19": 0.412791,
+      "20": 0.587209,
+      "21": 0.0
+     },
+     "margin_pp": 1.326806,
+     "realized_arrears_pct": 4.409018,
+     "cap_pct": 4.891187,
+     "moved": 0.034389,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-07-31",
+     "shares": {
+      "19": 0.505874,
+      "20": 0.494126,
+      "21": 0.0
+     },
+     "margin_pp": 1.275075,
+     "realized_arrears_pct": 4.192245,
+     "cap_pct": 4.806477,
+     "moved": 0.093083,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-08-31",
+     "shares": {
+      "19": 0.755358,
+      "20": 0.0,
+      "21": 0.244642
+     },
+     "margin_pp": 1.249813,
+     "realized_arrears_pct": 4.133991,
+     "cap_pct": 4.806477,
+     "moved": 0.494126,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-09-30",
+     "shares": {
+      "19": 0.746656,
+      "20": 0.0,
+      "21": 0.253344
+     },
+     "margin_pp": 1.222587,
+     "realized_arrears_pct": 3.869333,
+     "cap_pct": 4.806477,
+     "moved": 0.008701,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-10-31",
+     "shares": {
+      "19": 0.534089,
+      "20": 0.465911,
+      "21": 0.0
+     },
+     "margin_pp": 1.168523,
+     "realized_arrears_pct": 4.061513,
+     "cap_pct": 4.806477,
+     "moved": 0.465911,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-11-30",
+     "shares": {
+      "19": 0.549163,
+      "20": 0.450837,
+      "21": 0.0
+     },
+     "margin_pp": 1.136348,
+     "realized_arrears_pct": 3.947646,
+     "cap_pct": 4.799278,
+     "moved": 0.015075,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2024-12-31",
+     "shares": {
+      "19": 0.777615,
+      "20": 0.0,
+      "21": 0.222385
+     },
+     "margin_pp": 1.067063,
+     "realized_arrears_pct": 3.896014,
+     "cap_pct": 4.799278,
+     "moved": 0.450837,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-01-31",
+     "shares": {
+      "19": 0.611061,
+      "20": 0.388939,
+      "21": 0.0
+     },
+     "margin_pp": 1.025734,
+     "realized_arrears_pct": 4.072215,
+     "cap_pct": 4.799278,
+     "moved": 0.388939,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-02-28",
+     "shares": {
+      "19": 0.642743,
+      "20": 0.357257,
+      "21": 0.0
+     },
+     "margin_pp": 1.069625,
+     "realized_arrears_pct": 3.650543,
+     "cap_pct": 4.799278,
+     "moved": 0.031682,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-03-31",
+     "shares": {
+      "19": 0.766257,
+      "20": 0.0,
+      "21": 0.233743
+     },
+     "margin_pp": 1.089541,
+     "realized_arrears_pct": 3.808978,
+     "cap_pct": 4.7774,
+     "moved": 0.357257,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-04-30",
+     "shares": {
+      "19": 0.783538,
+      "20": 0.0,
+      "21": 0.216462
+     },
+     "margin_pp": 1.138341,
+     "realized_arrears_pct": 3.752441,
+     "cap_pct": 4.7774,
+     "moved": 0.017281,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-05-31",
+     "shares": {
+      "19": 0.784694,
+      "20": 0.0,
+      "21": 0.215306
+     },
+     "margin_pp": 1.172239,
+     "realized_arrears_pct": 3.867997,
+     "cap_pct": 4.7774,
+     "moved": 0.001156,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-06-30",
+     "shares": {
+      "19": 0.801403,
+      "20": 0.0,
+      "21": 0.198597
+     },
+     "margin_pp": 1.163039,
+     "realized_arrears_pct": 3.616713,
+     "cap_pct": 4.7774,
+     "moved": 0.016709,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-07-31",
+     "shares": {
+      "19": 0.815918,
+      "20": 0.0,
+      "21": 0.184082
+     },
+     "margin_pp": 1.144328,
+     "realized_arrears_pct": 3.368522,
+     "cap_pct": 4.776074,
+     "moved": 0.014515,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-08-31",
+     "shares": {
+      "19": 0.779028,
+      "20": 0.0,
+      "21": 0.220972
+     },
+     "margin_pp": 1.109713,
+     "realized_arrears_pct": 3.524452,
+     "cap_pct": 4.776074,
+     "moved": 0.036889,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-09-30",
+     "shares": {
+      "19": 0.775062,
+      "20": 0.0,
+      "21": 0.224938
+     },
+     "margin_pp": 1.107662,
+     "realized_arrears_pct": 3.486759,
+     "cap_pct": 4.776074,
+     "moved": 0.003967,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-10-31",
+     "shares": {
+      "19": 0.783725,
+      "20": 0.0,
+      "21": 0.216275
+     },
+     "margin_pp": 1.097921,
+     "realized_arrears_pct": 3.471191,
+     "cap_pct": 4.776074,
+     "moved": 0.008663,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-11-30",
+     "shares": {
+      "19": 0.820743,
+      "20": 0.0,
+      "21": 0.179257
+     },
+     "margin_pp": 1.101667,
+     "realized_arrears_pct": 3.197179,
+     "cap_pct": 4.658122,
+     "moved": 0.037018,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2025-12-31",
+     "shares": {
+      "19": 0.799064,
+      "20": 0.0,
+      "21": 0.200936
+     },
+     "margin_pp": 1.115842,
+     "realized_arrears_pct": 3.354448,
+     "cap_pct": 4.658122,
+     "moved": 0.021679,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-01-31",
+     "shares": {
+      "19": 0.771088,
+      "20": 0.0,
+      "21": 0.228912
+     },
+     "margin_pp": 1.165819,
+     "realized_arrears_pct": 3.516082,
+     "cap_pct": 4.658122,
+     "moved": 0.027975,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-02-28",
+     "shares": {
+      "19": 0.758853,
+      "20": 0.0,
+      "21": 0.241147
+     },
+     "margin_pp": 1.201812,
+     "realized_arrears_pct": 3.570562,
+     "cap_pct": 4.658122,
+     "moved": 0.012235,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-03-31",
+     "shares": {
+      "19": 0.752471,
+      "20": 0.0,
+      "21": 0.247529
+     },
+     "margin_pp": 1.296775,
+     "realized_arrears_pct": 3.60245,
+     "cap_pct": 4.633642,
+     "moved": 0.006382,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-04-30",
+     "shares": {
+      "19": 0.759155,
+      "20": 0.0,
+      "21": 0.240845
+     },
+     "margin_pp": 1.423681,
+     "realized_arrears_pct": 3.62189,
+     "cap_pct": 4.633642,
+     "moved": 0.006684,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-05-31",
+     "shares": {
+      "19": 0.755079,
+      "20": 0.0,
+      "21": 0.244921
+     },
+     "margin_pp": 1.587637,
+     "realized_arrears_pct": 3.700733,
+     "cap_pct": 4.633642,
+     "moved": 0.004075,
+     "breach": false,
+     "infeasible": false
+    },
+    {
+     "decision": "2026-06-30",
+     "shares": {
+      "19": 0.757911,
+      "20": 0.0,
+      "21": 0.242089
+     },
+     "margin_pp": 1.654687,
+     "realized_arrears_pct": 3.584277,
+     "cap_pct": 4.633642,
+     "moved": 0.002831,
+     "breach": false,
+     "infeasible": false
+    }
+   ]
+  }
+ ]
+}

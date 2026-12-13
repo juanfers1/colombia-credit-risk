@@ -1,0 +1,7941 @@
+{
+ "frozen_on": "2026-12-13",
+ "note": "Plans for decisions whose outcomes were not yet published on 2026-12-13, copied unchanged from the committed allocation files. They are scored as recorded here, never re-planned on revised history. Frozen in the commit that adds this file; tests/test_prospective.py checks the hash.",
+ "outcome_months_needed": {
+  "2026-07-31": "2026-10",
+  "2026-08-31": "2026-11",
+  "2026-09-30": "2026-12"
+ },
+ "sources": {
+  "docs/allocations-2026-12-07.json": {
+   "last_commit": "91eb1e1",
+   "pending_plans": [
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 2.019586,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.515146,
+      "20": 0.484854,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 2.060423,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.316565,
+      "20": 0.683435,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 2.095296,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.146984,
+      "20": 0.853016,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 2.018182,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.521973,
+      "20": 0.478027,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 2.061883,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.309462,
+      "20": 0.690538,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 2.099203,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.127985,
+      "20": 0.872015,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 2.023465,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.496284,
+      "20": 0.503716,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 2.067275,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.283243,
+      "20": 0.716757,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 2.104688,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.101313,
+      "20": 0.898687,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 2.024298,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.49223,
+      "20": 0.50777,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 2.065361,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.292552,
+      "20": 0.707448,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 2.100427,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.122033,
+      "20": 0.877967,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 2.02046,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.510897,
+      "20": 0.489103,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 2.063535,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.301431,
+      "20": 0.698569,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 2.10032,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.122553,
+      "20": 0.877447,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 2.017056,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.52745,
+      "20": 0.47255,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 2.057892,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.328869,
+      "20": 0.671131,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 2.092766,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.159288,
+      "20": 0.840712,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 1.992817,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.645318,
+      "20": 0.354682,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 2.033654,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.446737,
+      "20": 0.553263,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 2.068527,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.277156,
+      "20": 0.722844,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 1.967605,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.767917,
+      "20": 0.232083,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 2.008442,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.569336,
+      "20": 0.430664,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 2.043315,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.399754,
+      "20": 0.600246,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 2.01881,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.51892,
+      "20": 0.48108,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 2.059646,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.32034,
+      "20": 0.67966,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 2.09452,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.150758,
+      "20": 0.849242,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 2.002793,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.596808,
+      "20": 0.403192,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 2.043629,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.398227,
+      "20": 0.601773,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 2.078503,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.228646,
+      "20": 0.771354,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 1.984659,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.684987,
+      "20": 0.315013,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 2.025496,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.486407,
+      "20": 0.513593,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 2.060369,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.316825,
+      "20": 0.683175,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.239473,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.542789,
+      "20": 0.0,
+      "21": 0.457211
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.414993,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.38772,
+      "20": 0.0,
+      "21": 0.61228
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.564881,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.255295,
+      "20": 0.0,
+      "21": 0.744705
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.184785,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.493067,
+      "20": 0.506933,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.35801,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.30333,
+      "20": 0.69667,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.505939,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.141301,
+      "20": 0.858699,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.22236,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.451911,
+      "20": 0.548089,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.393338,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.264635,
+      "20": 0.735365,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.539348,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.104707,
+      "20": 0.895293,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.246731,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.536377,
+      "20": 0.0,
+      "21": 0.463623
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.42024,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.383084,
+      "20": 0.0,
+      "21": 0.616916
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.568412,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.252176,
+      "20": 0.0,
+      "21": 0.747824
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.217523,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.562182,
+      "20": 0.0,
+      "21": 0.437818
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.39362,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.406602,
+      "20": 0.0,
+      "21": 0.593398
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.544001,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.273742,
+      "20": 0.0,
+      "21": 0.726258
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.224226,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.55626,
+      "20": 0.0,
+      "21": 0.44374
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.399746,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.40119,
+      "20": 0.0,
+      "21": 0.59881
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.549634,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.268766,
+      "20": 0.0,
+      "21": 0.731234
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.113482,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.654101,
+      "20": 0.0,
+      "21": 0.345899
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.289002,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.499032,
+      "20": 0.0,
+      "21": 0.500968
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.43889,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.366607,
+      "20": 0.0,
+      "21": 0.633393
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 1.929161,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.816947,
+      "20": 0.0,
+      "21": 0.183053
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 2.104681,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.661877,
+      "20": 0.0,
+      "21": 0.338123
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 2.254569,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.529453,
+      "20": 0.0,
+      "21": 0.470547
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.222223,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.558029,
+      "20": 0.0,
+      "21": 0.441971
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.397743,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.40296,
+      "20": 0.0,
+      "21": 0.59704
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.547631,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.270535,
+      "20": 0.0,
+      "21": 0.729465
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.166308,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.60743,
+      "20": 0.0,
+      "21": 0.39257
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.341828,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.45236,
+      "20": 0.0,
+      "21": 0.54764
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.491716,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.319936,
+      "20": 0.0,
+      "21": 0.680064
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 1.985226,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.767414,
+      "20": 0.0,
+      "21": 0.232586
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 2.160746,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.612344,
+      "20": 0.0,
+      "21": 0.387656
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 2.310634,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.47992,
+      "20": 0.0,
+      "21": 0.52008
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 2.026648,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.499111,
+      "20": 0.500889,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 2.072081,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.295813,
+      "20": 0.704187,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 2.110878,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.122204,
+      "20": 0.877796,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 2.022101,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.51946,
+      "20": 0.48054,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 2.069598,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.306924,
+      "20": 0.693076,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 2.110158,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.125425,
+      "20": 0.874575,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 2.023904,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.511392,
+      "20": 0.488608,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 2.071973,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.296294,
+      "20": 0.703706,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 2.113023,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.112607,
+      "20": 0.887393,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 2.03174,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.476325,
+      "20": 0.523675,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 2.077447,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.271801,
+      "20": 0.728199,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 2.116478,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.097144,
+      "20": 0.902856,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 2.026064,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.501724,
+      "20": 0.498276,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 2.073356,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.290107,
+      "20": 0.709893,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 2.113741,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.109394,
+      "20": 0.890606,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 2.023833,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.511708,
+      "20": 0.488292,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 2.069265,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.30841,
+      "20": 0.69159,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 2.108063,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.1348,
+      "20": 0.8652,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 1.997014,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.631717,
+      "20": 0.368283,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 2.042446,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.428419,
+      "20": 0.571581,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 2.081244,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.254809,
+      "20": 0.745191,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 1.968818,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.757887,
+      "20": 0.242113,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 2.01425,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.554588,
+      "20": 0.445412,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 2.053048,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.380979,
+      "20": 0.619021,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 2.026387,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.500281,
+      "20": 0.499719,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 2.071819,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.296982,
+      "20": 0.703018,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 2.110617,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.123373,
+      "20": 0.876627,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 2.007965,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.582714,
+      "20": 0.417286,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 2.053397,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.379415,
+      "20": 0.620585,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 2.092195,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.205806,
+      "20": 0.794194,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 1.98855,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.669592,
+      "20": 0.330408,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 2.033982,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.466294,
+      "20": 0.533706,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 2.07278,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.292684,
+      "20": 0.707316,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.240072,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.528196,
+      "20": 0.0,
+      "21": 0.471804
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.421491,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.370419,
+      "20": 0.0,
+      "21": 0.629581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.576418,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.235683,
+      "20": 0.0,
+      "21": 0.764317
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.153139,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.603799,
+      "20": 0.0,
+      "21": 0.396201
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.321958,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.456981,
+      "20": 0.0,
+      "21": 0.543019
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.466123,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.331604,
+      "20": 0.0,
+      "21": 0.668396
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.194292,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.568009,
+      "20": 0.0,
+      "21": 0.431991
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.3658,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.418853,
+      "20": 0.0,
+      "21": 0.581147
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.512262,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.291478,
+      "20": 0.0,
+      "21": 0.708522
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.246066,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.522983,
+      "20": 0.0,
+      "21": 0.477017
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.425042,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.367331,
+      "20": 0.0,
+      "21": 0.632669
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.577883,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.234409,
+      "20": 0.0,
+      "21": 0.765591
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.214099,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.550784,
+      "20": 0.0,
+      "21": 0.449216
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.395427,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.393087,
+      "20": 0.0,
+      "21": 0.606913
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.550275,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.258419,
+      "20": 0.0,
+      "21": 0.741581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.224312,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.541902,
+      "20": 0.0,
+      "21": 0.458098
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.405732,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.384125,
+      "20": 0.0,
+      "21": 0.615875
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.560658,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.249389,
+      "20": 0.0,
+      "21": 0.750611
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.111421,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.640081,
+      "20": 0.0,
+      "21": 0.359919
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.29284,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.482304,
+      "20": 0.0,
+      "21": 0.517696
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.447766,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.347568,
+      "20": 0.0,
+      "21": 0.652432
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 1.919328,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.807139,
+      "20": 0.0,
+      "21": 0.192861
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 2.100748,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.649363,
+      "20": 0.0,
+      "21": 0.350637
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 2.255674,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.514627,
+      "20": 0.0,
+      "21": 0.485373
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.234132,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.533361,
+      "20": 0.0,
+      "21": 0.466639
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.415552,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.375585,
+      "20": 0.0,
+      "21": 0.624415
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.570478,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.240849,
+      "20": 0.0,
+      "21": 0.759151
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.164447,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.593965,
+      "20": 0.0,
+      "21": 0.406035
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.345867,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.436188,
+      "20": 0.0,
+      "21": 0.563812
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.500793,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.301452,
+      "20": 0.0,
+      "21": 0.698548
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 1.977278,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.756742,
+      "20": 0.0,
+      "21": 0.243258
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 2.158698,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.598965,
+      "20": 0.0,
+      "21": 0.401035
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 2.313624,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.464229,
+      "20": 0.0,
+      "21": 0.535771
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 2.091119,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.510033,
+      "20": 0.489967,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 2.139523,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.295178,
+      "20": 0.704822,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 2.179342,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.118428,
+      "20": 0.881572,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 2.08729,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.527029,
+      "20": 0.472971,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 2.138037,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.301771,
+      "20": 0.698229,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 2.179784,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.116465,
+      "20": 0.883535,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 2.08888,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.519971,
+      "20": 0.480029,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 2.140775,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.289617,
+      "20": 0.710383,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 2.183467,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.100118,
+      "20": 0.899882,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 2.09615,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.487699,
+      "20": 0.512301,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 2.14478,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.271842,
+      "20": 0.728158,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 2.184785,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.094268,
+      "20": 0.905732,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 2.091133,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.509972,
+      "20": 0.490028,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 2.141602,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.285948,
+      "20": 0.714052,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 2.18312,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.101656,
+      "20": 0.898344,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 2.088419,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.522015,
+      "20": 0.477985,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 2.136823,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.307159,
+      "20": 0.692841,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 2.176643,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.13041,
+      "20": 0.86959,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 2.061247,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.642626,
+      "20": 0.357374,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 2.109651,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.42777,
+      "20": 0.57223,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 2.149471,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.251021,
+      "20": 0.748979,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 2.031766,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.773488,
+      "20": 0.226512,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 2.08017,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.558633,
+      "20": 0.441367,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 2.119989,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.381883,
+      "20": 0.618117,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 2.092799,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.502576,
+      "20": 0.497424,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 2.141203,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.28772,
+      "20": 0.71228,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 2.181022,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.110971,
+      "20": 0.889029,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 2.072659,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.591971,
+      "20": 0.408029,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 2.121063,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.377116,
+      "20": 0.622884,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 2.160882,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.200366,
+      "20": 0.799634,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 2.059091,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.652199,
+      "20": 0.347801,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 2.107495,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.437344,
+      "20": 0.562656,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 2.147314,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.260594,
+      "20": 0.739406,
+      "21": 0.0
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.299784,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.496408,
+      "20": 0.0,
+      "21": 0.503592
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.493246,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.32374,
+      "20": 0.0,
+      "21": 0.67626
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.652396,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.181696,
+      "20": 0.0,
+      "21": 0.818304
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.19612,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.588929,
+      "20": 0.0,
+      "21": 0.411071
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.372918,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.431134,
+      "20": 0.0,
+      "21": 0.568866
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.518361,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.301325,
+      "20": 0.0,
+      "21": 0.698675
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.244423,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.545819,
+      "20": 0.0,
+      "21": 0.454181
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.426903,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.382952,
+      "20": 0.0,
+      "21": 0.617048
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.577019,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.248971,
+      "20": 0.0,
+      "21": 0.751029
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.306319,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.490575,
+      "20": 0.0,
+      "21": 0.509425
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.497483,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.319958,
+      "20": 0.0,
+      "21": 0.680042
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.654742,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.179602,
+      "20": 0.0,
+      "21": 0.820398
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.265275,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.527207,
+      "20": 0.0,
+      "21": 0.472793
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.457183,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.355926,
+      "20": 0.0,
+      "21": 0.644074
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.615055,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.215023,
+      "20": 0.0,
+      "21": 0.784977
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.285785,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.508902,
+      "20": 0.0,
+      "21": 0.491098
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.479247,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.336234,
+      "20": 0.0,
+      "21": 0.663766
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.638397,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.19419,
+      "20": 0.0,
+      "21": 0.80581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.168617,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.613477,
+      "20": 0.0,
+      "21": 0.386523
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.362079,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.440809,
+      "20": 0.0,
+      "21": 0.559191
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.521229,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.298765,
+      "20": 0.0,
+      "21": 0.701235
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 1.970296,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.790481,
+      "20": 0.0,
+      "21": 0.209519
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 2.163758,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.617813,
+      "20": 0.0,
+      "21": 0.382187
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 2.322908,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.475769,
+      "20": 0.0,
+      "21": 0.524231
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.327068,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.472057,
+      "20": 0.0,
+      "21": 0.527943
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.52053,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.299389,
+      "20": 0.0,
+      "21": 0.700611
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.67968,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.157345,
+      "20": 0.0,
+      "21": 0.842655
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.23221,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.556719,
+      "20": 0.0,
+      "21": 0.443281
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.425672,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.384051,
+      "20": 0.0,
+      "21": 0.615949
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.584822,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.242007,
+      "20": 0.0,
+      "21": 0.757993
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.081065,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.691618,
+      "20": 0.0,
+      "21": 0.308382
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.274527,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.51895,
+      "20": 0.0,
+      "21": 0.48105
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.433678,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.376906,
+      "20": 0.0,
+      "21": 0.623094
+     }
+    }
+   ]
+  },
+  "docs/allocations-matched-2026-12-07.json": {
+   "last_commit": "1623c44",
+   "pending_plans": [
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 1.6728,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.722619,
+      "20": 0.0,
+      "21": 0.277381
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 1.732371,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.609012,
+      "20": 0.0,
+      "21": 0.390988
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954672,
+      "20": 5.856921,
+      "21": 8.775688
+     },
+     "margin_pp": 1.783243,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.511996,
+      "20": 0.0,
+      "21": 0.488004
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 1.662402,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.742447,
+      "20": 0.0,
+      "21": 0.257553
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 1.722441,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.627949,
+      "20": 0.0,
+      "21": 0.372051
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.103588,
+      "20": 5.750044,
+      "21": 8.871527
+     },
+     "margin_pp": 1.773712,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.530172,
+      "20": 0.0,
+      "21": 0.469828
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 1.670477,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.727049,
+      "20": 0.0,
+      "21": 0.272951
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 1.73101,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.611607,
+      "20": 0.0,
+      "21": 0.388393
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.014482,
+      "20": 5.65187,
+      "21": 8.727074
+     },
+     "margin_pp": 1.782704,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.513024,
+      "20": 0.0,
+      "21": 0.486976
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 1.67765,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.713369,
+      "20": 0.0,
+      "21": 0.286631
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 1.736755,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.600652,
+      "20": 0.0,
+      "21": 0.399348
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.876138,
+      "20": 5.756941,
+      "21": 8.751018
+     },
+     "margin_pp": 1.787228,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.504396,
+      "20": 0.0,
+      "21": 0.495604
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 1.670464,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.727072,
+      "20": 0.0,
+      "21": 0.272928
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 1.731755,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.610186,
+      "20": 0.0,
+      "21": 0.389814
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.037279,
+      "20": 5.736734,
+      "21": 8.666926
+     },
+     "margin_pp": 1.784096,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.51037,
+      "20": 0.0,
+      "21": 0.48963
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 1.669108,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.729658,
+      "20": 0.0,
+      "21": 0.270342
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 1.72868,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.616051,
+      "20": 0.0,
+      "21": 0.383949
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.002686,
+      "20": 5.904935,
+      "21": 8.823702
+     },
+     "margin_pp": 1.779552,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.519035,
+      "20": 0.0,
+      "21": 0.480965
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 1.63375,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.797089,
+      "20": 0.0,
+      "21": 0.202911
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 1.693321,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.683483,
+      "20": 0.0,
+      "21": 0.316517
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.462636,
+      "20": 6.364885,
+      "21": 9.283652
+     },
+     "margin_pp": 1.744193,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.586467,
+      "20": 0.0,
+      "21": 0.413533
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 1.596972,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.867227,
+      "20": 0.0,
+      "21": 0.132773
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 1.656543,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.75362,
+      "20": 0.0,
+      "21": 0.24638
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.941046,
+      "20": 6.843295,
+      "21": 9.762062
+     },
+     "margin_pp": 1.707415,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.656604,
+      "20": 0.0,
+      "21": 0.343396
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 1.671667,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.724778,
+      "20": 0.0,
+      "21": 0.275222
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 1.731239,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.611172,
+      "20": 0.0,
+      "21": 0.388828
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.969401,
+      "20": 5.87165,
+      "21": 8.790417
+     },
+     "margin_pp": 1.782111,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.514155,
+      "20": 0.0,
+      "21": 0.485845
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 1.648302,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.769337,
+      "20": 0.0,
+      "21": 0.230663
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 1.707873,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.655731,
+      "20": 0.0,
+      "21": 0.344269
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.273339,
+      "20": 6.175587,
+      "21": 9.094354
+     },
+     "margin_pp": 1.758746,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.558714,
+      "20": 0.0,
+      "21": 0.441286
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 1.621849,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.819784,
+      "20": 0.0,
+      "21": 0.180216
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 1.681421,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.706177,
+      "20": 0.0,
+      "21": 0.293823
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.617436,
+      "20": 6.519685,
+      "21": 9.438451
+     },
+     "margin_pp": 1.732293,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.609161,
+      "20": 0.0,
+      "21": 0.390839
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.286852,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.542789,
+      "20": 0.0,
+      "21": 0.457211
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.42471,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.38772,
+      "20": 0.0,
+      "21": 0.61228
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.561931,
+      "20": 5.942557,
+      "21": 6.559109
+     },
+     "margin_pp": 2.542436,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.255295,
+      "20": 0.0,
+      "21": 0.744705
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.22674,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.610407,
+      "20": 0.0,
+      "21": 0.389593
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.356373,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.464588,
+      "20": 0.0,
+      "21": 0.535412
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.776314,
+      "20": 5.860444,
+      "21": 7.090524
+     },
+     "margin_pp": 2.467076,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.340064,
+      "20": 0.0,
+      "21": 0.659936
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.264112,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.568369,
+      "20": 0.0,
+      "21": 0.431631
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.395226,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.420885,
+      "20": 0.0,
+      "21": 0.579115
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.578803,
+      "20": 5.716614,
+      "21": 6.83303
+     },
+     "margin_pp": 2.507192,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.294939,
+      "20": 0.0,
+      "21": 0.705061
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.292552,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.536377,
+      "20": 0.0,
+      "21": 0.463623
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.428831,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.383084,
+      "20": 0.0,
+      "21": 0.616916
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.503046,
+      "20": 5.869667,
+      "21": 6.558122
+     },
+     "margin_pp": 2.545209,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.252176,
+      "20": 0.0,
+      "21": 0.747824
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.269612,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.562182,
+      "20": 0.0,
+      "21": 0.437818
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.407923,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.406602,
+      "20": 0.0,
+      "21": 0.593398
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.666012,
+      "20": 5.822454,
+      "21": 6.646809
+     },
+     "margin_pp": 2.526036,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.273742,
+      "20": 0.0,
+      "21": 0.726258
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.274877,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.55626,
+      "20": 0.0,
+      "21": 0.44374
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.412734,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.40119,
+      "20": 0.0,
+      "21": 0.59881
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.629245,
+      "20": 6.009872,
+      "21": 6.626423
+     },
+     "margin_pp": 2.53046,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.268766,
+      "20": 0.0,
+      "21": 0.731234
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.187895,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.654101,
+      "20": 0.0,
+      "21": 0.345899
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.325753,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.499032,
+      "20": 0.0,
+      "21": 0.500968
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.118177,
+      "20": 6.498803,
+      "21": 7.115355
+     },
+     "margin_pp": 2.443479,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.366607,
+      "20": 0.0,
+      "21": 0.633393
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 2.043124,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.816947,
+      "20": 0.0,
+      "21": 0.183053
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 2.180982,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.661877,
+      "20": 0.0,
+      "21": 0.338123
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.931946,
+      "20": 7.312573,
+      "21": 7.929124
+     },
+     "margin_pp": 2.298708,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.529453,
+      "20": 0.0,
+      "21": 0.470547
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.273303,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.558029,
+      "20": 0.0,
+      "21": 0.441971
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.411161,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.40296,
+      "20": 0.0,
+      "21": 0.59704
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.638088,
+      "20": 6.018714,
+      "21": 6.635266
+     },
+     "margin_pp": 2.528887,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.270535,
+      "20": 0.0,
+      "21": 0.729465
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.229386,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.60743,
+      "20": 0.0,
+      "21": 0.39257
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.367244,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.45236,
+      "20": 0.0,
+      "21": 0.54764
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.884952,
+      "20": 6.265578,
+      "21": 6.88213
+     },
+     "margin_pp": 2.48497,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.319936,
+      "20": 0.0,
+      "21": 0.680064
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 2.08716,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.767414,
+      "20": 0.0,
+      "21": 0.232586
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 2.225017,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.612344,
+      "20": 0.0,
+      "21": 0.387656
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-07-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.68442,
+      "20": 7.065047,
+      "21": 7.681598
+     },
+     "margin_pp": 2.342743,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.47992,
+      "20": 0.0,
+      "21": 0.52008
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 1.639172,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.71808,
+      "20": 0.0,
+      "21": 0.28192
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 1.700536,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.603655,
+      "20": 0.0,
+      "21": 0.396345
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.937454,
+      "20": 5.749158,
+      "21": 8.709713
+     },
+     "margin_pp": 1.752939,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.50594,
+      "20": 0.0,
+      "21": 0.49406
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 1.626875,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.741009,
+      "20": 0.0,
+      "21": 0.258991
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 1.688305,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.626461,
+      "20": 0.0,
+      "21": 0.373539
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.094636,
+      "20": 5.740656,
+      "21": 8.85958
+     },
+     "margin_pp": 1.740765,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.528641,
+      "20": 0.0,
+      "21": 0.471359
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 1.628477,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.738023,
+      "20": 0.0,
+      "21": 0.261977
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 1.690326,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.622693,
+      "20": 0.0,
+      "21": 0.377307
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.086433,
+      "20": 5.689034,
+      "21": 8.805562
+     },
+     "margin_pp": 1.743143,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.524206,
+      "20": 0.0,
+      "21": 0.475794
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 1.643925,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.709217,
+      "20": 0.0,
+      "21": 0.290783
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 1.704829,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.59565,
+      "20": 0.0,
+      "21": 0.40435
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.862561,
+      "20": 5.651421,
+      "21": 8.685969
+     },
+     "margin_pp": 1.756839,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.498668,
+      "20": 0.0,
+      "21": 0.501332
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 1.635998,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.723997,
+      "20": 0.0,
+      "21": 0.276003
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 1.69886,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.606779,
+      "20": 0.0,
+      "21": 0.393221
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.022068,
+      "20": 5.683941,
+      "21": 8.632956
+     },
+     "margin_pp": 1.752542,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.50668,
+      "20": 0.0,
+      "21": 0.49332
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 1.63537,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.725169,
+      "20": 0.0,
+      "21": 0.274831
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 1.696734,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.610745,
+      "20": 0.0,
+      "21": 0.389255
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.985468,
+      "20": 5.797172,
+      "21": 8.757728
+     },
+     "margin_pp": 1.749137,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.51303,
+      "20": 0.0,
+      "21": 0.48697
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 1.599146,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.792715,
+      "20": 0.0,
+      "21": 0.207285
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 1.66051,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.678291,
+      "20": 0.0,
+      "21": 0.321709
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.442908,
+      "20": 6.254611,
+      "21": 9.215167
+     },
+     "margin_pp": 1.712913,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.580576,
+      "20": 0.0,
+      "21": 0.419424
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 1.561062,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.863729,
+      "20": 0.0,
+      "21": 0.136271
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 1.622426,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.749304,
+      "20": 0.0,
+      "21": 0.250696
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.923828,
+      "20": 6.735532,
+      "21": 9.696087
+     },
+     "margin_pp": 1.674829,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.65159,
+      "20": 0.0,
+      "21": 0.34841
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 1.638819,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.718738,
+      "20": 0.0,
+      "21": 0.281262
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 1.700183,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.604313,
+      "20": 0.0,
+      "21": 0.395687
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.941911,
+      "20": 5.753614,
+      "21": 8.71417
+     },
+     "margin_pp": 1.752586,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.506598,
+      "20": 0.0,
+      "21": 0.493402
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 1.613937,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.765134,
+      "20": 0.0,
+      "21": 0.234866
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 1.675301,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.65071,
+      "20": 0.0,
+      "21": 0.34929
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.256121,
+      "20": 6.067824,
+      "21": 9.02838
+     },
+     "margin_pp": 1.727704,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.552995,
+      "20": 0.0,
+      "21": 0.447005
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 1.587713,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.814033,
+      "20": 0.0,
+      "21": 0.185967
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 1.649078,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.699608,
+      "20": 0.0,
+      "21": 0.300392
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.587275,
+      "20": 6.398978,
+      "21": 9.359534
+     },
+     "margin_pp": 1.70148,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.601894,
+      "20": 0.0,
+      "21": 0.398106
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.259406,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.528196,
+      "20": 0.0,
+      "21": 0.471804
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.401357,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.370419,
+      "20": 0.0,
+      "21": 0.629581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529453,
+      "20": 6.03521,
+      "21": 6.440899
+     },
+     "margin_pp": 2.522579,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.235683,
+      "20": 0.0,
+      "21": 0.764317
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.191386,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.603799,
+      "20": 0.0,
+      "21": 0.396201
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.323478,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.456981,
+      "20": 0.0,
+      "21": 0.543019
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.755524,
+      "20": 6.028289,
+      "21": 7.033576
+     },
+     "margin_pp": 2.43628,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.331604,
+      "20": 0.0,
+      "21": 0.668396
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.223586,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.568009,
+      "20": 0.0,
+      "21": 0.431991
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.357782,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.418853,
+      "20": 0.0,
+      "21": 0.581147
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.602376,
+      "20": 5.959953,
+      "21": 6.797667
+     },
+     "margin_pp": 2.472381,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.291478,
+      "20": 0.0,
+      "21": 0.708522
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.264096,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.522983,
+      "20": 0.0,
+      "21": 0.477017
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.404136,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.367331,
+      "20": 0.0,
+      "21": 0.632669
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471872,
+      "20": 5.972681,
+      "21": 6.450355
+     },
+     "margin_pp": 2.523726,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.234409,
+      "20": 0.0,
+      "21": 0.765591
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.239084,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.550784,
+      "20": 0.0,
+      "21": 0.449216
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.380963,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.393087,
+      "20": 0.0,
+      "21": 0.606913
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.639274,
+      "20": 5.960204,
+      "21": 6.553207
+     },
+     "margin_pp": 2.502124,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.258419,
+      "20": 0.0,
+      "21": 0.741581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.247075,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.541902,
+      "20": 0.0,
+      "21": 0.458098
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.389026,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.384125,
+      "20": 0.0,
+      "21": 0.615875
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596767,
+      "20": 6.102525,
+      "21": 6.508214
+     },
+     "margin_pp": 2.510248,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.249389,
+      "20": 0.0,
+      "21": 0.750611
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.158743,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.640081,
+      "20": 0.0,
+      "21": 0.359919
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.300695,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.482304,
+      "20": 0.0,
+      "21": 0.517696
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.07897,
+      "20": 6.584728,
+      "21": 6.990417
+     },
+     "margin_pp": 2.421916,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.347568,
+      "20": 0.0,
+      "21": 0.652432
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 2.008441,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.807139,
+      "20": 0.0,
+      "21": 0.192861
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 2.150392,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.649363,
+      "20": 0.0,
+      "21": 0.350637
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.899468,
+      "20": 7.405226,
+      "21": 7.810915
+     },
+     "margin_pp": 2.271614,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.514627,
+      "20": 0.0,
+      "21": 0.485373
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.254759,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.533361,
+      "20": 0.0,
+      "21": 0.466639
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.39671,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.375585,
+      "20": 0.0,
+      "21": 0.624415
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.554822,
+      "20": 6.06058,
+      "21": 6.466269
+     },
+     "margin_pp": 2.517932,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.240849,
+      "20": 0.0,
+      "21": 0.759151
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.200234,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.593965,
+      "20": 0.0,
+      "21": 0.406035
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.342185,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.436188,
+      "20": 0.0,
+      "21": 0.563812
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.852474,
+      "20": 6.358231,
+      "21": 6.763921
+     },
+     "margin_pp": 2.463407,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.301452,
+      "20": 0.0,
+      "21": 0.698548
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.846693,
+     "cap_quantile": "0.5",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 2.053784,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.756742,
+      "20": 0.0,
+      "21": 0.243258
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 2.195735,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.598965,
+      "20": 0.0,
+      "21": 0.401035
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-08-31",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.651942,
+      "20": 7.1577,
+      "21": 7.563389
+     },
+     "margin_pp": 2.316957,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.464229,
+      "20": 0.0,
+      "21": 0.535771
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 1.630381,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.719654,
+      "20": 0.0,
+      "21": 0.280346
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 1.696682,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.596719,
+      "20": 0.0,
+      "21": 0.403281
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.982757,
+      "20": 5.726748,
+      "21": 8.526204
+     },
+     "margin_pp": 1.751223,
+     "model": "carry_forward",
+     "scope": "system",
+     "shares": {
+      "19": 0.495587,
+      "20": 0.0,
+      "21": 0.504413
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 1.617046,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.744379,
+      "20": 0.0,
+      "21": 0.255621
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 1.682703,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.622638,
+      "20": 0.0,
+      "21": 0.377362
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.128159,
+      "20": 5.699261,
+      "21": 8.735722
+     },
+     "margin_pp": 1.736716,
+     "model": "ridge",
+     "scope": "system",
+     "shares": {
+      "19": 0.522487,
+      "20": 0.0,
+      "21": 0.477513
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 1.618145,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.742341,
+      "20": 0.0,
+      "21": 0.257659
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 1.684828,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.618697,
+      "20": 0.0,
+      "21": 0.381303
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.14088,
+      "20": 5.632975,
+      "21": 8.646797
+     },
+     "margin_pp": 1.739685,
+     "model": "boosting",
+     "scope": "system",
+     "shares": {
+      "19": 0.516982,
+      "20": 0.0,
+      "21": 0.483018
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 1.63588,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.709458,
+      "20": 0.0,
+      "21": 0.290542
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 1.701902,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.587039,
+      "20": 0.0,
+      "21": 0.412961
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.908044,
+      "20": 5.634653,
+      "21": 8.479024
+     },
+     "margin_pp": 1.756216,
+     "model": "gross_only",
+     "scope": "system",
+     "shares": {
+      "19": 0.486331,
+      "20": 0.0,
+      "21": 0.513669
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 1.627149,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.725646,
+      "20": 0.0,
+      "21": 0.274354
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 1.694793,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.600221,
+      "20": 0.0,
+      "21": 0.399779
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.05761,
+      "20": 5.648377,
+      "21": 8.471142
+     },
+     "margin_pp": 1.750439,
+     "model": "selected",
+     "scope": "system",
+     "shares": {
+      "19": 0.497041,
+      "20": 0.0,
+      "21": 0.502959
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 1.626684,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.726509,
+      "20": 0.0,
+      "21": 0.273491
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 1.692984,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.603574,
+      "20": 0.0,
+      "21": 0.396426
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.027615,
+      "20": 5.771607,
+      "21": 8.571062
+     },
+     "margin_pp": 1.747526,
+     "model": "buffer_expanding_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.502443,
+      "20": 0.0,
+      "21": 0.497557
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 1.589465,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.79552,
+      "20": 0.0,
+      "21": 0.20448
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 1.655766,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.672585,
+      "20": 0.0,
+      "21": 0.327415
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.479181,
+      "20": 6.223173,
+      "21": 9.022628
+     },
+     "margin_pp": 1.710308,
+     "model": "buffer_expanding_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.571453,
+      "20": 0.0,
+      "21": 0.428547
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 1.549083,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.870396,
+      "20": 0.0,
+      "21": 0.129604
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 1.615384,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.747461,
+      "20": 0.0,
+      "21": 0.252539
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.969131,
+      "20": 6.713122,
+      "21": 9.512578
+     },
+     "margin_pp": 1.669926,
+     "model": "buffer_expanding_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.64633,
+      "20": 0.0,
+      "21": 0.35367
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 1.632682,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.715387,
+      "20": 0.0,
+      "21": 0.284613
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 1.698983,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.592452,
+      "20": 0.0,
+      "21": 0.407548
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.954835,
+      "20": 5.698827,
+      "21": 8.498282
+     },
+     "margin_pp": 1.753525,
+     "model": "buffer_recent_q0.5",
+     "scope": "system",
+     "shares": {
+      "19": 0.49132,
+      "20": 0.0,
+      "21": 0.50868
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 1.605096,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.766536,
+      "20": 0.0,
+      "21": 0.233464
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 1.671397,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.643602,
+      "20": 0.0,
+      "21": 0.356398
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.289532,
+      "20": 6.033523,
+      "21": 8.832979
+     },
+     "margin_pp": 1.725939,
+     "model": "buffer_recent_q0.75",
+     "scope": "system",
+     "shares": {
+      "19": 0.54247,
+      "20": 0.0,
+      "21": 0.45753
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 1.586511,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.800997,
+      "20": 0.0,
+      "21": 0.199003
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 1.652812,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.678063,
+      "20": 0.0,
+      "21": 0.321937
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.515025,
+      "20": 6.259017,
+      "21": 9.058472
+     },
+     "margin_pp": 1.707353,
+     "model": "buffer_recent_q0.9",
+     "scope": "system",
+     "shares": {
+      "19": 0.576931,
+      "20": 0.0,
+      "21": 0.423069
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.252674,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.496408,
+      "20": 0.0,
+      "21": 0.503592
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.413537,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.32374,
+      "20": 0.0,
+      "21": 0.67626
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.471075,
+      "20": 5.482296,
+      "21": 6.12983
+     },
+     "margin_pp": 2.54587,
+     "model": "carry_forward",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.181696,
+      "20": 0.0,
+      "21": 0.818304
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.166478,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.588929,
+      "20": 0.0,
+      "21": 0.411071
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.313485,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.431134,
+      "20": 0.0,
+      "21": 0.568866
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.721609,
+      "20": 5.652911,
+      "21": 6.819464
+     },
+     "margin_pp": 2.43442,
+     "model": "ridge",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.301325,
+      "20": 0.0,
+      "21": 0.698675
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.206641,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.545819,
+      "20": 0.0,
+      "21": 0.454181
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.358373,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.382952,
+      "20": 0.0,
+      "21": 0.617048
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.573927,
+      "20": 5.389519,
+      "21": 6.513056
+     },
+     "margin_pp": 2.483194,
+     "model": "boosting",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.248971,
+      "20": 0.0,
+      "21": 0.751029
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.258108,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.490575,
+      "20": 0.0,
+      "21": 0.509425
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.41706,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.319958,
+      "20": 0.0,
+      "21": 0.680042
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.415366,
+      "20": 5.397717,
+      "21": 6.130135
+     },
+     "margin_pp": 2.547821,
+     "model": "gross_only",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.179602,
+      "20": 0.0,
+      "21": 0.820398
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.22398,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.527207,
+      "20": 0.0,
+      "21": 0.472793
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.383551,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.355926,
+      "20": 0.0,
+      "21": 0.644074
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.596724,
+      "20": 5.505064,
+      "21": 6.293208
+     },
+     "margin_pp": 2.514821,
+     "model": "selected",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.215023,
+      "20": 0.0,
+      "21": 0.784977
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.241034,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.508902,
+      "20": 0.0,
+      "21": 0.491098
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.401897,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.336234,
+      "20": 0.0,
+      "21": 0.663766
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.529284,
+      "20": 5.540506,
+      "21": 6.188039
+     },
+     "margin_pp": 2.53423,
+     "model": "buffer_expanding_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.19419,
+      "20": 0.0,
+      "21": 0.80581
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.143609,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.613477,
+      "20": 0.0,
+      "21": 0.386523
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.304472,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.440809,
+      "20": 0.0,
+      "21": 0.559191
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.01647,
+      "20": 6.027692,
+      "21": 6.675226
+     },
+     "margin_pp": 2.436805,
+     "model": "buffer_expanding_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.298765,
+      "20": 0.0,
+      "21": 0.701235
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 1.978705,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.790481,
+      "20": 0.0,
+      "21": 0.209519
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 2.139568,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.617813,
+      "20": 0.0,
+      "21": 0.382187
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.84109,
+      "20": 6.852312,
+      "21": 7.499845
+     },
+     "margin_pp": 2.271902,
+     "model": "buffer_expanding_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.475769,
+      "20": 0.0,
+      "21": 0.524231
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.27536,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.472057,
+      "20": 0.0,
+      "21": 0.527943
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.436223,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.299389,
+      "20": 0.0,
+      "21": 0.700611
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.357629,
+      "20": 5.368851,
+      "21": 6.016384
+     },
+     "margin_pp": 2.568556,
+     "model": "buffer_recent_q0.5",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.157345,
+      "20": 0.0,
+      "21": 0.842655
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.196486,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.556719,
+      "20": 0.0,
+      "21": 0.443281
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.357349,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.384051,
+      "20": 0.0,
+      "21": 0.615949
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 1.752049,
+      "20": 5.763271,
+      "21": 6.410804
+     },
+     "margin_pp": 2.489682,
+     "model": "buffer_recent_q0.75",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.242007,
+      "20": 0.0,
+      "21": 0.757993
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 3.817188,
+     "cap_quantile": "0.5",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.07081,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.691618,
+      "20": 0.0,
+      "21": 0.308382
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 4.621605,
+     "cap_quantile": "0.75",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.231673,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.51895,
+      "20": 0.0,
+      "21": 0.48105
+     }
+    },
+    {
+     "cap_binds": true,
+     "cap_pct": 5.283354,
+     "cap_quantile": "0.9",
+     "decision": "2026-09-30",
+     "feasible": true,
+     "forecast_pct": {
+      "19": 2.38051,
+      "20": 6.391732,
+      "21": 7.039265
+     },
+     "margin_pp": 2.364006,
+     "model": "buffer_recent_q0.9",
+     "scope": "bank_7",
+     "shares": {
+      "19": 0.376906,
+      "20": 0.0,
+      "21": 0.623094
+     }
+    }
+   ]
+  }
+ }
+}

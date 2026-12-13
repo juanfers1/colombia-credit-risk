@@ -46,7 +46,7 @@ The 0.050 pp between that buffer and perfect foresight is the most a better fore
 
 **Limits.**
 - All 45 decisions fall in one credit cycle, and their three-month outcomes overlap. Public data cannot extend the test before 2015 ([lesson 10](learning/10-bridging-sources.md)).
-- The simulation lets the whole book move every month, which a real bank cannot do.
+- The simulation lets the whole book move every month, which a real bank cannot do. Limiting each month's move to the pace a bank's own mix reached in one month in ten (1.9% of the book) cuts carry-forward's breaches from 29 to 21; the 90th-percentile buffer then breaches 0 times ([lesson 9, section 9](learning/09-buffered-benchmark.md#9-a-book-that-can-only-move-so-fast); `docs/mobility-2026-12-13.json`). At that pace, even a planner who knew every outcome could earn at most 0.037 pp a quarter more than holding the first published mix without breaching ([section 10](learning/09-buffered-benchmark.md#10-what-planning-ahead-is-worth)).
 - The primary margins charge the same expected loss to every segment, so only lending rates separate them ([lesson 7](learning/07-calibration.md)). Charging each segment a loss scaled by its own arrears, an option the calibration already computes, changes the table. Carry-forward, boosting, the median buffer and the 90th-percentile buffer then breach 7, 2, 3 and 1 times, and 27 of carry-forward's 45 plans hold only corporativo. Carry-forward still breaches most and the 90th-percentile buffer least, but the size of every effect changes, and boosting moves ahead of the median buffer.
 
 ## 3. The rule-based assistant is faithful, but it understands only the phrasing it was written for
