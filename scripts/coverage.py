@@ -70,13 +70,25 @@ def release_check(rows):
             return None
         before = {k: v for k, v in gross[month - 1].items() if k[1] == segment}
         total = sum(before.values())
-        return sum(v for k, v in before.items() if k in gross[month]) / total if total else None
+        # A bank counts as reporting only with a usable (positive) gross balance this month.
+        return sum(v for k, v in before.items() if gross[month].get(k, 0) > 0) / total if total else None
 
     report = {}
     for code, name in SEGMENTS.items():
         history = [k for k in (kept(m, code) for m in gross if m != newest) if k is not None]
         report[name] = {"kept": kept(newest, code), "historical_min": min(history) if history else None}
     return newest, report
+
+
+def shortfalls(report):
+    """The segments whose newest month keeps less than the snapshot's worst earlier month."""
+    return {name: r for name, r in report.items()
+            if r["kept"] is not None and r["historical_min"] is not None and r["kept"] < r["historical_min"]}
+
+
+def month_label(index):
+    year, month = divmod(index, 12)
+    return f"{year}-{month + 1:02}"
 
 
 def last_month(rows):
@@ -87,10 +99,8 @@ def last_month(rows):
     month's gross than the snapshot's worst earlier month, unless EXPLAINED_DROPS records why.
     """
     newest, report = release_check(rows)
-    short = {name: r for name, r in report.items()
-             if r["kept"] is not None and r["historical_min"] is not None and r["kept"] < r["historical_min"]}
-    year, month = divmod(newest, 12)
-    label = f"{year}-{month + 1:02}"
+    short = shortfalls(report)
+    label = month_label(newest)
     if short and label not in EXPLAINED_DROPS:
         detail = "; ".join(f"{name} keeps {float(r['kept']):.4%} of the previous month's gross, "
                            f"history's lowest is {float(r['historical_min']):.4%}" for name, r in short.items())
@@ -260,7 +270,9 @@ def main():
         rows = list(fetch_rows(args.through))
     report = summarize(rows)
     newest, kept = release_check(rows)
-    report["newest_month"] = {"month": _month_start(newest)[:7], **{
+    # Saving is allowed, so a partial release can be kept as evidence; scoring it is not.
+    report["newest_month"] = {"month": month_label(newest),
+                              "complete": not shortfalls(kept) or month_label(newest) in EXPLAINED_DROPS, **{
         name: {k: None if v is None else round(float(v), 6) for k, v in r.items()} for name, r in kept.items()}}
     if args.save:
         report["snapshot"] = save_snapshot(rows, args.save, args.through)

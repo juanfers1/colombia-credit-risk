@@ -116,35 +116,6 @@ No SFC page lists release dates for this series. The evidence is indirect:
 | Last-modified time inside the archived August 2023 workbook | 2023-08-31 | 2023-11-09 | 70 |
 | datos.gov.co `rowsUpdatedAt`, newest month in the dataset | 2026-09-30 | 2026-11-17 | 48 |
 
-### The window follows the snapshot
-
-Every analysis reads its window from the snapshot it is given. Let $m^*$ be the newest month-end among the snapshot's reporting rows (`coverage.last_month`). Then:
-
-- the window runs from January 2015 to $m^*$;
-- a bank belongs to the balanced panel if it reports every month of that window in all three segments;
-- a label at month $t+h$ is "beyond snapshot" when $t+h>m^*$;
-- the decisions run from December 2017 to $m^*-3$ (`baseline.decision_months`), since the forecast target is three months ahead.
-
-For the committed snapshot $m^*$ is September 2026: 141 months, 18 balanced banks, and 103 decisions ending in June 2026. `LAST_MONTH` in `scripts/coverage.py` only sets the default end of a new extraction. `python3 scripts/coverage.py --save DIR --through 2026-10` extracts through October instead. No other constant needs editing.
-
-**A partly published month is refused.** If the SFC loads a month in pieces, a snapshot taken midway would move $m^*$ forward with only some banks in it. Then the scores would use a month whose system ratio is not the real one. So `coverage.last_month` checks the newest month before any score uses it. For each segment $s$, let $G_{t-1}$ be the previous month's gross by bank. The share kept is
-
-$$k_s(t)=\frac{\sum_{i\text{ reports in }t} G_{i,s,t-1}}{\sum_i G_{i,s,t-1}}.$$
-
-The newest month passes if, in every segment, $k_s(m^*)$ is at least the lowest $k_s(t)$ of any earlier month in the same snapshot. Banks do stop reporting, so the bar is the snapshot's own worst month, not 100%. In the committed snapshot that worst month is February 2020, after Multibank (61) stopped reporting: 99.895% in empresarial, 99.964% in pymes and 99.969% in corporativo. September 2026 kept 100% in every segment. A month that fails raises `IncompleteRelease` in the baseline, the forecasts and the allocation. It is accepted only if someone records the reason in `coverage.EXPLAINED_DROPS`, for example a merger with its source. `python3 scripts/coverage.py --replay FILE` prints the newest month's shares beside the historical minimum.
-
-The rule catches missing reporters, not reporters whose balances were loaded only in part. It also cannot catch a partial release that keeps exactly the banks of the previous month.
-
-**Downloads keyed by revision.** `scripts/calibration_fetch.py` and `scripts/bridge_fetch.py` cache each query's answer together with the dataset's `rowsUpdatedAt` at the time. A cached answer is reused only when the live revision matches. Otherwise it is fetched again, so old rows cannot be filed under a new revision stamp. Caches written before this change carry no revision and are fetched again. The committed results do not read this cache; they replay the snapshots in `data/reference/`.
-
-**What a newer snapshot can change.** Adding month $m^*+1$ adds labels and decisions. It can also remove a bank from the balanced panel if that bank does not report the new month. Membership is decided over the whole window, so the bank then leaves every decision's balanced-panel score, including old ones. The full panel never loses rows. A refresh therefore compares the balanced-panel membership of the two snapshots and reports any bank that left.
-
-**Worked example.** Take a snapshot ending in October 2015, with bank 1 reporting January–October in all three segments and bank 2 only January–September. The window is January–October, so only bank 1 is balanced. Bank 1's August row has its label in November, after $m^*$, so it is "beyond snapshot". Add November for bank 1 alone: that label becomes "observed", and bank 2 is still out. `tests/test_window.py` runs this case, and also the committed snapshot with September 2026 removed: there the decisions end in May 2026.
-
-**Check.** A snapshot ends in December 2026. (a) What is the last decision date? (b) A bank reports every month through November 2026 but not December. Is it in the balanced panel? (c) In November the empresarial gross was 100, of which that bank held 0.5. History's lowest share kept in empresarial is 0.99895. Is December accepted?
-
-**Solution.** (a) September 2026, three months before December. (b) No. The window runs to December 2026, and the bank lacks that month. Its rows stay in the full panel. (c) No. December keeps $99.5/100=0.995<0.99895$ of empresarial, so `last_month` raises `IncompleteRelease`. The bank must be confirmed as having stopped reporting, with the reason recorded in `EXPLAINED_DROPS`, before December is scored.
-
 A workbook cannot have been published in its final form before its last modification. The two archives were therefore public no earlier than 70 days after month-end. The open-data portal shows that September 2026 was loaded within 48 days, but it keeps no history of earlier loads.
 
 The table assumes that month-end *t* is public on the last day of month *t* + 3: 92 days for July. `available_on` dates the row and `target_available_on` dates its label. `usable_for_training(row, as_of)` accepts a labelled pair only if its label is public by `as_of`. A two-month lag would date July 2023 at 61 days, earlier than the archive evidence allows. It is the optimistic sensitivity case.
@@ -160,6 +131,35 @@ Labelled pairs usable for training at three forecast origins:
 **Horizon consequence.** With a three-month lag, the newest report at a decision date *d* is for month *d* − 3. Its three-calendar-month target is the month-end *d* itself. The current target therefore nowcasts the month that is ending. A forecast three months beyond the decision date needs a six-report-month target. The [measurement lesson](learning/01-balances-to-decisions.md) works through this. The project scores both and treats the forecast three months after the decision date as primary, because the optimizer's risk cap applies at the end of the allocation quarter. [Lesson 2](learning/02-forecast-evaluation.md) records the decision and scores carry-forward on both targets.
 
 **Vintage.** All values come from the December 2026 vintage. Release dates are respected, but the values an analyst saw at the time may differ, as bank 23's revision of 2023 figures shows. Backtests on this table are pseudo-real-time and must not be described as real-time validation. The [archived releases](#archived-monthly-releases) below give the first-published values for 2015–2023.
+
+### The window follows the snapshot
+
+Every analysis reads its window from the snapshot it is given. Let $m^*$ be the newest month-end among the snapshot's reporting rows (`coverage.last_month`). Then:
+
+- the window runs from January 2015 to $m^*$;
+- a bank belongs to the balanced panel if it reports every month of that window in all three segments;
+- a label at month $t+h$ is "beyond snapshot" when $t+h>m^*$;
+- the decisions run from December 2017 to $m^*-3$ (`baseline.decision_months`), since the forecast target is three months ahead.
+
+For the committed snapshot $m^*$ is September 2026: 141 months, 18 balanced banks, and 103 decisions ending in June 2026. `LAST_MONTH` in `scripts/coverage.py` only sets the default end of a new extraction. `python3 scripts/coverage.py --save DIR --through 2026-10` extracts through October instead. No other constant needs editing.
+
+**A partly published month is refused.** If the SFC loads a month in pieces, a snapshot taken midway would move $m^*$ forward with only some banks in it. Then the scores would use a month whose system ratio is not the real one. So `coverage.last_month` checks the newest month before any score uses it. For each segment $s$, let $G_{t-1}$ be the previous month's gross by bank. The share kept is
+
+$$k_s(t)=\frac{\sum_{i\text{ reports a positive gross in }t} G_{i,s,t-1}}{\sum_i G_{i,s,t-1}}.$$
+
+The newest month passes if, in every segment, $k_s(m^*)$ is at least the lowest $k_s(t)$ of any earlier month in the same snapshot. Banks do stop reporting, so the bar is the snapshot's own worst month, not 100%. In the committed snapshot that worst month is February 2020, after Multibank (61) stopped reporting: 99.895% in empresarial, 99.964% in pymes and 99.969% in corporativo. September 2026 kept 100% in every segment. A month that fails raises `IncompleteRelease` in the baseline, the forecasts and the allocation. It is accepted only if someone records the reason in `coverage.EXPLAINED_DROPS`, for example a merger with its source. `python3 scripts/coverage.py --replay FILE` prints the newest month's shares beside the historical minimum, with `"complete"`. Saving and describing a partial snapshot are allowed, so it can be kept as evidence: `--save` still writes it and reports `"complete": false`, and `scripts/modeling_table.py` still builds its table. Only scoring refuses it.
+
+The rule catches missing reporters, not reporters whose balances were loaded only in part. It also cannot catch a partial release that keeps exactly the banks of the previous month.
+
+**Downloads keyed by revision.** `scripts/calibration_fetch.py` and `scripts/bridge_fetch.py` cache each query's answer together with the dataset's `rowsUpdatedAt` at the time. A cached answer is reused only when the live revision matches. Otherwise it is fetched again, so old rows cannot be filed under a new revision stamp. Caches written before this change carry no revision and are fetched again. The committed results do not read this cache; they replay the snapshots in `data/reference/`.
+
+**What a newer snapshot can change.** Adding month $m^*+1$ adds labels and decisions. It can also remove a bank from the balanced panel if that bank does not report the new month. Membership is decided over the whole window, so the bank then leaves every decision's balanced-panel score, including old ones. The full panel never loses rows. A refresh therefore compares the balanced-panel membership of the two snapshots and reports any bank that left.
+
+**Worked example.** Take a snapshot ending in October 2015, with bank 1 reporting January–October in all three segments and bank 2 only January–September. The window is January–October, so only bank 1 is balanced. Bank 1's August row has its label in November, after $m^*$, so it is "beyond snapshot". Add November for bank 1 alone: that label becomes "observed", and bank 2 is still out. `tests/test_window.py` runs this case, and also the committed snapshot with September 2026 removed: there the decisions end in May 2026.
+
+**Check.** A snapshot ends in December 2026. (a) What is the last decision date? (b) A bank reports every month through November 2026 but not December. Is it in the balanced panel? (c) In November the empresarial gross was 100, of which that bank held 0.5. History's lowest share kept in empresarial is 0.99895. Is December accepted?
+
+**Solution.** (a) September 2026, three months before December. (b) No. The window runs to December 2026, and the bank lacks that month. Its rows stay in the full panel. (c) No. December keeps $99.5/100=0.995<0.99895$ of empresarial, so `last_month` raises `IncompleteRelease`. The bank must be confirmed as having stopped reporting, with the reason recorded in `EXPLAINED_DROPS`, before December is scored.
 
 ### Coverage of the full and balanced panels
 

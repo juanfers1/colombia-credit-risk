@@ -80,6 +80,13 @@ class PartialReleaseTests(unittest.TestCase):
             with self.assertRaises(cov.IncompleteRelease):
                 cov.last_month(rows)
 
+    def test_a_bank_with_an_unusable_balance_does_not_count_as_reporting(self):
+        largest = max(self.september, key=lambda r: float(r[cov.GROSS]))
+        zeroed = [dict(r, **{cov.GROSS: "0"}) if r["codigo_entidad"] == largest["codigo_entidad"] else r
+                  for r in self.september]
+        with self.assertRaises(cov.IncompleteRelease):
+            cov.last_month(self.before + zeroed)
+
     def test_an_explained_drop_is_accepted(self):
         partial = self.before + self.september[:1]
         with patch.dict(cov.EXPLAINED_DROPS, {"2026-09": "test only"}):
