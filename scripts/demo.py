@@ -3,7 +3,8 @@
 The page has two parts:
 
 1. A chart of breaches against mean quarterly margin for the policies of the findings page
-   (section 2), at the 75th-percentile cap, read from docs/allocations-matched-2026-12-07.json.
+   (section 2), at the 75th-percentile cap, read from docs/allocations-matched-2026-12-07.json and,
+   for the passive mix, docs/passive-2026-12-13.json.
 2. The Spanish assistant on a few committee questions: lesson 11's rules on three of its own
    questions (an answer, a refusal, a clarification), and one of the second author's questions
    that the rules answer as a different question, beside the hybrid's answer (lesson 13,
@@ -376,7 +377,7 @@ local language model adds (<a href="../learning/13-llm-evaluation.md#8-the-model
 section 8</a>).</p>
 {"".join(render_case(c) for c in cases)}
 <p class="note">Built by <code>python3 scripts/demo.py</code> from committed files: <code>{ALLOCATIONS.name}</code>,
-<code>{FIXTURES.name}</code>, <code>{SECOND_AUTHOR.name}</code> and <code>{RUN.name}</code>. No model, network or
+<code>{PASSIVE.name}</code>, <code>{FIXTURES.name}</code>, <code>{SECOND_AUTHOR.name}</code> and <code>{RUN.name}</code>. No model, network or
 credentials are needed.</p>
 </main>
 <script>{SCRIPT}</script>
