@@ -6,8 +6,10 @@ by CommittedRunTests, which reads the recorded run from docs/."""
 
 import copy
 import json
+import os
 import threading
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from scripts import assistant_eval as ae
@@ -325,6 +327,10 @@ class RecorderTests(unittest.TestCase):
 
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        # A proxy in the environment must not see the local requests or the key: port 9 refuses them.
+        proxies = {k: "http://127.0.0.1:9" for k in ("HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy")}
+        env = mock.patch.dict(os.environ, {**proxies, "NO_PROXY": "", "no_proxy": ""})
+        env.start()
         try:
             server = lr.Server(f"http://127.0.0.1:{httpd.server_port}/v1", "m")
             self.assertEqual(server("sys", "user"), ("{}", "served"))
@@ -334,12 +340,25 @@ class RecorderTests(unittest.TestCase):
             self.assertEqual(seen["auth"], "Bearer local-test-key")
             self.assertNotIn("local-test-key", json.dumps(keyed.settings))
         finally:
+            env.stop()
             httpd.shutdown()
             httpd.server_close()
         self.assertEqual(seen["path"], "/v1/chat/completions")
         self.assertEqual((seen["body"]["temperature"], seen["body"]["seed"]), (0.0, 0))
         self.assertEqual([m["role"] for m in seen["body"]["messages"]], ["system", "user"])
         self.assertNotIn("chat_template_kwargs", seen["body"])
+
+    def test_malformed_output_is_scored_not_raised(self):
+        self.assertEqual(le.pipeline({"status": "ok", "reason": None, "scenario": "2023-10-31"}, INPUTS),
+                         ("malformed", None, None))
+        self.assertEqual(le.pipeline({"status": "ok", "reason": None, "scenario": ["x"]}, INPUTS),
+                         ("malformed", None, None))
+        result = sc.run(BY_ID["q01"]["scenario"], INPUTS)
+        good = ex.explain(result)
+        for bad in ({**good, "citations": "w9zh-vetq"}, {**good, "claims": {"field": "cap_pct"}},
+                    {**good, "claims": ["2.06"]}, {**good, "citations": [None]}):
+            row = le.score_phrasing(bad, result, SOURCES)
+            self.assertFalse(le.phrasing_passes(row))
 
     def test_sign_test_matches_lesson_13(self):
         # all b discordant pairs on one side: p = 2 * 2**-b (lesson 13, section 4)

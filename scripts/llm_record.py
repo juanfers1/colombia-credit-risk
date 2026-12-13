@@ -29,7 +29,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 if __package__:
     from . import explain as ex
@@ -138,12 +138,14 @@ class Server:
         if reasoning_effort:  # sent the way oMLX and other Qwen chat templates read it, and recorded
             self.settings["chat_template_kwargs"] = {"reasoning_effort": reasoning_effort}
         self.timeout = timeout
+        # No proxy, even if HTTP_PROXY is set: the requests, and the local key, stay on this machine.
+        self._open = build_opener(ProxyHandler({})).open
         self._headers = {"Content-Type": "application/json"}
         if api_key:
             self._headers["Authorization"] = f"Bearer {api_key}"
 
     def models(self):
-        with urlopen(Request(self.base_url + "/models", headers=self._headers), timeout=30) as r:
+        with self._open(Request(self.base_url + "/models", headers=self._headers), timeout=30) as r:
             return json.load(r)
 
     def __call__(self, system, user):
@@ -151,7 +153,7 @@ class Server:
                                                              {"role": "user", "content": user}],
                            **self.settings}).encode()
         request = Request(self.base_url + "/chat/completions", data=body, headers=self._headers)
-        with urlopen(request, timeout=self.timeout) as r:
+        with self._open(request, timeout=self.timeout) as r:
             reply = json.load(r)
         return reply["choices"][0]["message"]["content"], reply.get("model")
 

@@ -46,6 +46,8 @@ def pipeline(interpretation, inputs):
     """(status, reason, scenario) after the model's answer goes through the pipeline's validation."""
     if not isinstance(interpretation, dict) or interpretation.get("status") not in STATUSES:
         return "malformed", None, None
+    if not isinstance(interpretation.get("scenario"), (dict, type(None))):
+        return "malformed", None, None
     if interpretation["status"] != "ok":
         return interpretation["status"], interpretation.get("reason"), None
     try:
@@ -62,10 +64,18 @@ def score_phrasing(phrasing, result, sources):
     if not isinstance(phrasing, dict) or not isinstance(phrasing.get("text"), str):
         return {"phrasing_missing": True}
     claims, citations = phrasing.get("claims") or [], phrasing.get("citations") or []
+    if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
+        claims, claim_shape = [], ["claims is not a list of records"]
+    else:
+        claim_shape = []
+    if not isinstance(citations, list) or not all(isinstance(c, dict) for c in citations):
+        citations, citation_shape = [], ["citations is not a list of records"]
+    else:
+        citation_shape = []
     return {"unsupported_numbers": ae.unsupported_numbers(phrasing["text"], result),
-            "claim_problems": cl.claim_problems(claims, result),
+            "claim_problems": claim_shape + cl.claim_problems(claims, result),
             "numbers_without_claims": cl.text_without_claims(phrasing["text"], claims, result["scenario"]),
-            "citation_problems": ae.citation_problems(citations, sources),
+            "citation_problems": citation_shape + ae.citation_problems(citations, sources),
             "claims": len(claims)}
 
 
