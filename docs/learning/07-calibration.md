@@ -70,7 +70,7 @@ $$
 m_s=\big[(1+i_s)^{1/4}-1\big]-\big[(1+f)^{1/4}-1\big]-\tfrac14\ell_s .
 $$
 
-**Why a quarter of the annual expected loss.** If default arrives at a constant hazard, $PD_3=1-(1-PD)^{1/4}$. This is concave in $PD$ and lies above $PD/4$. Their ratio is $1.006$ at $PD=1.63\%$, the default probability implied by $\ell=0.898\%$ and $LGD=55\%$. Using $\ell/4$ understates the quarterly loss by about 0.6% of itself, or 0.001 pp of margin. The margin ignores fees, operating costs, capital and taxes. It is a spread net of expected loss, not a profit.
+**Why a quarter of the annual expected loss.** If default arrives at a constant hazard, $PD_3=1-(1-PD)^{1/4}$. This is convex in $PD$: its second derivative is $\tfrac{3}{16}(1-PD)^{-7/4}>0$. A convex function lies above each of its tangent lines, and the tangent at $PD=0$ is $PD/4$, so $PD_3\ge PD/4$. (The same convexity puts it below its chord from $(0,0)$ to $(1,1)$, so $PD_3\le PD$.) Their ratio is $1.006$ at $PD=1.63\%$, the default probability implied by $\ell=0.898\%$ and $LGD=55\%$. Using $\ell/4$ understates the quarterly loss by about 0.6% of itself, or 0.001 pp of margin. The margin ignores fees, operating costs, capital and taxes. It is a spread net of expected loss, not a profit.
 
 **What moves an allocation.** Let $x_s\ge0$ with $\sum_s x_s=1$ be the shares of a fixed stock. Adding the same constant $c$ to every $m_s$ changes the objective by $\sum_s x_s c=c$ for *every* feasible $x$, so the maximizing $x$ does not change. A common funding cost, or an expected loss equal across segments, sets the *level* of margin but not the *plan*. Only differences between segments matter: lending-rate spreads and segment-specific losses.
 
