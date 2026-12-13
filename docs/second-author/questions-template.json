@@ -1,0 +1,25 @@
+{
+ "author": "",
+ "written": "",
+ "note": "Fill in `question`, `context` (the id of the question this one follows, or null) and `author_intent` for each entry, and add entries as needed (at least ten). Leave `status`, `reason` and `scenario` empty: they are filled in with the author and confirmed before any model sees the questions. See brief-es.md.",
+ "questions": [
+  {
+   "id": "s01",
+   "question": "",
+   "context": null,
+   "author_intent": "",
+   "status": null,
+   "reason": null,
+   "scenario": null
+  },
+  {
+   "id": "s02",
+   "question": "",
+   "context": null,
+   "author_intent": "",
+   "status": null,
+   "reason": null,
+   "scenario": null
+  }
+ ]
+}

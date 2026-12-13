@@ -71,7 +71,7 @@ The feature vector therefore ends in $(3.5,\ 8.7224)$. `macro.feature_function(m
 
 ## 6. Design, fixed before fitting
 
-The [handoff](../../HANDOFF.md) recorded the design on 7 December 2026, after the sources were pinned and before any model with these features was fitted. Its rules are:
+The [handoff at commit af74d06](https://github.com/juanfers1/colombia-credit-risk/blob/af74d06/HANDOFF.md#design-fixed-before-fitting-2026-12-07) recorded the design on 7 December 2026, after the sources were pinned and before any model with these features was fitted. Its rules are:
 - the two features above, appended to the twelve of `ridge_system`;
 - lesson 3's ridge, with the same penalty grid and inner validation;
 - lesson 3's pairs: carry-forward's scored pairs from December 2017, primary target, lags 2–4, both panels;

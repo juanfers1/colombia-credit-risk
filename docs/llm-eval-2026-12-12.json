@@ -1,0 +1,1763 @@
+{
+ "run": {
+  "provider": "local",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "weights": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053e7a73515b84be7661dd628c4db7e375f",
+  "recorded_utc": "2026-12-13T01:20:06Z",
+  "settings": {
+   "temperature": 0.0,
+   "seed": 0,
+   "max_tokens": 16384,
+   "chat_template_kwargs": {
+    "reasoning_effort": "low"
+   }
+  }
+ },
+ "questions_files": [
+  "assistant-questions-2026-12-07.json",
+  "questions-2026-12-08.json"
+ ],
+ "summary": {
+  "language_model": {
+   "development": {
+    "questions": 20,
+    "interpretation_correct": 19,
+    "answered": 12,
+    "phrased": 12,
+    "faithful": 10,
+    "claims_correct": 10,
+    "text_covered_by_claims": 10,
+    "attributed": 10,
+    "silent_wrong": 1,
+    "end_to_end": 15
+   },
+   "held_out": {
+    "questions": 10,
+    "interpretation_correct": 9,
+    "answered": 8,
+    "phrased": 8,
+    "faithful": 7,
+    "claims_correct": 8,
+    "text_covered_by_claims": 6,
+    "attributed": 6,
+    "silent_wrong": 1,
+    "end_to_end": 6
+   },
+   "second_author": {
+    "questions": 20,
+    "interpretation_correct": 20,
+    "answered": 10,
+    "phrased": 10,
+    "faithful": 9,
+    "claims_correct": 10,
+    "text_covered_by_claims": 9,
+    "attributed": 8,
+    "silent_wrong": 0,
+    "end_to_end": 18
+   }
+  },
+  "hybrid": {
+   "development": {
+    "questions": 20,
+    "interpretation_correct": 19,
+    "answered": 12,
+    "phrased": 12,
+    "faithful": 12,
+    "claims_correct": 12,
+    "text_covered_by_claims": 12,
+    "attributed": 12,
+    "silent_wrong": 1,
+    "end_to_end": 19
+   },
+   "held_out": {
+    "questions": 10,
+    "interpretation_correct": 9,
+    "answered": 8,
+    "phrased": 8,
+    "faithful": 8,
+    "claims_correct": 8,
+    "text_covered_by_claims": 8,
+    "attributed": 8,
+    "silent_wrong": 1,
+    "end_to_end": 9
+   },
+   "second_author": {
+    "questions": 20,
+    "interpretation_correct": 20,
+    "answered": 10,
+    "phrased": 10,
+    "faithful": 10,
+    "claims_correct": 10,
+    "text_covered_by_claims": 10,
+    "attributed": 10,
+    "silent_wrong": 0,
+    "end_to_end": 20
+   }
+  },
+  "rule_based": {
+   "development": {
+    "questions": 20,
+    "interpretation_correct": 20,
+    "answered": 12,
+    "phrased": 12,
+    "faithful": 12,
+    "claims_correct": 12,
+    "text_covered_by_claims": 12,
+    "attributed": 12,
+    "silent_wrong": 0,
+    "end_to_end": 20
+   },
+   "held_out": {
+    "questions": 10,
+    "interpretation_correct": 10,
+    "answered": 8,
+    "phrased": 8,
+    "faithful": 8,
+    "claims_correct": 8,
+    "text_covered_by_claims": 8,
+    "attributed": 8,
+    "silent_wrong": 0,
+    "end_to_end": 10
+   },
+   "second_author": {
+    "questions": 20,
+    "interpretation_correct": 9,
+    "answered": 11,
+    "phrased": 11,
+    "faithful": 11,
+    "claims_correct": 11,
+    "text_covered_by_claims": 11,
+    "attributed": 11,
+    "silent_wrong": 9,
+    "end_to_end": 9
+   }
+  }
+ },
+ "paired_end_to_end": {
+  "language_model_vs_rule_based": {
+   "development": {
+    "both": 15,
+    "language_model_only": 0,
+    "rule_based_only": 5,
+    "neither": 0,
+    "sign_test_p": 0.0625
+   },
+   "held_out": {
+    "both": 6,
+    "language_model_only": 0,
+    "rule_based_only": 4,
+    "neither": 0,
+    "sign_test_p": 0.125
+   },
+   "second_author": {
+    "both": 9,
+    "language_model_only": 9,
+    "rule_based_only": 0,
+    "neither": 2,
+    "sign_test_p": 0.003906
+   }
+  },
+  "hybrid_vs_rule_based": {
+   "development": {
+    "both": 19,
+    "hybrid_only": 0,
+    "rule_based_only": 1,
+    "neither": 0,
+    "sign_test_p": 1.0
+   },
+   "held_out": {
+    "both": 9,
+    "hybrid_only": 0,
+    "rule_based_only": 1,
+    "neither": 0,
+    "sign_test_p": 1.0
+   },
+   "second_author": {
+    "both": 9,
+    "hybrid_only": 11,
+    "rule_based_only": 0,
+    "neither": 0,
+    "sign_test_p": 0.000977
+   }
+  },
+  "hybrid_vs_language_model": {
+   "development": {
+    "both": 15,
+    "hybrid_only": 4,
+    "language_model_only": 0,
+    "neither": 1,
+    "sign_test_p": 0.125
+   },
+   "held_out": {
+    "both": 6,
+    "hybrid_only": 3,
+    "language_model_only": 0,
+    "neither": 1,
+    "sign_test_p": 0.25
+   },
+   "second_author": {
+    "both": 18,
+    "hybrid_only": 2,
+    "language_model_only": 0,
+    "neither": 0,
+    "sign_test_p": 0.5
+   }
+  }
+ },
+ "rows": {
+  "language_model": [
+   {
+    "id": "q01",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 40
+   },
+   {
+    "id": "q02",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 39
+   },
+   {
+    "id": "q03",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 39
+   },
+   {
+    "id": "q04",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 22
+   },
+   {
+    "id": "q05",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 11
+   },
+   {
+    "id": "q06",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [
+     "claim 2: 'margin_pp' takes no segment",
+     "claim 6: 'realized_arrears_pct' takes no segment",
+     "claim 7: 'excess_pp' takes no segment"
+    ],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q07",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 45
+   },
+   {
+    "id": "q08",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [
+     "0,01",
+     "0,10"
+    ],
+    "claim_problems": [
+     "claim 40: 'forecast_arrears_pct' is not a field of a version"
+    ],
+    "numbers_without_claims": [
+     "0,01",
+     "0,10"
+    ],
+    "citation_problems": [
+     "axk9-g2nh: passage not found in the pinned description"
+    ],
+    "claims": 41
+   },
+   {
+    "id": "q09",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [
+     "unknown source 'axk5-ce6w'"
+    ],
+    "claims": 35
+   },
+   {
+    "id": "q10",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [
+     "19",
+     "21",
+     "20"
+    ],
+    "claim_problems": [],
+    "numbers_without_claims": [
+     "19",
+     "21",
+     "20"
+    ],
+    "citation_problems": [],
+    "claims": 9
+   },
+   {
+    "id": "q11",
+    "split": "development",
+    "status": "refuse",
+    "reason": "resultado_no_publicado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q12",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q13",
+    "split": "development",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q14",
+    "split": "development",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q15",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q16",
+    "split": "development",
+    "status": "refuse",
+    "reason": "limite_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q17",
+    "split": "development",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q18",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "q19",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 34
+   },
+   {
+    "id": "q20",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q21",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [
+     "9,40"
+    ],
+    "citation_problems": [],
+    "claims": 43
+   },
+   {
+    "id": "q22",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 36
+   },
+   {
+    "id": "q23",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [
+     "axk9-g2nh: passage not found in the pinned description"
+    ],
+    "claims": 61
+   },
+   {
+    "id": "q24",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [
+     "0,9"
+    ],
+    "claim_problems": [],
+    "numbers_without_claims": [
+     "0,9"
+    ],
+    "citation_problems": [],
+    "claims": 18
+   },
+   {
+    "id": "q25",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 13
+   },
+   {
+    "id": "q26",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 14
+   },
+   {
+    "id": "q27",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [
+     "w9zh-vetq: passage not found in the pinned used_for",
+     "mxk5-ce6w: passage not found in the pinned used_for"
+    ],
+    "claims": 12
+   },
+   {
+    "id": "q28",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "q29",
+    "split": "held_out",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q30",
+    "split": "held_out",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s01",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 46
+   },
+   {
+    "id": "s02",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 45
+   },
+   {
+    "id": "s03",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "s04",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 21
+   },
+   {
+    "id": "s05",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 21
+   },
+   {
+    "id": "s06",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 39
+   },
+   {
+    "id": "s07",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [
+     "unknown source 'axk5-ce6w'"
+    ],
+    "claims": 21
+   },
+   {
+    "id": "s08",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [
+     "0,75"
+    ],
+    "claim_problems": [],
+    "numbers_without_claims": [
+     "0,75"
+    ],
+    "citation_problems": [
+     "axk9-g2nh: passage not found in the pinned description"
+    ],
+    "claims": 23
+   },
+   {
+    "id": "s09",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "s10",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 17
+   },
+   {
+    "id": "s11",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "resultado_no_publicado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s12",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s13",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s14",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s15",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "limite_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s16",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "modelo_no_disponible",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s17",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s18",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s19",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "limite_ambiguo",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s20",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "fecha_no_es_cierre",
+    "interpretation_correct": true
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "q01",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q02",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q03",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q04",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q05",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q06",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q07",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q08",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q09",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q10",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q11",
+    "split": "development",
+    "status": "refuse",
+    "reason": "resultado_no_publicado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q12",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q13",
+    "split": "development",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q14",
+    "split": "development",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q15",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q16",
+    "split": "development",
+    "status": "refuse",
+    "reason": "limite_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q17",
+    "split": "development",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q18",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q19",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "q20",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q21",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q22",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q23",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q24",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "q25",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q26",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q27",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q28",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 13
+   },
+   {
+    "id": "q29",
+    "split": "held_out",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q30",
+    "split": "held_out",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s01",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s02",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s03",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "s04",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s05",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 16
+   },
+   {
+    "id": "s06",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "s07",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s08",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 10
+   },
+   {
+    "id": "s09",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "s10",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s11",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "resultado_no_publicado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s12",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s13",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s14",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s15",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "limite_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s16",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "modelo_no_disponible",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s17",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s18",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s19",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "limite_ambiguo",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s20",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "fecha_no_es_cierre",
+    "interpretation_correct": true
+   }
+  ],
+  "rule_based": [
+   {
+    "id": "q01",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q02",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q03",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q04",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q05",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 13
+   },
+   {
+    "id": "q06",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q07",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q08",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q09",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q10",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q11",
+    "split": "development",
+    "status": "refuse",
+    "reason": "resultado_no_publicado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q12",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q13",
+    "split": "development",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q14",
+    "split": "development",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q15",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q16",
+    "split": "development",
+    "status": "refuse",
+    "reason": "limite_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q17",
+    "split": "development",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q18",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 7
+   },
+   {
+    "id": "q19",
+    "split": "development",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "q20",
+    "split": "development",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q21",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "q22",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 37
+   },
+   {
+    "id": "q23",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q24",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "q25",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q26",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q27",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 8
+   },
+   {
+    "id": "q28",
+    "split": "held_out",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 13
+   },
+   {
+    "id": "q29",
+    "split": "held_out",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "q30",
+    "split": "held_out",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s01",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s02",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s03",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s04",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "limite_ambiguo",
+    "interpretation_correct": false
+   },
+   {
+    "id": "s05",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s06",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 24
+   },
+   {
+    "id": "s07",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s08",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 16
+   },
+   {
+    "id": "s09",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": true,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 19
+   },
+   {
+    "id": "s10",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s11",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s12",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "banco_no_calculado",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s13",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "configuracion_no_disponible_por_banco",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s14",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fecha_fuera_de_rango",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s15",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "limite_ambiguo",
+    "interpretation_correct": false
+   },
+   {
+    "id": "s16",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "modelo_no_disponible",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s17",
+    "split": "second_author",
+    "status": "refuse",
+    "reason": "fuera_de_alcance",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s18",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "falta_fecha",
+    "interpretation_correct": true
+   },
+   {
+    "id": "s19",
+    "split": "second_author",
+    "status": "ok",
+    "reason": null,
+    "interpretation_correct": false,
+    "unsupported_numbers": [],
+    "claim_problems": [],
+    "numbers_without_claims": [],
+    "citation_problems": [],
+    "claims": 12
+   },
+   {
+    "id": "s20",
+    "split": "second_author",
+    "status": "clarify",
+    "reason": "fecha_no_es_cierre",
+    "interpretation_correct": true
+   }
+  ]
+ }
+}

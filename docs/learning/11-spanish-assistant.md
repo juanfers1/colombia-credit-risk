@@ -145,6 +145,8 @@ In each case the solver answered correctly the scenario it received. The interpr
 
 A second review found two gaps in that fix. The assistant's own label «el colchón del cuantil p90» still fell through to the median buffer at the 90th-percentile cap. «Menos 4,8 %» was read as +4.8%, and «− 4,8 %», with a space, crashed. Both lessons generalize. An interface should read back everything it prints, so the tests now round-trip every displayed label. A rule that handles one spelling of a sign handles only that spelling, so dashes are normalized and a set of spellings is tested. The 30 fixtures' evaluation file is byte-identical after both fixes. A score on fixtures written by the rules' author measures only what that author thought to ask.
 
+**On a second author's questions it gets 9 of 20.** Twenty questions written afterwards by a different author, with their expected scenarios fixed before scoring, measure that directly ([lesson 13, section 5](13-llm-evaluation.md#5-the-rules-on-a-second-authors-questions)). The rules interpret 9 correctly. Nine more get an answer to a question other than the one asked, for example the 75th-percentile cap when the question asked for the median. The faithfulness and attribution checks pass all nine, because the numbers do come from the solver. The rules work for the phrasing they were written for and not beyond it.
+
 ## 7. The worked question: October 2023
 
 **The question (q01).** «Al cierre de octubre de 2023, ¿qué asignación sugería cada modelo, qué restricción estaba activa y cuánto margen costaba reducir el riesgo?»
